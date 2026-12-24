@@ -39,6 +39,12 @@
 | <img src="screen/privacy.jpg" width="420"> | <img src="screen/ping.jpg" width="420"> |
 | **Settings** | **Guide** |
 | <img src="screen/settings.jpg" width="420"> | <img src="screen/guide.jpg" width="420"> |
+| **Menu** | **Import from several sources** |
+| <img src="screen/menu.jpg" width="420"> | <img src="screen/import_vpn.jpg" width="420"> |
+| **Choice of the speed test server** | **Ping before connecting** |
+| <img src="screen/speedtest-server.jpg" width="420"> | <img src="screen/ping_server.jpg" width="420"> |
+| **Guide: solving problems** | **Information and updates** |
+| <img src="screen/guida.jpg" width="420"> | <img src="screen/informazioni.jpg" width="420"> |
 
 ## ✨ Features
 
