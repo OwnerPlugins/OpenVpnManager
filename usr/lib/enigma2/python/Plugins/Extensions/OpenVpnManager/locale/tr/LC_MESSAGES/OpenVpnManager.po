@@ -1,0 +1,1277 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenVpnManager 1.0\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ui.py:217 plugin.py:91
+#, python-format
+msgid ""
+"Unexpected error:\n"
+"%s"
+msgstr ""
+"Beklenmeyen hata:\n"
+"%s"
+
+#: guide.py:13
+msgid "Getting started"
+msgstr "Başlarken"
+
+#: guide.py:14
+msgid ""
+"A VPN sends the internet traffic of this box through an encrypted tunnel to "
+"the server you choose. OpenVpnManager works with OpenVPN configurations, the"
+" .ovpn or .conf files given by your VPN provider or your router."
+msgstr ""
+"VPN, bu cihazın internet trafiğini şifreli bir tünelden seçtiğiniz sunucuya "
+"gönderir. OpenVpnManager, VPN sağlayıcınızın veya yönlendiricinizin verdiği "
+".ovpn ya da .conf dosyalarıyla, yani OpenVPN yapılandırmalarıyla çalışır."
+
+#: guide.py:17
+msgid ""
+"1. Copy your files to /tmp or to a USB stick: the .ovpn file with its "
+"certificates, or the zip of the provider."
+msgstr ""
+"1. Dosyalarınızı /tmp klasörüne veya bir USB belleğe kopyalayın: "
+"sertifikalarıyla birlikte .ovpn dosyası ya da sağlayıcının zip dosyası."
+
+#: guide.py:19
+msgid ""
+"2. Press YELLOW (Import): the files are found by themselves. Mark the ones "
+"you want and press GREEN."
+msgstr ""
+"2. SARI tuşa (İçe aktar) basın: dosyalar kendiliğinden bulunur. "
+"İstediklerinizi işaretleyip YEŞİL tuşa basın."
+
+#: guide.py:20
+msgid ""
+"3. If asked, type the username and password. With many providers they are "
+"NOT those of the website: look for \"OpenVPN\" or \"manual setup\" in your "
+"account."
+msgstr ""
+"3. İstenirse kullanıcı adını ve parolayı yazın. Birçok sağlayıcıda bunlar "
+"web sitesindekiler DEĞİLDİR: hesabınızda \"OpenVPN\" veya \"manuel kurulum\""
+" bölümünü arayın."
+
+#: guide.py:22
+msgid ""
+"4. Choose the VPN and press OK. When the shield is green you are connected."
+msgstr "4. VPN'i seçip OK tuşuna basın. Kalkan yeşilse bağlısınız."
+
+#: guide.py:24
+msgid "Main screen"
+msgstr "Ana ekran"
+
+#: guide.py:25
+msgid ""
+"Left: your VPNs. Right: the connection, with the address the internet sees "
+"and its country."
+msgstr ""
+"Solda: VPN'leriniz. Sağda: bağlantı, internetin gördüğü adres ve ülkesi."
+
+#: guide.py:26
+msgid ""
+"OK / GREEN: connect or disconnect the highlighted VPN. If another one is "
+"active it is closed first."
+msgstr ""
+"OK / YEŞİL: seçili VPN'i bağlar veya keser. Başka biri etkinse önce o "
+"kapatılır."
+
+#: guide.py:27
+msgid "YELLOW: import new configurations."
+msgstr "SARI: yeni yapılandırmaları içe aktarır."
+
+#: guide.py:28
+msgid "BLUE: settings."
+msgstr "MAVİ: ayarlar."
+
+#: guide.py:29
+msgid "MENU: login, rename, delete, connection log, guide, information."
+msgstr ""
+"MENU: giriş bilgileri, yeniden adlandırma, silme, bağlantı günlüğü, kılavuz,"
+" bilgi."
+
+#: guide.py:30
+msgid "EXIT: closes this window, the VPN stays connected."
+msgstr "EXIT: bu pencereyi kapatır, VPN bağlı kalır."
+
+#: guide.py:31
+msgid "INFO: version, updates and how to support the project."
+msgstr "INFO: sürüm, güncellemeler ve projeye destek."
+
+#: guide.py:32
+msgid ""
+"Colours of the shield: green connected, yellow connecting, red error, grey "
+"off."
+msgstr ""
+"Kalkan renkleri: yeşil bağlı, sarı bağlanıyor, kırmızı hata, gri kapalı."
+
+#: guide.py:34
+msgid "Importing"
+msgstr "İçe aktarma"
+
+#: guide.py:35
+msgid ""
+"The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. "
+"BLUE: choose another folder."
+msgstr ""
+"Arama /tmp, USB, sabit disk, /media/hdd/vpn ve /etc/openvpn klasörlerini "
+"kapsar. MAVİ: başka klasör seç."
+
+#: guide.py:36
+msgid ""
+"OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, "
+"GREEN imports the highlighted one."
+msgstr ""
+"OK bir dosyayı, SARI hepsini işaretler, YEŞİL içe aktarır. İşaret yoksa "
+"YEŞİL seçili olanı içe aktarır."
+
+#: guide.py:38
+msgid ""
+"Certificates and keys must be in the same folder as the .ovpn file, or in "
+"the same zip."
+msgstr ""
+"Sertifikalar ve anahtarlar .ovpn dosyasıyla aynı klasörde veya aynı zip "
+"içinde olmalıdır."
+
+#: guide.py:39
+msgid ""
+"To import the login too, add a text file named pass.file: username on the "
+"first line, password on the second."
+msgstr ""
+"Giriş bilgilerini de aktarmak için pass.file adlı bir metin dosyası ekleyin:"
+" ilk satırda kullanıcı adı, ikinci satırda parola."
+
+#: guide.py:41
+msgid ""
+"Everything is copied inside the box, readable by the system only: then you "
+"can remove the USB stick and delete the originals."
+msgstr ""
+"Her şey cihazın içine kopyalanır ve yalnızca sistem okuyabilir: sonra USB "
+"belleği çıkarıp asıl dosyaları silebilirsiniz."
+
+#: guide.py:43
+msgid ""
+"For your safety, commands inside the configurations are removed: a file from"
+" the internet cannot run programs on the box."
+msgstr ""
+"Güvenliğiniz için yapılandırmalardaki komutlar kaldırılır: internetten gelen"
+" bir dosya cihazda program çalıştıramaz."
+
+#: guide.py:46 plugin.py:157 plugin.py:383 plugin.py:697
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: guide.py:47 plugin.py:711
+msgid ""
+"Connect at startup: when the box starts, the last VPN used connects by "
+"itself."
+msgstr ""
+"Açılışta bağlan: cihaz açıldığında son kullanılan VPN kendiliğinden "
+"bağlanır."
+
+#: guide.py:48 plugin.py:713
+msgid ""
+"DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
+"addresses you type. \"Do not change\" keeps those of your network, and your "
+"internet provider can see which sites you open."
+msgstr ""
+"DNS sunucuları: \"VPN'den\" en güvenli seçimdir. \"Özel\", yazdığınız iki "
+"adresi kullanır. \"Değiştirme\", ağınızdakileri korur ve internet "
+"sağlayıcınız açtığınız siteleri görebilir."
+
+#: guide.py:50 plugin.py:728
+msgid ""
+"Show public address: asks ipinfo.io (or ip-api.com) which address the "
+"internet sees. Turn it off if you do not want this request."
+msgstr ""
+"Genel adresi göster: internetin hangi adresi gördüğünü ipinfo.io (veya ip-"
+"api.com) sitesine sorar. Bu isteği istemiyorsanız kapatın."
+
+#: guide.py:52 plugin.py:717
+msgid "Changes to the DNS apply from the next connection."
+msgstr "DNS değişiklikleri bir sonraki bağlantıda geçerli olur."
+
+#: guide.py:53 plugin.py:720
+msgid ""
+"Restart the streaming: when the VPN connects or disconnects, an internet "
+"channel being watched starts again by itself, with the new address."
+msgstr ""
+"Yayını yeniden başlat: VPN bağlandığında veya kesildiğinde izlenen internet "
+"kanalı yeni adresle kendiliğinden yeniden başlar."
+
+#: guide.py:55 plugin.py:723
+msgid ""
+"Notices on screen: while you watch TV, tells you if the VPN drops and when "
+"it comes back."
+msgstr ""
+"Ekran bildirimleri: TV izlerken VPN kesilirse ve geri gelirse haber verir."
+
+#: guide.py:56 plugin.py:734
+msgid ""
+"Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
+"look for a problem. Usernames and passwords are never written."
+msgstr ""
+"Hata ayıklama günlüğü: eklentinin ve OpenVPN'in yaptığı her şeyi yazar. "
+"Yalnızca sorun ararken açın. Kullanıcı adları ve parolalar asla yazılmaz."
+
+#: guide.py:58 plugin.py:737
+msgid ""
+"Log folder: where logs and reports are saved. If the drive is missing, /tmp "
+"is used."
+msgstr ""
+"Günlük klasörü: günlüklerin ve raporların kaydedildiği yer. Disk yoksa /tmp "
+"kullanılır."
+
+#: guide.py:60
+msgid "Tests and details"
+msgstr "Testler ve ayrıntılar"
+
+#: guide.py:61
+msgid ""
+"On the main screen: 1 speed test, 2 connection details, 3 privacy test, 4 "
+"ping of the servers."
+msgstr ""
+"Ana ekranda: 1 hız testi, 2 bağlantı ayrıntıları, 3 gizlilik testi, 4 "
+"sunucuların pingi."
+
+#: guide.py:62
+msgid ""
+"Speed test: GREEN measures download, upload and ping. BLUE compares the line"
+" without VPN and with the VPN, then puts everything back as it was."
+msgstr ""
+"Hız testi: YEŞİL indirme, yükleme ve pingi ölçer. MAVİ hattı VPN'siz ve VPN "
+"ile karşılaştırır, sonra her şeyi eski haline getirir."
+
+#: guide.py:64
+msgid ""
+"Connection details: public and local address, tunnel, encryption, "
+"certificates, DNS and traffic, updated every 2 seconds."
+msgstr ""
+"Bağlantı ayrıntıları: genel ve yerel adres, tünel, şifreleme, sertifikalar, "
+"DNS ve trafik; her 2 saniyede güncellenir."
+
+#: guide.py:66
+msgid ""
+"Privacy test: checks the address seen by the sites, the path of the traffic,"
+" the DNS servers and IPv6. The first time do it once without VPN: this is "
+"how the plugin learns to recognize your provider."
+msgstr ""
+"Gizlilik testi: sitelerin gördüğü adresi, trafiğin yolunu, DNS sunucularını "
+"ve IPv6'yı denetler. İlk kez VPN'siz yapın: eklenti sağlayıcınızı böyle "
+"tanımayı öğrenir."
+
+#: guide.py:68
+msgid ""
+"Ping: when possible it is measured with a real OpenVPN packet. No number "
+"means that the server does not answer to tests, but it may work."
+msgstr ""
+"Ping: mümkünse gerçek bir OpenVPN paketiyle ölçülür. Sayı yoksa sunucu "
+"testlere yanıt vermiyordur, ama çalışabilir."
+
+#: guide.py:71
+msgid "Problems"
+msgstr "Sorunlar"
+
+#: guide.py:72
+msgid ""
+"Login rejected: check username and password (MENU), capital letters "
+"included, and that the subscription is active."
+msgstr ""
+"Giriş reddedildi: büyük harfler dahil kullanıcı adını ve parolayı (MENU), "
+"ayrıca aboneliğin etkin olduğunu kontrol edin."
+
+#: guide.py:74
+msgid ""
+"Server not reachable: try another server, or a TCP configuration instead of "
+"UDP."
+msgstr ""
+"Sunucuya ulaşılamıyor: başka bir sunucu ya da UDP yerine TCP yapılandırması "
+"deneyin."
+
+#: guide.py:75
+msgid ""
+"Server name not found: the box has no internet or its DNS does not answer. "
+"Disconnect and check the network."
+msgstr ""
+"Sunucu adı bulunamadı: cihazın interneti yok veya DNS yanıt vermiyor. "
+"Bağlantıyı kesip ağı kontrol edin."
+
+#: guide.py:77
+msgid ""
+"Certificate not valid: check the date and time of the box, then download the"
+" files again from the provider."
+msgstr ""
+"Sertifika geçersiz: cihazın tarih ve saatini kontrol edin, sonra dosyaları "
+"sağlayıcıdan yeniden indirin."
+
+#: guide.py:79
+msgid ""
+"Connected but slow: choose a closer server. Encryption is heavy for older "
+"boxes."
+msgstr ""
+"Bağlı ama yavaş: daha yakın bir sunucu seçin. Şifreleme eski cihazlar için "
+"ağırdır."
+
+#: guide.py:80
+msgid ""
+"Channels or cards do not work with the VPN on: the provider of the service "
+"may block VPN addresses. Disconnect and try again."
+msgstr ""
+"VPN açıkken kanallar veya kartlar çalışmıyor: hizmet sağlayıcı VPN "
+"adreslerini engelliyor olabilir. Bağlantıyı kesip yeniden deneyin."
+
+#: guide.py:82
+msgid ""
+"MENU > Logs and report: BLUE prepares a file without addresses and names, to"
+" ask for help on the forum."
+msgstr ""
+"MENU > Günlükler ve rapor: MAVİ, forumda yardım istemek için adres ve ad "
+"içermeyen bir dosya hazırlar."
+
+#: guide.py:123 plugin.py:161 plugin.py:384
+msgid "Guide"
+msgstr "Kılavuz"
+
+#: guide.py:123 plugin.py:492 plugin.py:542 plugin.py:653 plugin.py:697
+#: plugin.py:814 plugin.py:883 tests.py:200 tests.py:381 tests.py:491
+msgid "Back"
+msgstr "Geri"
+
+#: guide.py:124
+msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
+msgstr "YUKARI / AŞAĞI: konu   SOL / SAĞ: kaydır"
+
+#: plugin.py:59 tests.py:465
+msgid "Connected"
+msgstr "Bağlı"
+
+#: plugin.py:59
+msgid "Connecting..."
+msgstr "Bağlanıyor..."
+
+#: plugin.py:59
+msgid "Trying again..."
+msgstr "Yeniden deneniyor..."
+
+#: plugin.py:60
+msgid "Not connected: error"
+msgstr "Bağlı değil: hata"
+
+#: plugin.py:60
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+#: plugin.py:68
+msgid "Login rejected by the server: check username and password (MENU)."
+msgstr ""
+"Sunucu girişi reddetti: kullanıcı adını ve parolayı kontrol edin (MENU)."
+
+#: plugin.py:69
+msgid "Server name not found: check the internet connection of the box."
+msgstr "Sunucu adı bulunamadı: cihazın internet bağlantısını kontrol edin."
+
+#: plugin.py:70
+msgid "The server does not answer. Try another server or a TCP configuration."
+msgstr ""
+"Sunucu yanıt vermiyor. Başka bir sunucu veya TCP yapılandırması deneyin."
+
+#: plugin.py:71
+msgid ""
+"Certificate not valid: check date and time of the box, or download the files"
+" again."
+msgstr ""
+"Sertifika geçersiz: cihazın tarih ve saatini kontrol edin veya dosyaları "
+"yeniden indirin."
+
+#: plugin.py:72
+msgid "The password of the private key is wrong."
+msgstr "Özel anahtarın parolası yanlış."
+
+#: plugin.py:73
+msgid ""
+"The network driver \"tun\" is missing: install the package kernel-module-"
+"tun."
+msgstr "\"tun\" ağ sürücüsü eksik: kernel-module-tun paketini kurun."
+
+#: plugin.py:74
+msgid "The server uses an encryption that this OpenVPN does not support."
+msgstr "Sunucu, bu OpenVPN'in desteklemediği bir şifreleme kullanıyor."
+
+#: plugin.py:75
+msgid "OpenVPN does not accept an option of this configuration:"
+msgstr "OpenVPN bu yapılandırmadaki bir seçeneği kabul etmiyor:"
+
+#: plugin.py:76 plugin.py:336
+msgid "OpenVPN is not installed on this box."
+msgstr "Bu cihazda OpenVPN kurulu değil."
+
+#: plugin.py:77
+msgid "Missing files, put them next to the configuration:"
+msgstr "Eksik dosyalar, bunları yapılandırmanın yanına koyun:"
+
+#: plugin.py:78
+msgid "This is a WireGuard configuration: only OpenVPN is supported."
+msgstr "Bu bir WireGuard yapılandırması: yalnızca OpenVPN desteklenir."
+
+#: plugin.py:79
+msgid "The configuration is damaged or incomplete:"
+msgstr "Yapılandırma bozuk veya eksik:"
+
+#: plugin.py:80
+msgid "This name already exists:"
+msgstr "Bu ad zaten var:"
+
+#: plugin.py:83
+msgid "OpenVPN stopped: see the connection log (MENU)."
+msgstr "OpenVPN durdu: bağlantı günlüğüne bakın (MENU)."
+
+#: plugin.py:100 tests.py:350
+msgid "does not answer"
+msgstr "yanıt vermiyor"
+
+#: plugin.py:112
+msgid "Password of the VPN"
+msgstr "VPN parolası"
+
+#: plugin.py:118
+msgid "Username of the VPN (not always the one of the website)"
+msgstr "VPN kullanıcı adı (her zaman sitedeki değildir)"
+
+#: plugin.py:126
+msgid "Password of the private key"
+msgstr "Özel anahtarın parolası"
+
+#: plugin.py:157
+msgid "Exit"
+msgstr "Çıkış"
+
+#: plugin.py:157 plugin.py:293 plugin.py:383 plugin.py:542
+msgid "Import"
+msgstr "İçe aktar"
+
+#: plugin.py:159 plugin.py:377 tests.py:200
+msgid "Speed test"
+msgstr "Hız testi"
+
+#: plugin.py:159
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: plugin.py:159 plugin.py:378 tests.py:381 tests.py:491
+msgid "Privacy test"
+msgstr "Gizlilik testi"
+
+#: plugin.py:167
+msgid "SELECTED VPN"
+msgstr "SEÇİLİ VPN"
+
+#: plugin.py:264
+msgid "Import your first VPN"
+msgstr "İlk VPN'inizi içe aktarın"
+
+#: plugin.py:265
+msgid "Copy the .ovpn files to /tmp or USB, then press OK"
+msgstr ".ovpn dosyalarını /tmp veya USB'ye kopyalayıp OK'a basın"
+
+#: plugin.py:273
+msgid "The traffic goes through your normal line"
+msgstr "Trafik normal hattınızdan geçiyor"
+
+#: plugin.py:276 tests.py:444
+msgid "Public address"
+msgstr "Genel adres"
+
+#: plugin.py:276 tests.py:445
+msgid "Place"
+msgstr "Yer"
+
+#: plugin.py:277 tests.py:446
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+#: plugin.py:277 tests.py:448
+msgid "Local address"
+msgstr "Yerel adres"
+
+#: plugin.py:278
+msgid "DNS"
+msgstr "DNS"
+
+#: plugin.py:280 tests.py:433
+msgid "VPN address"
+msgstr "VPN adresi"
+
+#: plugin.py:280 tests.py:430
+msgid "Connected for"
+msgstr "Bağlı kalma süresi"
+
+#: plugin.py:281 tests.py:431
+msgid "Received / sent"
+msgstr "Alınan / gönderilen"
+
+#: plugin.py:294
+msgid "Press HELP at any time: the guide explains everything step by step."
+msgstr ""
+"İstediğiniz zaman HELP tuşuna basın: kılavuz her şeyi adım adım açıklar."
+
+#: plugin.py:296
+msgid "not needed"
+msgstr "gerekmiyor"
+
+#: plugin.py:296
+msgid "missing"
+msgstr "eksik"
+
+#: plugin.py:299
+msgid "Login"
+msgstr "Giriş"
+
+#: plugin.py:301
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+#: plugin.py:301
+msgid "Connect"
+msgstr "Bağlan"
+
+#: plugin.py:303 plugin.py:324 plugin.py:447 plugin.py:609 plugin.py:898
+#: plugin.py:913 tests.py:504
+msgid "Please wait..."
+msgstr "Lütfen bekleyin..."
+
+#: plugin.py:305 plugin.py:503
+msgid "Measuring the ping of the servers..."
+msgstr "Sunucuların pingi ölçülüyor..."
+
+#: plugin.py:309
+msgid "OK: disconnect. You can close this window, the VPN stays on."
+msgstr "OK: bağlantıyı kes. Bu pencereyi kapatabilirsiniz, VPN açık kalır."
+
+#: plugin.py:311
+msgid "Connecting: it usually takes less than 20 seconds."
+msgstr "Bağlanıyor: genellikle 20 saniyeden az sürer."
+
+#: plugin.py:313
+msgid "OK: connect. Username and password will be asked."
+msgstr "OK: bağlan. Kullanıcı adı ve parola sorulacak."
+
+#: plugin.py:315
+msgid "OK: connect. MENU: login, rename, delete. HELP: guide."
+msgstr "OK: bağlan. MENU: giriş, yeniden adlandır, sil. HELP: kılavuz."
+
+#: plugin.py:337
+msgid "Install it now from the image feed?"
+msgstr "Şimdi imaj feed'inden kurulsun mu?"
+
+#: plugin.py:344
+msgid ""
+"Another OpenVPN is already running, started by another plugin or by the system.\n"
+"Stop it and remove it from the startup?"
+msgstr ""
+"Başka bir eklentinin veya sistemin başlattığı bir OpenVPN zaten çalışıyor.\n"
+"Durdurulup açılıştan kaldırılsın mı?"
+
+#: plugin.py:370
+msgid "Installing OpenVPN"
+msgstr "OpenVPN kuruluyor"
+
+#: plugin.py:377 tests.py:381
+msgid "Connection details"
+msgstr "Bağlantı ayrıntıları"
+
+#: plugin.py:378 plugin.py:492
+msgid "Ping of the servers"
+msgstr "Sunucuların pingi"
+
+#: plugin.py:381
+msgid "Username and password"
+msgstr "Kullanıcı adı ve parola"
+
+#: plugin.py:382
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+#: plugin.py:382
+msgid "Delete"
+msgstr "Sil"
+
+#: plugin.py:383 plugin.py:814
+msgid "Logs and report"
+msgstr "Günlükler ve rapor"
+
+#: plugin.py:384 plugin.py:883
+msgid "Information and updates"
+msgstr "Bilgi ve güncellemeler"
+
+#: plugin.py:395
+msgid "Disconnect this VPN first."
+msgstr "Önce bu VPN'in bağlantısını kesin."
+
+#: plugin.py:397
+msgid "New name"
+msgstr "Yeni ad"
+
+#: plugin.py:399
+#, python-format
+msgid "Delete %s with its certificates and login?"
+msgstr "%s, sertifikaları ve giriş bilgileriyle silinsin mi?"
+
+#: plugin.py:492 tests.py:491
+msgid "Repeat"
+msgstr "Tekrarla"
+
+#: plugin.py:511
+msgid "The fastest server is on top. OK: go to that VPN."
+msgstr "En hızlı sunucu üstte. OK: o VPN'e git."
+
+#: plugin.py:512
+msgid ""
+"With the VPN on, the other servers are measured through the tunnel: "
+"disconnect for the real values."
+msgstr ""
+"VPN açıkken diğer sunucular tünelden ölçülür: gerçek değerler için "
+"bağlantıyı kesin."
+
+#: plugin.py:542
+msgid "Mark all"
+msgstr "Tümünü işaretle"
+
+#: plugin.py:542 plugin.py:653
+msgid "Choose folder"
+msgstr "Klasör seç"
+
+#: plugin.py:544
+msgid "HOW TO DO IT"
+msgstr "NASIL YAPILIR"
+
+#: plugin.py:546
+msgid ""
+"1. Copy the .ovpn files with their certificates, or the zip of the provider,"
+" to /tmp or USB."
+msgstr ""
+"1. Sertifikalarıyla birlikte .ovpn dosyalarını veya sağlayıcının zip "
+"dosyasını /tmp ya da USB'ye kopyalayın."
+
+#: plugin.py:547
+msgid "2. OK marks the ones you want."
+msgstr "2. OK istediklerinizi işaretler."
+
+#: plugin.py:547
+msgid "3. GREEN imports them."
+msgstr "3. YEŞİL onları içe aktarır."
+
+#: plugin.py:548
+msgid "Then you can delete the originals: the copy stays inside the box."
+msgstr "Sonra asıl dosyaları silebilirsiniz: kopya cihazın içinde kalır."
+
+#: plugin.py:561
+msgid "Searching..."
+msgstr "Aranıyor..."
+
+#: plugin.py:575
+#, python-format
+msgid "Configurations found: %d"
+msgstr "Bulunan yapılandırmalar: %d"
+
+#: plugin.py:576
+msgid "Nothing found. BLUE: choose the folder where the files are."
+msgstr "Hiçbir şey bulunamadı. MAVİ: dosyaların bulunduğu klasörü seçin."
+
+#: plugin.py:586
+msgid "already present"
+msgstr "zaten var"
+
+#: plugin.py:628
+#, python-format
+msgid "Imported: %d"
+msgstr "İçe aktarılan: %d"
+
+#: plugin.py:637
+msgid "This VPN needs username and password. Type them now?"
+msgstr "Bu VPN kullanıcı adı ve parola istiyor. Şimdi yazılsın mı?"
+
+#: plugin.py:653
+msgid "Search here"
+msgstr "Burada ara"
+
+#: plugin.py:697
+msgid "Change"
+msgstr "Değiştir"
+
+#: plugin.py:707
+msgid "Yes"
+msgstr "Evet"
+
+#: plugin.py:707
+msgid "No"
+msgstr "Hayır"
+
+#: plugin.py:708
+msgid "From the VPN"
+msgstr "VPN'den"
+
+#: plugin.py:708
+msgid "Custom"
+msgstr "Özel"
+
+#: plugin.py:708
+msgid "Do not change"
+msgstr "Değiştirme"
+
+#: plugin.py:709
+msgid "CONNECTION"
+msgstr "BAĞLANTI"
+
+#: plugin.py:710
+msgid "Connect at startup"
+msgstr "Açılışta bağlan"
+
+#: plugin.py:712
+msgid "DNS servers"
+msgstr "DNS sunucuları"
+
+#: plugin.py:718 tests.py:429 tests.py:444
+msgid "Name"
+msgstr "Ad"
+
+#: plugin.py:719
+msgid "Restart the streaming"
+msgstr "Yayını yeniden başlat"
+
+#: plugin.py:722
+msgid "Notices on screen"
+msgstr "Ekran bildirimleri"
+
+#: plugin.py:724
+msgid "OTHER"
+msgstr "DİĞER"
+
+#: plugin.py:725
+msgid "Order of the list"
+msgstr "Liste sırası"
+
+#: plugin.py:726
+msgid "Order of the list: by name, or by ping with the fastest server first."
+msgstr ""
+"Liste sırası: ada göre veya en hızlı sunucu başta olacak şekilde pinge göre."
+
+#: plugin.py:727
+msgid "Show public address"
+msgstr "Genel adresi göster"
+
+#: plugin.py:730
+msgid "Show in the extensions menu"
+msgstr "Uzantılar menüsünde göster"
+
+#: plugin.py:731
+msgid ""
+"Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
+" Restart the GUI to apply."
+msgstr ""
+"OpenVpnManager'ı uzantılar menüsünden açar (birçok cihazda uzun MAVİ). "
+"Uygulamak için GUI'yi yeniden başlatın."
+
+#: plugin.py:732
+msgid "LOG"
+msgstr "GÜNLÜK"
+
+#: plugin.py:733 plugin.py:814 plugin.py:825
+msgid "Debug log"
+msgstr "Hata ayıklama günlüğü"
+
+#: plugin.py:736
+msgid "Log folder"
+msgstr "Günlük klasörü"
+
+#: plugin.py:738
+msgid "View logs"
+msgstr "Günlükleri göster"
+
+#: plugin.py:739
+msgid ""
+"Shows the logs. BLUE prepares a report without addresses and names, to "
+"publish on the forum."
+msgstr ""
+"Günlükleri gösterir. MAVİ, forumda yayımlamak için adres ve ad içermeyen bir"
+" rapor hazırlar."
+
+#: plugin.py:780
+msgid "Use this folder"
+msgstr "Bu klasörü kullan"
+
+#: plugin.py:792
+msgid "This folder is read-only: choose another one."
+msgstr "Bu klasör salt okunur: başka birini seçin."
+
+#: plugin.py:804
+#, python-format
+msgid "This is not a valid address: %s"
+msgstr "Bu geçerli bir adres değil: %s"
+
+#: plugin.py:814 tests.py:381
+msgid "Refresh"
+msgstr "Yenile"
+
+#: plugin.py:814
+msgid "Prepare report"
+msgstr "Rapor hazırla"
+
+#: plugin.py:825
+msgid "Connection log"
+msgstr "Bağlantı günlüğü"
+
+#: plugin.py:832
+msgid "The log is empty. Turn on the debug log in the settings."
+msgstr "Günlük boş. Ayarlardan hata ayıklama günlüğünü açın."
+
+#: plugin.py:833
+msgid "The log is empty: connect a VPN first."
+msgstr "Günlük boş: önce bir VPN bağlayın."
+
+#: plugin.py:863
+#, python-format
+msgid ""
+"Report saved in %s\n"
+"Addresses, names and logins are hidden, but read it before you publish it."
+msgstr ""
+"Rapor %s konumuna kaydedildi\n"
+"Adresler, adlar ve giriş bilgileri gizlidir, yine de yayımlamadan önce okuyun."
+
+#: plugin.py:883
+msgid "Check for updates"
+msgstr "Güncellemeleri denetle"
+
+#: plugin.py:887
+msgid "Independent plugin, not affiliated with OpenVPN Inc."
+msgstr "Bağımsız eklenti, OpenVPN Inc. ile bağlantılı değildir."
+
+#: plugin.py:888
+msgid "Do you like this plugin? Offer me a coffee!"
+msgstr "Bu eklentiyi beğendiniz mi? Bana bir kahve ısmarlayın!"
+
+#: plugin.py:890
+msgid "GREEN: looks for a new version on GitHub."
+msgstr "YEŞİL: GitHub'da yeni sürüm arar."
+
+#: plugin.py:903
+msgid "Install"
+msgstr "Kur"
+
+#: plugin.py:904
+#, python-format
+msgid "Version %s is available. YELLOW installs it."
+msgstr "%s sürümü hazır. SARI onu kurar."
+
+#: plugin.py:905
+msgid "You have the latest version."
+msgstr "En son sürümü kullanıyorsunuz."
+
+#: plugin.py:908
+#, python-format
+msgid "Update not possible: %s"
+msgstr "Güncellenemedi: %s"
+
+#: plugin.py:920
+msgid "Update installed. Restart the GUI now?"
+msgstr "Güncelleme kuruldu. GUI şimdi yeniden başlatılsın mı?"
+
+#: plugin.py:960
+#, python-format
+msgid "The VPN %s was interrupted: the traffic may go out without protection."
+msgstr "%s VPN bağlantısı kesildi: trafik korumasız gidebilir."
+
+#: plugin.py:963
+#, python-format
+msgid "The VPN %s is connected again."
+msgstr "%s VPN yeniden bağlandı."
+
+#: plugin.py:1004
+msgid "OpenVPN connections, made simple"
+msgstr "OpenVPN bağlantıları, kolayca"
+
+#: tests.py:33
+#, python-format
+msgid "%d d"
+msgstr "%d g"
+
+#: tests.py:89
+msgid "Measuring the ping..."
+msgstr "Ping ölçülüyor..."
+
+#: tests.py:93
+msgid "Testing the download..."
+msgstr "İndirme test ediliyor..."
+
+#: tests.py:94
+msgid "Testing the upload..."
+msgstr "Yükleme test ediliyor..."
+
+#: tests.py:115
+msgid "Looking for the closest server..."
+msgstr "En yakın sunucu aranıyor..."
+
+#: tests.py:118
+msgid "No test server answers: check the internet connection."
+msgstr ""
+"Hiçbir test sunucusu yanıt vermiyor: internet bağlantısını kontrol edin."
+
+#: tests.py:128
+msgid "Disconnecting the VPN..."
+msgstr "VPN kesiliyor..."
+
+#: tests.py:132
+msgid "Connecting the VPN..."
+msgstr "VPN bağlanıyor..."
+
+#: tests.py:144
+msgid "The VPN did not connect: the comparison was not completed."
+msgstr "VPN bağlanamadı: karşılaştırma tamamlanmadı."
+
+#: tests.py:152 tests.py:211
+msgid "Without VPN"
+msgstr "VPN'siz"
+
+#: tests.py:156 tests.py:212
+msgid "With VPN"
+msgstr "VPN ile"
+
+#: tests.py:200 tests.py:326
+msgid "Start"
+msgstr "Başlat"
+
+#: tests.py:200 tests.py:209 tests.py:326 tests.py:429
+msgid "Server"
+msgstr "Sunucu"
+
+#: tests.py:200 tests.py:326
+msgid "Compare"
+msgstr "Karşılaştır"
+
+#: tests.py:202
+msgid "DOWNLOAD"
+msgstr "İNDİRME"
+
+#: tests.py:202
+msgid "UPLOAD"
+msgstr "YÜKLEME"
+
+#: tests.py:208
+msgid "COMPARISON"
+msgstr "KARŞILAŞTIRMA"
+
+#: tests.py:210
+msgid "Date"
+msgstr "Tarih"
+
+#: tests.py:235
+msgid "Press GREEN to start the test"
+msgstr "Testi başlatmak için YEŞİL tuşa basın"
+
+#: tests.py:236 tests.py:263 tests.py:355
+#, python-format
+msgid "Server: %s"
+msgstr "Sunucu: %s"
+
+#: tests.py:236 tests.py:346
+msgid "automatic, the closest one"
+msgstr "otomatik, en yakın"
+
+#: tests.py:281
+msgid ""
+"The two tests used different servers, so they cannot be compared. BLUE "
+"repeats both on the same server."
+msgstr ""
+"İki test farklı sunucular kullandı, bu yüzden karşılaştırılamaz. MAVİ "
+"ikisini de aynı sunucuda tekrarlar."
+
+#: tests.py:283
+#, python-format
+msgid "With the VPN you keep %d%% of the download speed of your line."
+msgstr "VPN ile hattınızın indirme hızının %%%d kadarını korursunuz."
+
+#: tests.py:288
+msgid ""
+"BLUE: measures the line without VPN and then with the VPN, and shows the "
+"difference."
+msgstr "MAVİ: hattı önce VPN'siz, sonra VPN ile ölçer ve farkı gösterir."
+
+#: tests.py:294
+msgid "The test did not work: try another server (YELLOW)."
+msgstr "Test başarısız: başka bir sunucu deneyin (SARI)."
+
+#: tests.py:295
+msgid "Excellent: enough for 4K streaming."
+msgstr "Mükemmel: 4K yayın için yeterli."
+
+#: tests.py:296
+msgid "Good: enough for Full HD, 4K may stop."
+msgstr "İyi: Full HD için yeterli, 4K takılabilir."
+
+#: tests.py:297
+msgid "Enough for HD, Full HD may stop."
+msgstr "HD için yeterli, Full HD takılabilir."
+
+#: tests.py:297
+msgid "Slow: only SD streaming."
+msgstr "Yavaş: yalnızca SD yayın."
+
+#: tests.py:299
+msgid "The delay changes a lot: live channels may freeze."
+msgstr "Gecikme çok değişiyor: canlı kanallar donabilir."
+
+#: tests.py:301
+msgid "High ping: changing channel may be slow."
+msgstr "Yüksek ping: kanal değiştirme yavaş olabilir."
+
+#: tests.py:308
+msgid "Stopping..."
+msgstr "Durduruluyor..."
+
+#: tests.py:316
+msgid "Stop"
+msgstr "Durdur"
+
+#: tests.py:331 tests.py:339 tests.py:510
+msgid "Test stopped"
+msgstr "Test durduruldu"
+
+#: tests.py:331
+msgid "Test completed"
+msgstr "Test tamamlandı"
+
+#: tests.py:356
+msgid "Server of the speed test"
+msgstr "Hız testi sunucusu"
+
+#: tests.py:362
+msgid "First choose a VPN that is ready to connect."
+msgstr "Önce bağlanmaya hazır bir VPN seçin."
+
+#: tests.py:364
+#, python-format
+msgid ""
+"The speed is measured twice: without VPN and with %s.\n"
+"During the first test the traffic uses your normal line, outside the VPN. Continue?"
+msgstr ""
+"Hız iki kez ölçülür: VPN'siz ve %s ile.\n"
+"İlk testte trafik VPN dışında, normal hattınızdan geçer. Devam edilsin mi?"
+
+#: tests.py:381
+msgid "Save to file"
+msgstr "Dosyaya kaydet"
+
+#: tests.py:421
+msgid "VPN CONNECTION"
+msgstr "VPN BAĞLANTISI"
+
+#: tests.py:421
+msgid "State"
+msgstr "Durum"
+
+#: tests.py:428 tests.py:465
+msgid "through the VPN"
+msgstr "VPN içinden"
+
+#: tests.py:428 tests.py:464
+msgid "outside the VPN"
+msgstr "VPN dışından"
+
+#: tests.py:429
+msgid "Server address"
+msgstr "Sunucu adresi"
+
+#: tests.py:430
+msgid "Protocol"
+msgstr "Protokol"
+
+#: tests.py:432
+msgid "Speed now"
+msgstr "Şu anki hız"
+
+#: tests.py:433
+msgid "TUNNEL"
+msgstr "TÜNEL"
+
+#: tests.py:433
+msgid "Internet traffic"
+msgstr "İnternet trafiği"
+
+#: tests.py:434 tests.py:448
+msgid "Subnet mask"
+msgstr "Alt ağ maskesi"
+
+#: tests.py:434 tests.py:449
+msgid "Gateway"
+msgstr "Ağ geçidi"
+
+#: tests.py:435 tests.py:449
+msgid "Interface"
+msgstr "Arayüz"
+
+#: tests.py:435
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#: tests.py:437
+msgid "Server certificate"
+msgstr "Sunucu sertifikası"
+
+#: tests.py:438
+msgid "DNS of the VPN"
+msgstr "VPN DNS'i"
+
+#: tests.py:444
+msgid "SEEN FROM THE INTERNET"
+msgstr "İNTERNETTEN GÖRÜNEN"
+
+#: tests.py:445
+msgid "Region"
+msgstr "Bölge"
+
+#: tests.py:447
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+#: tests.py:448
+msgid "HOME NETWORK"
+msgstr "EV AĞI"
+
+#: tests.py:450
+msgid "Link"
+msgstr "Bağlantı hızı"
+
+#: tests.py:450
+msgid "DNS in use"
+msgstr "Kullanılan DNS"
+
+#: tests.py:451 tests.py:464
+msgid "active outside the VPN"
+msgstr "VPN dışında etkin"
+
+#: tests.py:451
+msgid "not active"
+msgstr "etkin değil"
+
+#: tests.py:452
+msgid "BOX"
+msgstr "CİHAZ"
+
+#: tests.py:452
+msgid "Image"
+msgstr "İmaj"
+
+#: tests.py:453
+msgid "not installed"
+msgstr "kurulu değil"
+
+#: tests.py:476
+#, python-format
+msgid ""
+"Saved in %s\n"
+"It contains your real addresses: do not publish it."
+msgstr ""
+"%s konumuna kaydedildi\n"
+"Gerçek adreslerinizi içerir: yayımlamayın."
+
+#: tests.py:495
+msgid "DNS SERVERS THAT ANSWER FOR YOU"
+msgstr "SİZİN İÇİN YANIT VEREN DNS SUNUCULARI"
+
+#: tests.py:496
+msgid ""
+"The DNS test uses the public service bash.ws, the address comes from "
+"ipinfo.io."
+msgstr ""
+"DNS testi herkese açık bash.ws hizmetini kullanır, adres ipinfo.io'dan "
+"gelir."
+
+#: tests.py:516
+msgid ""
+"Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
+" again."
+msgstr ""
+"Belirlenemiyor: VPN'i bir kez kesin, testi tekrarlayın, sonra bağlanıp "
+"yeniden deneyin."
+
+#: tests.py:518
+msgid "VPN connected"
+msgstr "VPN bağlı"
+
+#: tests.py:518
+msgid "The tunnel is active."
+msgstr "Tünel etkin."
+
+#: tests.py:519
+msgid "The VPN is off: sites and provider see your normal line."
+msgstr "VPN kapalı: siteler ve sağlayıcı normal hattınızı görür."
+
+#: tests.py:520
+msgid "Hidden address"
+msgstr "Gizli adres"
+
+#: tests.py:520
+msgid "Sites see the address of the VPN and not yours."
+msgstr "Siteler sizin değil, VPN'in adresini görür."
+
+#: tests.py:521
+msgid "Sites see the address of your line."
+msgstr "Siteler hattınızın adresini görür."
+
+#: tests.py:522
+msgid "Traffic in the tunnel"
+msgstr "Tüneldeki trafik"
+
+#: tests.py:522
+msgid "All the internet traffic goes through the VPN."
+msgstr "Tüm internet trafiği VPN'den geçiyor."
+
+#: tests.py:523
+msgid "The internet traffic does not go through the VPN."
+msgstr "İnternet trafiği VPN'den geçmiyor."
+
+#: tests.py:524
+msgid "Protected DNS"
+msgstr "Korunan DNS"
+
+#: tests.py:524
+msgid "Your internet provider does not see the names of the sites you open."
+msgstr "İnternet sağlayıcınız açtığınız sitelerin adlarını görmez."
+
+#: tests.py:526
+msgid ""
+"Your internet provider can see the names of the sites you open. Settings > "
+"DNS servers."
+msgstr ""
+"İnternet sağlayıcınız açtığınız sitelerin adlarını görebilir. Ayarlar > DNS "
+"sunucuları."
+
+#: tests.py:527
+msgid "No IPv6 address outside the VPN."
+msgstr "VPN dışında IPv6 adresi yok."
+
+#: tests.py:528
+msgid ""
+"An IPv6 address is active outside the VPN: turn IPv6 off in the network "
+"settings."
+msgstr ""
+"VPN dışında etkin bir IPv6 adresi var: ağ ayarlarından IPv6'yı kapatın."
+
+#: tests.py:547
+msgid "Everything is protected"
+msgstr "Her şey korunuyor"
+
+#: tests.py:547
+msgid "Some data is visible"
+msgstr "Bazı veriler görünüyor"
+
+#: tests.py:548
+msgid "No problem found, but a check is missing"
+msgstr "Sorun bulunamadı, ama bir denetim eksik"
+
+#: tests.py:551
+msgid "The DNS test did not answer."
+msgstr "DNS testi yanıt vermedi."

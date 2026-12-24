@@ -1,0 +1,716 @@
+# -*- coding: utf-8 -*-
+"""OpenVpnManager - the VPN side: no Enigma2 imports here, so it can be tested on a PC.
+
+Profiles live in /etc/enigma2/openvpnmanager/profiles/<name>/ (root only):
+  client.ovpn  the imported configuration, cleaned (see DROP)
+  login.txt    username and password, two lines
+  keypass.txt  passphrase of an encrypted private key
+  ...          certificates and keys used by client.ovpn
+OpenVPN is started directly: /etc/openvpn and its init script are never touched.
+"""
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import time
+import zipfile
+
+from .debug import log, state as debug_state
+
+PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
+PROFILES = "/etc/enigma2/openvpnmanager/profiles"
+RUN_DIR = "/run/openvpnmanager" if os.path.isdir("/run") else "/tmp/openvpnmanager"
+RESOLV = "/etc/resolv.conf"
+CONF, LOGIN, KEYPASS = "client.ovpn", "login.txt", "keypass.txt"
+
+# options that name a file: it is copied into the profile
+FILES = ("ca", "cert", "key", "dh", "pkcs12", "secret", "tls-auth", "tls-crypt", "tls-crypt-v2",
+         "extra-certs", "crl-verify", "auth-user-pass", "askpass")
+# left out of imported configurations: options that run programs as root or load libraries,
+# the ones OpenVpnManager sets by itself, and the Windows-only ones
+DROP = frozenset("""
+up down up-delay down-pre up-restart route-up route-pre-down ipchange client-connect client-disconnect
+learn-address auth-user-pass-verify client-crresponse tls-verify tls-export-cert dns-updown plugin script-security
+iproute engine providers pkcs11-providers config cd chroot tmp-dir setcon
+daemon log log-append status status-version writepid syslog verb mute user group nice mlock
+management management-client management-hold management-query-passwords management-log-cache
+management-query-proxy management-query-remote management-signal management-forget-disconnect
+management-up-down management-external-key management-external-cert management-client-auth
+management-client-user management-client-group
+route-method register-dns block-outside-dns dhcp-renew dhcp-release dhcp-pre-release ip-win32 win-sys
+tap-sleep show-net-up service pause-exit windows-driver keysize
+""".split())
+LOGIN_NAMES = ("pass.file", "login.txt", "auth.txt", "pass.txt", "pass.key", "login.conf", "openvpnauth",
+               "credentials.txt", "userpass.txt")
+MAX_FILE = 512 * 1024
+
+
+class VpnError(Exception):
+    """code: one of the keys of texts.ERRORS; detail: file name, option..."""
+
+    def __init__(self, code, detail=""):
+        Exception.__init__(self, "%s %s" % (code, detail))
+        self.code, self.detail = code, detail
+
+
+# ---------------------------------------------------------------- files
+def private_dir(path):
+    os.makedirs(path, exist_ok=True)
+    os.chmod(path, 0o700)
+    return path
+
+
+def write_private(path, data):
+    if not isinstance(data, bytes):
+        data = data.encode("utf-8")
+    tmp = path + ".new"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(data)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+
+
+def read_text(path, limit=MAX_FILE):
+    try:
+        with open(path, "rb") as f:
+            return to_text(f.read(limit))
+    except OSError:
+        return ""
+
+
+def to_text(data):
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            return data.decode(enc).replace("\r\n", "\n").replace("\r", "\n")
+        except UnicodeDecodeError:
+            pass
+    return ""
+
+
+def safe_name(name):
+    name = re.sub(r"[^\w .()+-]", "_", name, flags=re.UNICODE).strip(" .")
+    return name[:60] or "vpn"
+
+
+# ---------------------------------------------------------------- reading a configuration
+_OPTION = re.compile(r'^\s*(?:--)?([A-Za-z0-9-]+)(?:\s+(.*?))?\s*$')
+_FIRST = re.compile(r'^(?:"([^"]*)"|\'([^\']*)\'|(\S+))\s*(.*)$')
+_OPEN = re.compile(r'^\s*<([a-z0-9-]+)>\s*$')
+
+
+def walk(text):
+    """Yields (kind, name, value): ("opt", option, arguments), ("inline", tag, content), ("raw", "", line).
+    <connection> blocks hold normal options, so only their tags are raw."""
+    tag, body = None, []
+    for line in text.split("\n"):
+        if tag:
+            if line.strip() == "</%s>" % tag:
+                yield "inline", tag, "\n".join(body)
+                tag, body = None, []
+            else:
+                body.append(line)
+            continue
+        m = _OPEN.match(line)
+        if m and m.group(1) != "connection":
+            tag = m.group(1)
+            continue
+        s = line.strip()
+        if m or s == "</connection>":
+            yield "raw", "", s
+            continue
+        if not s or s[0] in "#;":
+            continue
+        m = _OPTION.match(s)
+        if m:
+            yield "opt", m.group(1), re.split(r'\s[#;]', m.group(2) or "")[0].strip()
+    if tag:
+        raise VpnError("broken", "<%s>" % tag)
+
+
+def first_arg(value):
+    m = _FIRST.match(value or "")
+    if not m:
+        return "", ""
+    return (m.group(1) or m.group(2) or m.group(3) or ""), m.group(4)
+
+
+def is_config(text):
+    """An OpenVPN client configuration (not a server one, not WireGuard)."""
+    return bool(re.search(r"^\s*remote\s+\S", text, re.M) and
+                re.search(r"^\s*(client|tls-client|pull|secret|<secret>|ifconfig)\b", text, re.M))
+
+
+def is_wireguard(text):
+    return "[Interface]" in text and "PrivateKey" in text
+
+
+def login_pair(text):
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    return lines if len(lines) == 2 and all(len(x) < 256 for x in lines) else None
+
+
+# ---------------------------------------------------------------- where configurations come from
+class Folder(object):
+    def __init__(self, path):
+        self.path = path
+
+    def read(self, name):
+        with open(name, "rb") as f:
+            return f.read(MAX_FILE)
+
+    def find(self, near, base):
+        folder = os.path.dirname(near)
+        try:
+            for f in os.listdir(folder):
+                full = os.path.join(folder, f)
+                if f.lower() == base.lower() and os.path.isfile(full):
+                    return full
+        except OSError:
+            pass
+        return None
+
+
+class Zip(object):
+    def __init__(self, path):
+        self.path = path
+        with zipfile.ZipFile(path) as z:
+            self.names = [i.filename for i in z.infolist()
+                          if not i.filename.endswith("/") and i.file_size <= MAX_FILE and "__MACOSX" not in i.filename]
+
+    def read(self, name):
+        with zipfile.ZipFile(self.path) as z:
+            return z.read(name)
+
+    def find(self, near, base):
+        same = [n for n in self.names if n.replace("\\", "/").split("/")[-1].lower() == base.lower()]
+        same.sort(key=lambda n: os.path.dirname(n) != os.path.dirname(near))
+        return same[0] if same else None
+
+
+class Found(object):
+    """A configuration that can be imported."""
+
+    def __init__(self, source, name, text):
+        self.source, self.name = source, name
+        self.title = safe_name(os.path.splitext(os.path.basename(name.replace("\\", "/")))[0])
+        self.place = source.path if isinstance(source, Zip) else os.path.dirname(name)
+        self.server, self.proto = server_of(text)
+
+
+def server_of(text):
+    host = port = proto = ""
+    try:
+        for kind, name, value in walk(text):
+            if kind != "opt":
+                continue
+            p = value.split()
+            if name == "remote" and p and not host:
+                host = p[0]
+                port = p[1] if len(p) > 1 else ""
+                proto = p[2] if len(p) > 2 else proto
+            elif name == "port" and p and not port:
+                port = p[0]
+            elif name == "proto" and p and not proto:
+                proto = p[0]
+    except VpnError:
+        pass
+    return host, "%s %s" % ("TCP" if proto.startswith("tcp") else "UDP", port or "1194")
+
+
+SCAN = ("/tmp", "/home/root", "/media/hdd/vpn", "/media/usb", "/media/hdd", "/media/mmc", "/media/sda1",
+        "/media/sdb1", "/etc/openvpn")
+SKIP = frozenset(("movie", "movies", "timeshift", "picon", "picons", "epg", "backup", "imagebackups", "swapfile",
+                  "lost+found", "node_modules", "proc", "sys"))
+
+
+def scan(places=SCAN, depth=3, limit=6000):
+    """Looks for configurations and zip files. Slow on big disks: run it in a thread."""
+    out, seen, count = [], set(), 0
+    for place in places:
+        root = os.path.realpath(place)
+        if not os.path.isdir(root):
+            continue
+        for base, dirs, files in os.walk(root):
+            level = 0 if base == root else base[len(root):].count("/")
+            dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d.lower() not in SKIP) if level < depth else []
+            if base in (PROFILES, RUN_DIR) or base.startswith((PROFILES + "/", RUN_DIR + "/")):
+                continue
+            for f in sorted(files):
+                count += 1
+                if count > limit:
+                    return out
+                full = os.path.join(base, f)
+                if full in seen or not f.lower().endswith((".ovpn", ".conf", ".zip")):
+                    continue
+                seen.add(full)
+                try:
+                    out.extend(inspect(full))
+                except (OSError, ValueError, zipfile.BadZipFile, RuntimeError):
+                    pass
+    return out
+
+
+def inspect(path):
+    """[Found] of one file (.ovpn, .conf or .zip)."""
+    if path.lower().endswith(".zip"):
+        if os.path.getsize(path) > 50 * 1024 * 1024:
+            return []
+        source = Zip(path)
+        names = [n for n in source.names if n.lower().endswith((".ovpn", ".conf"))]
+    else:
+        source, names = Folder(os.path.dirname(path)), [path]
+    out = []
+    for n in names[:1000]:
+        text = to_text(source.read(n))
+        if is_config(text):
+            out.append(Found(source, n, text))
+    return out
+
+
+# ---------------------------------------------------------------- profiles
+class Profile(object):
+    def __init__(self, name):
+        self.name = name
+        self.dir = os.path.join(PROFILES, name)
+        text = read_text(os.path.join(self.dir, CONF))
+        self.server, self.proto = server_of(text)
+        self.uses_login = self.uses_keypass = False
+        for kind, opt, value in walk(text):
+            self.uses_login |= kind == "opt" and opt == "auth-user-pass"
+            self.uses_keypass |= kind == "opt" and opt == "askpass"
+
+    def has(self, name):
+        return os.path.isfile(os.path.join(self.dir, name))
+
+    def needs_login(self):
+        return self.uses_login and not self.has(LOGIN)
+
+    def needs_keypass(self):
+        return self.uses_keypass and not self.has(KEYPASS)
+
+    def username(self):
+        return (login_pair(read_text(os.path.join(self.dir, LOGIN))) or [""])[0]
+
+    def set_login(self, user, password):
+        write_private(os.path.join(self.dir, LOGIN), "%s\n%s\n" % (user, password))
+
+    def set_keypass(self, password):
+        write_private(os.path.join(self.dir, KEYPASS), password + "\n")
+
+    def rename(self, name):
+        name = safe_name(name)
+        target = os.path.join(PROFILES, name)
+        if name == self.name:
+            return name
+        if os.path.exists(target):
+            raise VpnError("exists", name)
+        os.rename(self.dir, target)
+        return name
+
+    def delete(self):
+        shutil.rmtree(self.dir)
+
+
+def profiles():
+    out = []
+    try:
+        names = os.listdir(PROFILES)
+    except OSError:
+        return out
+    for n in sorted(names, key=lambda s: s.lower()):
+        if os.path.isfile(os.path.join(PROFILES, n, CONF)):
+            try:
+                out.append(Profile(n))
+            except VpnError:
+                pass
+    return out
+
+
+def import_found(found):
+    """Copies a configuration and its files into a profile. Importing the same name again updates it
+    and keeps the saved login."""
+    source, near = found.source, found.name
+    text = to_text(source.read(near))
+    if is_wireguard(text):
+        raise VpnError("wireguard")
+    if not is_config(text):
+        raise VpnError("broken", found.title)
+    lines, files, login, missing, key_text = [], {}, None, [], ""
+    has_login = has_askpass = False
+    for kind, name, value in walk(text):
+        if kind == "raw":
+            lines.append(value)
+        elif kind == "inline":
+            if name == "auth-user-pass":
+                has_login, login = True, login_pair(value)
+            else:
+                if name == "key":
+                    key_text = value
+                lines += ["<%s>" % name, value, "</%s>" % name]
+        elif name in DROP:
+            continue
+        elif name == "ns-cert-type":  # removed from OpenVPN 2.5
+            lines.append("remote-cert-tls " + (value or "server"))
+        elif name in FILES:
+            ref, rest = first_arg(value)
+            if name == "auth-user-pass":
+                has_login = True
+                names = ([os.path.basename(ref.replace("\\", "/"))] if ref else []) + list(LOGIN_NAMES)
+                for n in names:
+                    path = source.find(near, n)
+                    login = login_pair(to_text(source.read(path))) if path else None
+                    if login:
+                        break
+                continue
+            if name == "askpass":
+                has_askpass = True
+                path = source.find(near, os.path.basename(ref.replace("\\", "/"))) if ref else None
+                if path:
+                    files[KEYPASS] = source.read(path)
+                continue
+            if not ref or ref == "[inline]":
+                if ref:
+                    continue  # the inline block follows
+                raise VpnError("broken", name)
+            base = os.path.basename(ref.replace("\\", "/"))
+            path = source.find(near, base)
+            if not path:
+                missing.append(base)
+                continue
+            data = source.read(path)
+            if name != "pkcs12":
+                data = data.replace(b"\r\n", b"\n")
+            if name == "key":
+                key_text = to_text(data)
+            stored = safe_name(base)
+            if stored in (CONF, LOGIN, KEYPASS):
+                stored = "file_" + stored
+            files[stored] = data
+            lines.append('%s "%s"%s' % (name, stored, " " + rest if rest else ""))
+        else:
+            lines.append(("%s %s" % (name, value)).rstrip())
+    if missing:
+        raise VpnError("missing", ", ".join(missing))
+    if has_login:
+        lines.append("auth-user-pass %s" % LOGIN)
+    if has_askpass or "ENCRYPTED" in key_text:
+        lines.append("askpass %s" % KEYPASS)
+    private_dir(os.path.dirname(PROFILES))
+    private_dir(PROFILES)
+    folder = private_dir(os.path.join(PROFILES, found.title))
+    for n, data in files.items():
+        write_private(os.path.join(folder, n), data)
+    write_private(os.path.join(folder, CONF), "\n".join(lines) + "\n")
+    p = Profile(found.title)
+    log("imported %s: %s, files %s" % (found.title, p.proto, sorted(files)))
+    if login:
+        p.set_login(*login)
+    return p
+
+
+# ---------------------------------------------------------------- openvpn on this box
+def binary():
+    for p in ("/usr/sbin/openvpn", "/usr/bin/openvpn", "/sbin/openvpn", "/usr/local/sbin/openvpn"):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+_VERSION = {}
+
+
+def version():
+    b = binary()
+    if b and b not in _VERSION:
+        try:
+            out = subprocess.run([b, "--version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10).stdout
+            m = re.search(r"OpenVPN (\d+)\.(\d+)", out.decode("utf-8", "replace"))
+            _VERSION[b] = (int(m.group(1)), int(m.group(2))) if m else (2, 5)
+        except (OSError, subprocess.SubprocessError):
+            return (2, 5)
+    return _VERSION.get(b, (0, 0))
+
+
+def runtime_config(text, ver):
+    """Adapts the ciphers to the installed OpenVPN: old configurations work on 2.6+, new ones on 2.4."""
+    opts = {}
+    for kind, name, value in walk(text):
+        if kind == "opt":
+            opts.setdefault(name, value)
+    out, extra, tag = [], [], None
+    for line in text.split("\n"):
+        m = _OPEN.match(line)
+        if tag:
+            if line.strip() == "</%s>" % tag:
+                tag = None
+        elif m and m.group(1) != "connection":
+            tag = m.group(1)
+        elif ver < (2, 5):
+            if "data-ciphers-fallback" in opts and re.match(r"^\s*cipher\s", line):
+                continue
+            line = re.sub(r"^\s*data-ciphers-fallback\s", "cipher ", line)
+            line = re.sub(r"^\s*data-ciphers\s", "ncp-ciphers ", line)
+        out.append(line)
+    cipher = opts.get("cipher", "")
+    if ver >= (2, 5) and cipher and cipher.lower() != "none" and "data-ciphers" not in opts and "ncp-ciphers" not in opts:
+        good = ["AES-256-GCM", "AES-128-GCM"]
+        extra.append("data-ciphers " + ":".join(good + ([cipher] if cipher.upper() not in good else [])))
+        if "data-ciphers-fallback" not in opts:
+            extra.append("data-ciphers-fallback " + cipher)
+    return "\n".join(extra + out)
+
+
+def _run(name):
+    return os.path.join(RUN_DIR, name)
+
+
+def _cmdline(pid):
+    try:
+        with open("/proc/%s/cmdline" % pid, "rb") as f:
+            return f.read().decode("utf-8", "replace").split("\0")
+    except OSError:
+        return []
+
+
+def our_pid():
+    pid = read_text(_run("openvpn.pid"), 32).strip()
+    if pid.isdigit() and _run("active.ovpn") in _cmdline(pid):
+        return int(pid)
+    return None
+
+
+def other_pids():
+    """OpenVPN processes not started by OpenVpnManager (old plugin, init script)."""
+    out = []
+    for pid in os.listdir("/proc"):
+        if pid.isdigit():
+            cmd = _cmdline(pid)
+            if os.path.basename(cmd[0] if cmd else "") == "openvpn" and _run("active.ovpn") not in cmd:
+                out.append(int(pid))
+    return out
+
+
+def _stop(pids):
+    for sig, wait in ((signal.SIGTERM, 6.0), (signal.SIGKILL, 1.0)):
+        for p in pids:
+            try:
+                os.kill(p, sig)
+            except OSError:
+                pass
+        end = time.time() + wait
+        while time.time() < end:
+            pids = [p for p in pids if _cmdline(p) and _cmdline(p)[0]]
+            if not pids:
+                return
+            time.sleep(0.1)
+
+
+def stop_others():
+    """Stops them and removes the init script from the start-up, or they would come back at the next boot."""
+    if os.path.exists("/etc/init.d/openvpn"):
+        for cmd in (["/etc/init.d/openvpn", "stop"], ["update-rc.d", "-f", "openvpn", "remove"]):
+            try:
+                subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
+            except (OSError, subprocess.SubprocessError):
+                pass
+    _stop(other_pids())
+
+
+def restore_dns():
+    """Same as dns.sh down: also used when OpenVPN was killed or the box lost power."""
+    backup = RESOLV + ".openvpnmanager"
+    if os.path.isfile(backup):
+        if read_text(RESOLV).startswith("# OpenVpnManager"):
+            with open(RESOLV, "w") as f:
+                f.write(read_text(backup))
+        os.remove(backup)
+
+
+def valid_ip(text):
+    p = text.strip().split(".")
+    return len(p) == 4 and all(x.isdigit() and int(x) < 256 for x in p) and p[0] != "0"
+
+
+def connect(name, dns="vpn", servers=()):
+    """Starts OpenVPN for a profile. dns: vpn (from the server), custom (servers) or keep."""
+    b = binary()
+    if not b:
+        raise VpnError("no_openvpn")
+    disconnect(manual=False)
+    profile = Profile(name)
+    private_dir(RUN_DIR)
+    if not os.path.exists("/dev/net/tun"):
+        try:
+            subprocess.run(["modprobe", "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    ver = version()
+    write_private(_run("active.ovpn"), runtime_config(read_text(os.path.join(profile.dir, CONF)), ver))
+    write_private(_run("active.json"), json.dumps({"name": name, "started": time.time()}))
+    write_private(_run("dns.conf"), " ".join(s for s in servers if valid_ip(s)) if dns == "custom" else "")
+    write_private(_run("openvpn.log"), "")
+    cmd = [b, "--cd", profile.dir, "--config", _run("active.ovpn"), "--daemon", "openvpnmanager",
+           "--writepid", _run("openvpn.pid"), "--log", _run("openvpn.log"), "--verb", "4" if debug_state["on"] else "3"]
+    if dns != "keep":
+        hook = os.path.join(PLUGIN_DIR, "dns.sh")
+        cmd += ["--script-security", "2", "--up", "/bin/sh " + hook, "--down", "/bin/sh " + hook]
+    if ver >= (2, 7):
+        cmd += ["--dns-updown", "disable"]
+    log("connect %s: OpenVPN %s, dns %s, %s" % (name, ".".join(map(str, ver)), dns, " ".join(cmd)))
+    r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+    log("openvpn started, exit code %d" % r.returncode)
+    if r.returncode:
+        with open(_run("openvpn.log"), "ab") as f:
+            f.write(r.stdout)
+    return name
+
+
+def disconnect(manual=True):
+    pid = our_pid()
+    if pid:
+        log("disconnect, pid %d" % pid)
+        _stop([pid])
+    restore_dns()
+    for n in ("openvpn.pid", "active.json", "active.ovpn"):
+        try:
+            os.remove(_run(n))
+        except OSError:
+            pass
+    if manual:  # a GUI restart must not reconnect; RUN_DIR is empty again after a reboot
+        private_dir(RUN_DIR)
+        write_private(_run("manual_off"), "")
+    elif os.path.exists(_run("manual_off")):
+        os.remove(_run("manual_off"))
+
+
+# ---------------------------------------------------------------- state
+PROBLEMS = (
+    ("auth", r"AUTH_FAILED|auth-failure"),
+    ("resolve", r"Cannot resolve host"),
+    ("cert", r"VERIFY ERROR|certificate verify failed|ca md too weak|CA signature digest algorithm too weak"),
+    ("keypass", r"private key password|bad decrypt|Cannot load private key"),
+    ("tun", r"Cannot open TUN/TAP|/dev/net/tun|Cannot allocate TUN"),
+    ("cipher", r"ailed to negotiate cipher|Unsupported cipher|Cipher .* not supported"),
+    ("options", r"Options error|Unrecognized option"),
+    ("server", r"TLS key negotiation failed|TLS handshake failed|Connection refused|timed out|No route to host|"
+               r"Network is unreachable|Connection reset"),
+)
+_TIME = (re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)"), "%Y-%m-%d %H:%M:%S",
+         re.compile(r"^(\w{3} \w{3} +\d+ \d\d:\d\d:\d\d \d{4})"), "%a %b %d %H:%M:%S %Y")
+
+
+def _line_time(line):
+    for rx, fmt in (_TIME[:2], _TIME[2:]):
+        m = rx.match(line)
+        if m:
+            try:
+                return time.mktime(time.strptime(m.group(1), fmt))
+            except ValueError:
+                pass
+    return time.time()
+
+
+class Monitor(object):
+    """Follows the OpenVPN log and answers: off, connecting, connected, retrying or failed."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.key, self.pos, self.rest = None, 0, ""
+        self.up, self.since, self.problem, self.detail, self.dev, self.address = False, 0, None, "", None, ""
+        self.was_up = self.seen = False
+
+    def _feed(self, line):
+        if "Initialization Sequence Completed" in line:
+            self.up, self.was_up, self.since, self.problem = True, True, _line_time(line), None
+            return
+        if "process restarting" in line or "Restart pause" in line or "process exiting" in line:
+            self.up = False
+        m = re.search(r"(?:TUN/TAP|DCO) device (\S+) opened", line)
+        if m:
+            self.dev = m.group(1)
+        m = re.search(r"net_addr_v4_add: ([\d.]+)|ifconfig \S+ ([\d.]+)|addr add dev \S+ (?:local )?([\d.]+)", line)
+        if m:
+            self.address = m.group(1) or m.group(2) or m.group(3)
+        if not self.up:
+            for code, rx in PROBLEMS:
+                if re.search(rx, line):
+                    # the first cause is the useful one: later lines are its consequences
+                    if self.problem in (None, "server", "resolve"):
+                        self.problem, self.detail = code, re.sub(r"^.*?(?:us=\d+ |\d{4} |:\d\d )", "", line)[:160]
+                    break
+
+    def poll(self):
+        try:
+            active = json.loads(read_text(_run("active.json")) or "{}")
+        except ValueError:
+            active = {}
+        name = active.get("name")
+        if not name:
+            self.reset()
+            return {"state": "off", "name": None}
+        key = (name, active.get("started"))
+        if key != self.key:
+            self.reset()
+            self.key = key
+        try:
+            with open(_run("openvpn.log"), "rb") as f:
+                f.seek(self.pos)
+                data = f.read()
+            self.pos += len(data)
+        except OSError:
+            data = b""
+        parts = (self.rest + data.decode("utf-8", "replace")).split("\n")
+        self.rest = parts.pop()
+        for line in parts:
+            self._feed(line)
+        alive = our_pid()
+        self.seen |= bool(alive)
+        if not alive:
+            # openvpn needs a moment to write its pid after the start
+            young = time.time() - active.get("started", 0) < 3 and not self.problem and not self.seen
+            state = "connecting" if young else "failed"
+        elif self.up:
+            state = "connected"
+        else:
+            state = "retrying" if self.was_up or self.problem else "connecting"
+        rx = tx = 0
+        if self.dev and state == "connected":
+            try:
+                rx, tx = [int(read_text("/sys/class/net/%s/statistics/%s_bytes" % (self.dev, d), 40)) for d in ("rx", "tx")]
+            except ValueError:
+                pass
+        return {"state": state, "name": name, "problem": self.problem, "detail": self.detail, "since": self.since,
+                "address": self.address, "rx": rx, "tx": tx}
+
+
+def nameservers():
+    return re.findall(r"^\s*nameserver\s+(\S+)", read_text(RESOLV), re.M)
+
+
+def log_text(limit=60000):
+    try:
+        with open(_run("openvpn.log"), "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - limit))
+            return f.read().decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+
+
+def autostart(name, dns, servers):
+    """At the start of the GUI: tidy up after a power cut, then connect."""
+    if our_pid():
+        return False
+    restore_dns()
+    if not name or os.path.exists(_run("manual_off")) or not os.path.isfile(os.path.join(PROFILES, name, CONF)):
+        return False
+    p = Profile(name)
+    if p.needs_login() or p.needs_keypass() or other_pids():
+        return False
+    connect(name, dns, servers)
+    return True

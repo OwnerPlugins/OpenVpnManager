@@ -1,0 +1,1273 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenVpnManager 1.0\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ui.py:217 plugin.py:91
+#, python-format
+msgid ""
+"Unexpected error:\n"
+"%s"
+msgstr ""
+"Непредвиденная ошибка:\n"
+"%s"
+
+#: guide.py:13
+msgid "Getting started"
+msgstr "Начало работы"
+
+#: guide.py:14
+msgid ""
+"A VPN sends the internet traffic of this box through an encrypted tunnel to "
+"the server you choose. OpenVpnManager works with OpenVPN configurations, the"
+" .ovpn or .conf files given by your VPN provider or your router."
+msgstr ""
+"VPN направляет интернет-трафик этого ресивера через зашифрованный туннель на"
+" выбранный вами сервер. OpenVpnManager работает с конфигурациями OpenVPN, то"
+" есть с файлами .ovpn или .conf от вашего VPN-провайдера или роутера."
+
+#: guide.py:17
+msgid ""
+"1. Copy your files to /tmp or to a USB stick: the .ovpn file with its "
+"certificates, or the zip of the provider."
+msgstr ""
+"1. Скопируйте файлы в /tmp или на USB-флешку: файл .ovpn с сертификатами или"
+" zip-архив провайдера."
+
+#: guide.py:19
+msgid ""
+"2. Press YELLOW (Import): the files are found by themselves. Mark the ones "
+"you want and press GREEN."
+msgstr ""
+"2. Нажмите ЖЁЛТУЮ (Импорт): файлы найдутся сами. Отметьте нужные и нажмите "
+"ЗЕЛЁНУЮ."
+
+#: guide.py:20
+msgid ""
+"3. If asked, type the username and password. With many providers they are "
+"NOT those of the website: look for \"OpenVPN\" or \"manual setup\" in your "
+"account."
+msgstr ""
+"3. Если потребуется, введите имя пользователя и пароль. У многих провайдеров"
+" это НЕ данные с сайта: ищите в личном кабинете \"OpenVPN\" или \"ручная "
+"настройка\"."
+
+#: guide.py:22
+msgid ""
+"4. Choose the VPN and press OK. When the shield is green you are connected."
+msgstr "4. Выберите VPN и нажмите OK. Если щит зелёный, вы подключены."
+
+#: guide.py:24
+msgid "Main screen"
+msgstr "Главный экран"
+
+#: guide.py:25
+msgid ""
+"Left: your VPNs. Right: the connection, with the address the internet sees "
+"and its country."
+msgstr ""
+"Слева: ваши VPN. Справа: соединение, адрес, который видит интернет, и его "
+"страна."
+
+#: guide.py:26
+msgid ""
+"OK / GREEN: connect or disconnect the highlighted VPN. If another one is "
+"active it is closed first."
+msgstr ""
+"OK / ЗЕЛЁНАЯ: подключить или отключить выбранную VPN. Если активна другая, "
+"сначала закроется она."
+
+#: guide.py:27
+msgid "YELLOW: import new configurations."
+msgstr "ЖЁЛТАЯ: импорт новых конфигураций."
+
+#: guide.py:28
+msgid "BLUE: settings."
+msgstr "СИНЯЯ: настройки."
+
+#: guide.py:29
+msgid "MENU: login, rename, delete, connection log, guide, information."
+msgstr ""
+"MENU: логин, переименование, удаление, журнал соединения, руководство, "
+"информация."
+
+#: guide.py:30
+msgid "EXIT: closes this window, the VPN stays connected."
+msgstr "EXIT: закрывает это окно, VPN остаётся подключённой."
+
+#: guide.py:31
+msgid "INFO: version, updates and how to support the project."
+msgstr "INFO: версия, обновления и как поддержать проект."
+
+#: guide.py:32
+msgid ""
+"Colours of the shield: green connected, yellow connecting, red error, grey "
+"off."
+msgstr ""
+"Цвета щита: зелёный подключено, жёлтый подключение, красный ошибка, серый "
+"выключено."
+
+#: guide.py:34
+msgid "Importing"
+msgstr "Импорт файлов"
+
+#: guide.py:35
+msgid ""
+"The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. "
+"BLUE: choose another folder."
+msgstr ""
+"Поиск идёт в /tmp, USB, на жёстком диске, в /media/hdd/vpn и /etc/openvpn. "
+"СИНЯЯ: выбрать другую папку."
+
+#: guide.py:36
+msgid ""
+"OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, "
+"GREEN imports the highlighted one."
+msgstr ""
+"OK отмечает файл, ЖЁЛТАЯ отмечает все, ЗЕЛЁНАЯ импортирует. Если ничего не "
+"отмечено, импортируется выделенный файл."
+
+#: guide.py:38
+msgid ""
+"Certificates and keys must be in the same folder as the .ovpn file, or in "
+"the same zip."
+msgstr ""
+"Сертификаты и ключи должны лежать в той же папке, что и файл .ovpn, или в "
+"том же zip-архиве."
+
+#: guide.py:39
+msgid ""
+"To import the login too, add a text file named pass.file: username on the "
+"first line, password on the second."
+msgstr ""
+"Чтобы импортировать и логин, добавьте текстовый файл pass.file: имя "
+"пользователя в первой строке, пароль во второй."
+
+#: guide.py:41
+msgid ""
+"Everything is copied inside the box, readable by the system only: then you "
+"can remove the USB stick and delete the originals."
+msgstr ""
+"Всё копируется внутрь ресивера и доступно только системе: потом можно вынуть"
+" флешку и удалить оригиналы."
+
+#: guide.py:43
+msgid ""
+"For your safety, commands inside the configurations are removed: a file from"
+" the internet cannot run programs on the box."
+msgstr ""
+"Для безопасности команды внутри конфигураций удаляются: файл из интернета не"
+" сможет запускать программы на ресивере."
+
+#: guide.py:46 plugin.py:157 plugin.py:383 plugin.py:697
+msgid "Settings"
+msgstr "Настройки"
+
+#: guide.py:47 plugin.py:711
+msgid ""
+"Connect at startup: when the box starts, the last VPN used connects by "
+"itself."
+msgstr ""
+"Подключать при запуске: при включении ресивера последняя использованная VPN "
+"подключится сама."
+
+#: guide.py:48 plugin.py:713
+msgid ""
+"DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
+"addresses you type. \"Do not change\" keeps those of your network, and your "
+"internet provider can see which sites you open."
+msgstr ""
+"DNS-серверы: \"От VPN\" самый безопасный вариант. \"Свои\" использует два "
+"введённых адреса. \"Не менять\" оставляет серверы вашей сети, и интернет-"
+"провайдер видит, какие сайты вы открываете."
+
+#: guide.py:50 plugin.py:728
+msgid ""
+"Show public address: asks ipinfo.io (or ip-api.com) which address the "
+"internet sees. Turn it off if you do not want this request."
+msgstr ""
+"Показывать внешний адрес: спрашивает у ipinfo.io (или ip-api.com), какой "
+"адрес видит интернет. Выключите, если такой запрос не нужен."
+
+#: guide.py:52 plugin.py:717
+msgid "Changes to the DNS apply from the next connection."
+msgstr "Изменения DNS действуют со следующего подключения."
+
+#: guide.py:53 plugin.py:720
+msgid ""
+"Restart the streaming: when the VPN connects or disconnects, an internet "
+"channel being watched starts again by itself, with the new address."
+msgstr ""
+"Перезапускать стриминг: когда VPN подключается или отключается, "
+"просматриваемый интернет-канал сам запускается заново с новым адресом."
+
+#: guide.py:55 plugin.py:723
+msgid ""
+"Notices on screen: while you watch TV, tells you if the VPN drops and when "
+"it comes back."
+msgstr ""
+"Уведомления на экране: во время просмотра ТВ сообщает, если VPN оборвалась и"
+" когда она вернулась."
+
+#: guide.py:56 plugin.py:734
+msgid ""
+"Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
+"look for a problem. Usernames and passwords are never written."
+msgstr ""
+"Журнал отладки: записывает всё, что делают плагин и OpenVPN. Включайте "
+"только для поиска проблемы. Имена и пароли никогда не записываются."
+
+#: guide.py:58 plugin.py:737
+msgid ""
+"Log folder: where logs and reports are saved. If the drive is missing, /tmp "
+"is used."
+msgstr ""
+"Папка журналов: здесь сохраняются журналы и отчёты. Если диска нет, "
+"используется /tmp."
+
+#: guide.py:60
+msgid "Tests and details"
+msgstr "Тесты и подробности"
+
+#: guide.py:61
+msgid ""
+"On the main screen: 1 speed test, 2 connection details, 3 privacy test, 4 "
+"ping of the servers."
+msgstr ""
+"На главном экране: 1 тест скорости, 2 сведения о соединении, 3 тест "
+"приватности, 4 пинг серверов."
+
+#: guide.py:62
+msgid ""
+"Speed test: GREEN measures download, upload and ping. BLUE compares the line"
+" without VPN and with the VPN, then puts everything back as it was."
+msgstr ""
+"Тест скорости: ЗЕЛЁНАЯ измеряет загрузку, отдачу и пинг. СИНЯЯ сравнивает "
+"линию без VPN и с VPN, а затем возвращает всё как было."
+
+#: guide.py:64
+msgid ""
+"Connection details: public and local address, tunnel, encryption, "
+"certificates, DNS and traffic, updated every 2 seconds."
+msgstr ""
+"Сведения о соединении: внешний и локальный адрес, туннель, шифрование, "
+"сертификаты, DNS и трафик, обновление каждые 2 секунды."
+
+#: guide.py:66
+msgid ""
+"Privacy test: checks the address seen by the sites, the path of the traffic,"
+" the DNS servers and IPv6. The first time do it once without VPN: this is "
+"how the plugin learns to recognize your provider."
+msgstr ""
+"Тест приватности: проверяет адрес, который видят сайты, путь трафика, DNS-"
+"серверы и IPv6. Первый раз сделайте его без VPN: так плагин научится "
+"узнавать вашего провайдера."
+
+#: guide.py:68
+msgid ""
+"Ping: when possible it is measured with a real OpenVPN packet. No number "
+"means that the server does not answer to tests, but it may work."
+msgstr ""
+"Пинг: по возможности измеряется настоящим пакетом OpenVPN. Если числа нет, "
+"сервер не отвечает на тесты, но может работать."
+
+#: guide.py:71
+msgid "Problems"
+msgstr "Проблемы"
+
+#: guide.py:72
+msgid ""
+"Login rejected: check username and password (MENU), capital letters "
+"included, and that the subscription is active."
+msgstr ""
+"Вход отклонён: проверьте имя и пароль (MENU), включая заглавные буквы, и "
+"активна ли подписка."
+
+#: guide.py:74
+msgid ""
+"Server not reachable: try another server, or a TCP configuration instead of "
+"UDP."
+msgstr ""
+"Сервер недоступен: попробуйте другой сервер или конфигурацию TCP вместо UDP."
+
+#: guide.py:75
+msgid ""
+"Server name not found: the box has no internet or its DNS does not answer. "
+"Disconnect and check the network."
+msgstr ""
+"Имя сервера не найдено: у ресивера нет интернета или его DNS не отвечает. "
+"Отключите VPN и проверьте сеть."
+
+#: guide.py:77
+msgid ""
+"Certificate not valid: check the date and time of the box, then download the"
+" files again from the provider."
+msgstr ""
+"Сертификат недействителен: проверьте дату и время ресивера, затем снова "
+"скачайте файлы у провайдера."
+
+#: guide.py:79
+msgid ""
+"Connected but slow: choose a closer server. Encryption is heavy for older "
+"boxes."
+msgstr ""
+"Подключено, но медленно: выберите сервер поближе. Шифрование тяжело для "
+"старых ресиверов."
+
+#: guide.py:80
+msgid ""
+"Channels or cards do not work with the VPN on: the provider of the service "
+"may block VPN addresses. Disconnect and try again."
+msgstr ""
+"Каналы или карты не работают с VPN: поставщик услуги может блокировать "
+"адреса VPN. Отключите и попробуйте снова."
+
+#: guide.py:82
+msgid ""
+"MENU > Logs and report: BLUE prepares a file without addresses and names, to"
+" ask for help on the forum."
+msgstr ""
+"MENU > Журналы и отчёт: СИНЯЯ готовит файл без адресов и имён, чтобы "
+"попросить помощи на форуме."
+
+#: guide.py:123 plugin.py:161 plugin.py:384
+msgid "Guide"
+msgstr "Руководство"
+
+#: guide.py:123 plugin.py:492 plugin.py:542 plugin.py:653 plugin.py:697
+#: plugin.py:814 plugin.py:883 tests.py:200 tests.py:381 tests.py:491
+msgid "Back"
+msgstr "Назад"
+
+#: guide.py:124
+msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
+msgstr "ВВЕРХ / ВНИЗ: тема   ВЛЕВО / ВПРАВО: прокрутка"
+
+#: plugin.py:59 tests.py:465
+msgid "Connected"
+msgstr "Подключено"
+
+#: plugin.py:59
+msgid "Connecting..."
+msgstr "Подключение..."
+
+#: plugin.py:59
+msgid "Trying again..."
+msgstr "Новая попытка..."
+
+#: plugin.py:60
+msgid "Not connected: error"
+msgstr "Не подключено: ошибка"
+
+#: plugin.py:60
+msgid "Not connected"
+msgstr "Не подключено"
+
+#: plugin.py:68
+msgid "Login rejected by the server: check username and password (MENU)."
+msgstr "Сервер отклонил вход: проверьте имя и пароль (MENU)."
+
+#: plugin.py:69
+msgid "Server name not found: check the internet connection of the box."
+msgstr "Имя сервера не найдено: проверьте подключение ресивера к интернету."
+
+#: plugin.py:70
+msgid "The server does not answer. Try another server or a TCP configuration."
+msgstr "Сервер не отвечает. Попробуйте другой сервер или конфигурацию TCP."
+
+#: plugin.py:71
+msgid ""
+"Certificate not valid: check date and time of the box, or download the files"
+" again."
+msgstr ""
+"Сертификат недействителен: проверьте дату и время ресивера или скачайте "
+"файлы заново."
+
+#: plugin.py:72
+msgid "The password of the private key is wrong."
+msgstr "Неверный пароль закрытого ключа."
+
+#: plugin.py:73
+msgid ""
+"The network driver \"tun\" is missing: install the package kernel-module-"
+"tun."
+msgstr "Нет сетевого драйвера \"tun\": установите пакет kernel-module-tun."
+
+#: plugin.py:74
+msgid "The server uses an encryption that this OpenVPN does not support."
+msgstr "Сервер использует шифрование, которое этот OpenVPN не поддерживает."
+
+#: plugin.py:75
+msgid "OpenVPN does not accept an option of this configuration:"
+msgstr "OpenVPN не принимает параметр этой конфигурации:"
+
+#: plugin.py:76 plugin.py:336
+msgid "OpenVPN is not installed on this box."
+msgstr "OpenVPN не установлен на этом ресивере."
+
+#: plugin.py:77
+msgid "Missing files, put them next to the configuration:"
+msgstr "Не хватает файлов, положите их рядом с конфигурацией:"
+
+#: plugin.py:78
+msgid "This is a WireGuard configuration: only OpenVPN is supported."
+msgstr "Это конфигурация WireGuard: поддерживается только OpenVPN."
+
+#: plugin.py:79
+msgid "The configuration is damaged or incomplete:"
+msgstr "Конфигурация повреждена или неполная:"
+
+#: plugin.py:80
+msgid "This name already exists:"
+msgstr "Такое имя уже существует:"
+
+#: plugin.py:83
+msgid "OpenVPN stopped: see the connection log (MENU)."
+msgstr "OpenVPN остановился: смотрите журнал соединения (MENU)."
+
+#: plugin.py:100 tests.py:350
+msgid "does not answer"
+msgstr "не отвечает"
+
+#: plugin.py:112
+msgid "Password of the VPN"
+msgstr "Пароль VPN"
+
+#: plugin.py:118
+msgid "Username of the VPN (not always the one of the website)"
+msgstr "Имя пользователя VPN (не всегда как на сайте)"
+
+#: plugin.py:126
+msgid "Password of the private key"
+msgstr "Пароль закрытого ключа"
+
+#: plugin.py:157
+msgid "Exit"
+msgstr "Выход"
+
+#: plugin.py:157 plugin.py:293 plugin.py:383 plugin.py:542
+msgid "Import"
+msgstr "Импорт"
+
+#: plugin.py:159 plugin.py:377 tests.py:200
+msgid "Speed test"
+msgstr "Тест скорости"
+
+#: plugin.py:159
+msgid "Details"
+msgstr "Подробности"
+
+#: plugin.py:159 plugin.py:378 tests.py:381 tests.py:491
+msgid "Privacy test"
+msgstr "Тест приватности"
+
+#: plugin.py:167
+msgid "SELECTED VPN"
+msgstr "ВЫБРАННАЯ VPN"
+
+#: plugin.py:264
+msgid "Import your first VPN"
+msgstr "Импортируйте первую VPN"
+
+#: plugin.py:265
+msgid "Copy the .ovpn files to /tmp or USB, then press OK"
+msgstr "Скопируйте файлы .ovpn в /tmp или на USB и нажмите OK"
+
+#: plugin.py:273
+msgid "The traffic goes through your normal line"
+msgstr "Трафик идёт по обычной линии"
+
+#: plugin.py:276 tests.py:444
+msgid "Public address"
+msgstr "Внешний адрес"
+
+#: plugin.py:276 tests.py:445
+msgid "Place"
+msgstr "Место"
+
+#: plugin.py:277 tests.py:446
+msgid "Provider"
+msgstr "Провайдер"
+
+#: plugin.py:277 tests.py:448
+msgid "Local address"
+msgstr "Локальный адрес"
+
+#: plugin.py:278
+msgid "DNS"
+msgstr "DNS"
+
+#: plugin.py:280 tests.py:433
+msgid "VPN address"
+msgstr "Адрес VPN"
+
+#: plugin.py:280 tests.py:430
+msgid "Connected for"
+msgstr "В сети"
+
+#: plugin.py:281 tests.py:431
+msgid "Received / sent"
+msgstr "Получено / отправлено"
+
+#: plugin.py:294
+msgid "Press HELP at any time: the guide explains everything step by step."
+msgstr "В любой момент нажмите HELP: руководство объясняет всё шаг за шагом."
+
+#: plugin.py:296
+msgid "not needed"
+msgstr "не нужен"
+
+#: plugin.py:296
+msgid "missing"
+msgstr "отсутствует"
+
+#: plugin.py:299
+msgid "Login"
+msgstr "Логин"
+
+#: plugin.py:301
+msgid "Disconnect"
+msgstr "Отключить"
+
+#: plugin.py:301
+msgid "Connect"
+msgstr "Подключить"
+
+#: plugin.py:303 plugin.py:324 plugin.py:447 plugin.py:609 plugin.py:898
+#: plugin.py:913 tests.py:504
+msgid "Please wait..."
+msgstr "Подождите..."
+
+#: plugin.py:305 plugin.py:503
+msgid "Measuring the ping of the servers..."
+msgstr "Измерение пинга серверов..."
+
+#: plugin.py:309
+msgid "OK: disconnect. You can close this window, the VPN stays on."
+msgstr "OK: отключить. Окно можно закрыть, VPN останется включённой."
+
+#: plugin.py:311
+msgid "Connecting: it usually takes less than 20 seconds."
+msgstr "Подключение: обычно занимает меньше 20 секунд."
+
+#: plugin.py:313
+msgid "OK: connect. Username and password will be asked."
+msgstr "OK: подключить. Будут запрошены имя и пароль."
+
+#: plugin.py:315
+msgid "OK: connect. MENU: login, rename, delete. HELP: guide."
+msgstr ""
+"OK: подключить. MENU: логин, переименование, удаление. HELP: руководство."
+
+#: plugin.py:337
+msgid "Install it now from the image feed?"
+msgstr "Установить сейчас из фида образа?"
+
+#: plugin.py:344
+msgid ""
+"Another OpenVPN is already running, started by another plugin or by the system.\n"
+"Stop it and remove it from the startup?"
+msgstr ""
+"Уже работает другой OpenVPN, запущенный другим плагином или системой.\n"
+"Остановить его и убрать из автозапуска?"
+
+#: plugin.py:370
+msgid "Installing OpenVPN"
+msgstr "Установка OpenVPN"
+
+#: plugin.py:377 tests.py:381
+msgid "Connection details"
+msgstr "Сведения о соединении"
+
+#: plugin.py:378 plugin.py:492
+msgid "Ping of the servers"
+msgstr "Пинг серверов"
+
+#: plugin.py:381
+msgid "Username and password"
+msgstr "Имя пользователя и пароль"
+
+#: plugin.py:382
+msgid "Rename"
+msgstr "Переименовать"
+
+#: plugin.py:382
+msgid "Delete"
+msgstr "Удалить"
+
+#: plugin.py:383 plugin.py:814
+msgid "Logs and report"
+msgstr "Журналы и отчёт"
+
+#: plugin.py:384 plugin.py:883
+msgid "Information and updates"
+msgstr "Информация и обновления"
+
+#: plugin.py:395
+msgid "Disconnect this VPN first."
+msgstr "Сначала отключите эту VPN."
+
+#: plugin.py:397
+msgid "New name"
+msgstr "Новое имя"
+
+#: plugin.py:399
+#, python-format
+msgid "Delete %s with its certificates and login?"
+msgstr "Удалить %s вместе с сертификатами и логином?"
+
+#: plugin.py:492 tests.py:491
+msgid "Repeat"
+msgstr "Повторить"
+
+#: plugin.py:511
+msgid "The fastest server is on top. OK: go to that VPN."
+msgstr "Самый быстрый сервер вверху. OK: перейти к этой VPN."
+
+#: plugin.py:512
+msgid ""
+"With the VPN on, the other servers are measured through the tunnel: "
+"disconnect for the real values."
+msgstr ""
+"При включённой VPN остальные серверы измеряются через туннель: для реальных "
+"значений отключите её."
+
+#: plugin.py:542
+msgid "Mark all"
+msgstr "Отметить все"
+
+#: plugin.py:542 plugin.py:653
+msgid "Choose folder"
+msgstr "Выбрать папку"
+
+#: plugin.py:544
+msgid "HOW TO DO IT"
+msgstr "КАК ЭТО СДЕЛАТЬ"
+
+#: plugin.py:546
+msgid ""
+"1. Copy the .ovpn files with their certificates, or the zip of the provider,"
+" to /tmp or USB."
+msgstr ""
+"1. Скопируйте файлы .ovpn с сертификатами или zip-архив провайдера в /tmp "
+"или на USB."
+
+#: plugin.py:547
+msgid "2. OK marks the ones you want."
+msgstr "2. OK отмечает нужные."
+
+#: plugin.py:547
+msgid "3. GREEN imports them."
+msgstr "3. ЗЕЛЁНАЯ импортирует их."
+
+#: plugin.py:548
+msgid "Then you can delete the originals: the copy stays inside the box."
+msgstr "Потом оригиналы можно удалить: копия остаётся в ресивере."
+
+#: plugin.py:561
+msgid "Searching..."
+msgstr "Поиск..."
+
+#: plugin.py:575
+#, python-format
+msgid "Configurations found: %d"
+msgstr "Найдено конфигураций: %d"
+
+#: plugin.py:576
+msgid "Nothing found. BLUE: choose the folder where the files are."
+msgstr "Ничего не найдено. СИНЯЯ: выберите папку с файлами."
+
+#: plugin.py:586
+msgid "already present"
+msgstr "уже есть"
+
+#: plugin.py:628
+#, python-format
+msgid "Imported: %d"
+msgstr "Импортировано: %d"
+
+#: plugin.py:637
+msgid "This VPN needs username and password. Type them now?"
+msgstr "Для этой VPN нужны имя пользователя и пароль. Ввести сейчас?"
+
+#: plugin.py:653
+msgid "Search here"
+msgstr "Искать здесь"
+
+#: plugin.py:697
+msgid "Change"
+msgstr "Изменить"
+
+#: plugin.py:707
+msgid "Yes"
+msgstr "Да"
+
+#: plugin.py:707
+msgid "No"
+msgstr "Нет"
+
+#: plugin.py:708
+msgid "From the VPN"
+msgstr "От VPN"
+
+#: plugin.py:708
+msgid "Custom"
+msgstr "Свои"
+
+#: plugin.py:708
+msgid "Do not change"
+msgstr "Не менять"
+
+#: plugin.py:709
+msgid "CONNECTION"
+msgstr "СОЕДИНЕНИЕ"
+
+#: plugin.py:710
+msgid "Connect at startup"
+msgstr "Подключать при запуске"
+
+#: plugin.py:712
+msgid "DNS servers"
+msgstr "DNS-серверы"
+
+#: plugin.py:718 tests.py:429 tests.py:444
+msgid "Name"
+msgstr "Имя"
+
+#: plugin.py:719
+msgid "Restart the streaming"
+msgstr "Перезапускать стриминг"
+
+#: plugin.py:722
+msgid "Notices on screen"
+msgstr "Уведомления на экране"
+
+#: plugin.py:724
+msgid "OTHER"
+msgstr "ПРОЧЕЕ"
+
+#: plugin.py:725
+msgid "Order of the list"
+msgstr "Порядок списка"
+
+#: plugin.py:726
+msgid "Order of the list: by name, or by ping with the fastest server first."
+msgstr "Порядок списка: по имени или по пингу, самый быстрый сервер первым."
+
+#: plugin.py:727
+msgid "Show public address"
+msgstr "Показывать внешний адрес"
+
+#: plugin.py:730
+msgid "Show in the extensions menu"
+msgstr "Показывать в меню расширений"
+
+#: plugin.py:731
+msgid ""
+"Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
+" Restart the GUI to apply."
+msgstr ""
+"Открывает OpenVpnManager из меню расширений (долгое нажатие СИНЕЙ на многих "
+"ресиверах). Перезапустите GUI для применения."
+
+#: plugin.py:732
+msgid "LOG"
+msgstr "ЖУРНАЛ"
+
+#: plugin.py:733 plugin.py:814 plugin.py:825
+msgid "Debug log"
+msgstr "Журнал отладки"
+
+#: plugin.py:736
+msgid "Log folder"
+msgstr "Папка журналов"
+
+#: plugin.py:738
+msgid "View logs"
+msgstr "Показать журналы"
+
+#: plugin.py:739
+msgid ""
+"Shows the logs. BLUE prepares a report without addresses and names, to "
+"publish on the forum."
+msgstr ""
+"Показывает журналы. СИНЯЯ готовит отчёт без адресов и имён для публикации на"
+" форуме."
+
+#: plugin.py:780
+msgid "Use this folder"
+msgstr "Использовать эту папку"
+
+#: plugin.py:792
+msgid "This folder is read-only: choose another one."
+msgstr "Эта папка только для чтения: выберите другую."
+
+#: plugin.py:804
+#, python-format
+msgid "This is not a valid address: %s"
+msgstr "Недопустимый адрес: %s"
+
+#: plugin.py:814 tests.py:381
+msgid "Refresh"
+msgstr "Обновить"
+
+#: plugin.py:814
+msgid "Prepare report"
+msgstr "Создать отчёт"
+
+#: plugin.py:825
+msgid "Connection log"
+msgstr "Журнал соединения"
+
+#: plugin.py:832
+msgid "The log is empty. Turn on the debug log in the settings."
+msgstr "Журнал пуст. Включите журнал отладки в настройках."
+
+#: plugin.py:833
+msgid "The log is empty: connect a VPN first."
+msgstr "Журнал пуст: сначала подключите VPN."
+
+#: plugin.py:863
+#, python-format
+msgid ""
+"Report saved in %s\n"
+"Addresses, names and logins are hidden, but read it before you publish it."
+msgstr ""
+"Отчёт сохранён в %s\n"
+"Адреса, имена и логины скрыты, но прочтите его перед публикацией."
+
+#: plugin.py:883
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: plugin.py:887
+msgid "Independent plugin, not affiliated with OpenVPN Inc."
+msgstr "Независимый плагин, не связан с OpenVPN Inc."
+
+#: plugin.py:888
+msgid "Do you like this plugin? Offer me a coffee!"
+msgstr "Нравится плагин? Угостите меня кофе!"
+
+#: plugin.py:890
+msgid "GREEN: looks for a new version on GitHub."
+msgstr "ЗЕЛЁНАЯ: ищет новую версию на GitHub."
+
+#: plugin.py:903
+msgid "Install"
+msgstr "Установить"
+
+#: plugin.py:904
+#, python-format
+msgid "Version %s is available. YELLOW installs it."
+msgstr "Доступна версия %s. ЖЁЛТАЯ установит её."
+
+#: plugin.py:905
+msgid "You have the latest version."
+msgstr "У вас последняя версия."
+
+#: plugin.py:908
+#, python-format
+msgid "Update not possible: %s"
+msgstr "Обновление не удалось: %s"
+
+#: plugin.py:920
+msgid "Update installed. Restart the GUI now?"
+msgstr "Обновление установлено. Перезапустить GUI сейчас?"
+
+#: plugin.py:960
+#, python-format
+msgid "The VPN %s was interrupted: the traffic may go out without protection."
+msgstr "VPN %s прервана: трафик может идти без защиты."
+
+#: plugin.py:963
+#, python-format
+msgid "The VPN %s is connected again."
+msgstr "VPN %s снова подключена."
+
+#: plugin.py:1004
+msgid "OpenVPN connections, made simple"
+msgstr "Соединения OpenVPN без сложностей"
+
+#: tests.py:33
+#, python-format
+msgid "%d d"
+msgstr "%d д"
+
+#: tests.py:89
+msgid "Measuring the ping..."
+msgstr "Измерение пинга..."
+
+#: tests.py:93
+msgid "Testing the download..."
+msgstr "Тест загрузки..."
+
+#: tests.py:94
+msgid "Testing the upload..."
+msgstr "Тест отдачи..."
+
+#: tests.py:115
+msgid "Looking for the closest server..."
+msgstr "Поиск ближайшего сервера..."
+
+#: tests.py:118
+msgid "No test server answers: check the internet connection."
+msgstr ""
+"Ни один тестовый сервер не отвечает: проверьте подключение к интернету."
+
+#: tests.py:128
+msgid "Disconnecting the VPN..."
+msgstr "Отключение VPN..."
+
+#: tests.py:132
+msgid "Connecting the VPN..."
+msgstr "Подключение VPN..."
+
+#: tests.py:144
+msgid "The VPN did not connect: the comparison was not completed."
+msgstr "VPN не подключилась: сравнение не завершено."
+
+#: tests.py:152 tests.py:211
+msgid "Without VPN"
+msgstr "Без VPN"
+
+#: tests.py:156 tests.py:212
+msgid "With VPN"
+msgstr "С VPN"
+
+#: tests.py:200 tests.py:326
+msgid "Start"
+msgstr "Старт"
+
+#: tests.py:200 tests.py:209 tests.py:326 tests.py:429
+msgid "Server"
+msgstr "Сервер"
+
+#: tests.py:200 tests.py:326
+msgid "Compare"
+msgstr "Сравнить"
+
+#: tests.py:202
+msgid "DOWNLOAD"
+msgstr "ЗАГРУЗКА"
+
+#: tests.py:202
+msgid "UPLOAD"
+msgstr "ОТДАЧА"
+
+#: tests.py:208
+msgid "COMPARISON"
+msgstr "СРАВНЕНИЕ"
+
+#: tests.py:210
+msgid "Date"
+msgstr "Дата"
+
+#: tests.py:235
+msgid "Press GREEN to start the test"
+msgstr "Нажмите ЗЕЛЁНУЮ, чтобы начать тест"
+
+#: tests.py:236 tests.py:263 tests.py:355
+#, python-format
+msgid "Server: %s"
+msgstr "Сервер: %s"
+
+#: tests.py:236 tests.py:346
+msgid "automatic, the closest one"
+msgstr "автоматически, ближайший"
+
+#: tests.py:281
+msgid ""
+"The two tests used different servers, so they cannot be compared. BLUE "
+"repeats both on the same server."
+msgstr ""
+"Тесты использовали разные серверы, сравнивать их нельзя. СИНЯЯ повторит оба "
+"на одном сервере."
+
+#: tests.py:283
+#, python-format
+msgid "With the VPN you keep %d%% of the download speed of your line."
+msgstr "С VPN у вас остаётся %d%% скорости загрузки вашей линии."
+
+#: tests.py:288
+msgid ""
+"BLUE: measures the line without VPN and then with the VPN, and shows the "
+"difference."
+msgstr "СИНЯЯ: измеряет линию без VPN, затем с VPN и показывает разницу."
+
+#: tests.py:294
+msgid "The test did not work: try another server (YELLOW)."
+msgstr "Тест не удался: попробуйте другой сервер (ЖЁЛТАЯ)."
+
+#: tests.py:295
+msgid "Excellent: enough for 4K streaming."
+msgstr "Отлично: хватает для стриминга 4K."
+
+#: tests.py:296
+msgid "Good: enough for Full HD, 4K may stop."
+msgstr "Хорошо: хватает для Full HD, 4K может прерываться."
+
+#: tests.py:297
+msgid "Enough for HD, Full HD may stop."
+msgstr "Хватает для HD, Full HD может прерываться."
+
+#: tests.py:297
+msgid "Slow: only SD streaming."
+msgstr "Медленно: только стриминг SD."
+
+#: tests.py:299
+msgid "The delay changes a lot: live channels may freeze."
+msgstr "Задержка сильно меняется: прямые эфиры могут зависать."
+
+#: tests.py:301
+msgid "High ping: changing channel may be slow."
+msgstr "Высокий пинг: переключение каналов может быть медленным."
+
+#: tests.py:308
+msgid "Stopping..."
+msgstr "Остановка..."
+
+#: tests.py:316
+msgid "Stop"
+msgstr "Стоп"
+
+#: tests.py:331 tests.py:339 tests.py:510
+msgid "Test stopped"
+msgstr "Тест остановлен"
+
+#: tests.py:331
+msgid "Test completed"
+msgstr "Тест завершён"
+
+#: tests.py:356
+msgid "Server of the speed test"
+msgstr "Сервер теста скорости"
+
+#: tests.py:362
+msgid "First choose a VPN that is ready to connect."
+msgstr "Сначала выберите VPN, готовую к подключению."
+
+#: tests.py:364
+#, python-format
+msgid ""
+"The speed is measured twice: without VPN and with %s.\n"
+"During the first test the traffic uses your normal line, outside the VPN. Continue?"
+msgstr ""
+"Скорость измеряется дважды: без VPN и с %s.\n"
+"Во время первого теста трафик идёт по обычной линии, вне VPN. Продолжить?"
+
+#: tests.py:381
+msgid "Save to file"
+msgstr "Сохранить в файл"
+
+#: tests.py:421
+msgid "VPN CONNECTION"
+msgstr "СОЕДИНЕНИЕ VPN"
+
+#: tests.py:421
+msgid "State"
+msgstr "Состояние"
+
+#: tests.py:428 tests.py:465
+msgid "through the VPN"
+msgstr "через VPN"
+
+#: tests.py:428 tests.py:464
+msgid "outside the VPN"
+msgstr "вне VPN"
+
+#: tests.py:429
+msgid "Server address"
+msgstr "Адрес сервера"
+
+#: tests.py:430
+msgid "Protocol"
+msgstr "Протокол"
+
+#: tests.py:432
+msgid "Speed now"
+msgstr "Текущая скорость"
+
+#: tests.py:433
+msgid "TUNNEL"
+msgstr "ТУННЕЛЬ"
+
+#: tests.py:433
+msgid "Internet traffic"
+msgstr "Интернет-трафик"
+
+#: tests.py:434 tests.py:448
+msgid "Subnet mask"
+msgstr "Маска подсети"
+
+#: tests.py:434 tests.py:449
+msgid "Gateway"
+msgstr "Шлюз"
+
+#: tests.py:435 tests.py:449
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: tests.py:435
+msgid "Encryption"
+msgstr "Шифрование"
+
+#: tests.py:437
+msgid "Server certificate"
+msgstr "Сертификат сервера"
+
+#: tests.py:438
+msgid "DNS of the VPN"
+msgstr "DNS от VPN"
+
+#: tests.py:444
+msgid "SEEN FROM THE INTERNET"
+msgstr "ВИДНО ИЗ ИНТЕРНЕТА"
+
+#: tests.py:445
+msgid "Region"
+msgstr "Регион"
+
+#: tests.py:447
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+#: tests.py:448
+msgid "HOME NETWORK"
+msgstr "ДОМАШНЯЯ СЕТЬ"
+
+#: tests.py:450
+msgid "Link"
+msgstr "Линк"
+
+#: tests.py:450
+msgid "DNS in use"
+msgstr "Используемый DNS"
+
+#: tests.py:451 tests.py:464
+msgid "active outside the VPN"
+msgstr "активен вне VPN"
+
+#: tests.py:451
+msgid "not active"
+msgstr "не активен"
+
+#: tests.py:452
+msgid "BOX"
+msgstr "РЕСИВЕР"
+
+#: tests.py:452
+msgid "Image"
+msgstr "Образ"
+
+#: tests.py:453
+msgid "not installed"
+msgstr "не установлен"
+
+#: tests.py:476
+#, python-format
+msgid ""
+"Saved in %s\n"
+"It contains your real addresses: do not publish it."
+msgstr ""
+"Сохранено в %s\n"
+"Файл содержит ваши настоящие адреса: не публикуйте его."
+
+#: tests.py:495
+msgid "DNS SERVERS THAT ANSWER FOR YOU"
+msgstr "DNS-СЕРВЕРЫ, КОТОРЫЕ ОТВЕЧАЮТ ЗА ВАС"
+
+#: tests.py:496
+msgid ""
+"The DNS test uses the public service bash.ws, the address comes from "
+"ipinfo.io."
+msgstr "Тест DNS использует публичный сервис bash.ws, адрес даёт ipinfo.io."
+
+#: tests.py:516
+msgid ""
+"Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
+" again."
+msgstr ""
+"Определить нельзя: один раз отключите VPN, повторите тест, затем подключите "
+"и проверьте снова."
+
+#: tests.py:518
+msgid "VPN connected"
+msgstr "VPN подключена"
+
+#: tests.py:518
+msgid "The tunnel is active."
+msgstr "Туннель активен."
+
+#: tests.py:519
+msgid "The VPN is off: sites and provider see your normal line."
+msgstr "VPN выключена: сайты и провайдер видят вашу обычную линию."
+
+#: tests.py:520
+msgid "Hidden address"
+msgstr "Скрытый адрес"
+
+#: tests.py:520
+msgid "Sites see the address of the VPN and not yours."
+msgstr "Сайты видят адрес VPN, а не ваш."
+
+#: tests.py:521
+msgid "Sites see the address of your line."
+msgstr "Сайты видят адрес вашей линии."
+
+#: tests.py:522
+msgid "Traffic in the tunnel"
+msgstr "Трафик в туннеле"
+
+#: tests.py:522
+msgid "All the internet traffic goes through the VPN."
+msgstr "Весь интернет-трафик идёт через VPN."
+
+#: tests.py:523
+msgid "The internet traffic does not go through the VPN."
+msgstr "Интернет-трафик не идёт через VPN."
+
+#: tests.py:524
+msgid "Protected DNS"
+msgstr "Защищённый DNS"
+
+#: tests.py:524
+msgid "Your internet provider does not see the names of the sites you open."
+msgstr "Ваш провайдер не видит имена открываемых сайтов."
+
+#: tests.py:526
+msgid ""
+"Your internet provider can see the names of the sites you open. Settings > "
+"DNS servers."
+msgstr ""
+"Ваш провайдер может видеть имена открываемых сайтов. Настройки > DNS-"
+"серверы."
+
+#: tests.py:527
+msgid "No IPv6 address outside the VPN."
+msgstr "Адреса IPv6 вне VPN нет."
+
+#: tests.py:528
+msgid ""
+"An IPv6 address is active outside the VPN: turn IPv6 off in the network "
+"settings."
+msgstr "Вне VPN активен адрес IPv6: отключите IPv6 в настройках сети."
+
+#: tests.py:547
+msgid "Everything is protected"
+msgstr "Всё защищено"
+
+#: tests.py:547
+msgid "Some data is visible"
+msgstr "Некоторые данные видны"
+
+#: tests.py:548
+msgid "No problem found, but a check is missing"
+msgstr "Проблем не найдено, но одной проверки не хватает"
+
+#: tests.py:551
+msgid "The DNS test did not answer."
+msgstr "Тест DNS не ответил."
