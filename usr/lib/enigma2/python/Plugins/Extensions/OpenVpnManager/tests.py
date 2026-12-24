@@ -109,11 +109,18 @@ class SpeedJob(object):
         netinfo.save(netinfo.SPEED_FILE, data)
         return out
 
-    def pick(self):
+    def pick(self, compare=False):
         if self.server:
             return self.server
         self.live["status"] = _("Looking for the closest server...")
-        best, self.pings = speed_engine.select_server(stop=self.stopped)
+        if not compare:  # the server of the other column, if it was measured today: the two tests can be compared
+            other = netinfo.load(netinfo.SPEED_FILE).get("line" if engine.our_pid() else "vpn") or {}
+            if str(other.get("date")).startswith(time.strftime("%d/%m ")):
+                for server in speed_engine.SERVERS:
+                    if speed_engine.server_label(server) == other.get("server") and speed_engine.measure_ping(
+                            server, 3, self.stopped).ok:
+                        return server
+        best, self.pings = speed_engine.pick_server(stop=self.stopped)
         if not best and not self.cancelled:
             raise ValueError(_("No test server answers: check the internet connection."))
         return best
@@ -148,7 +155,7 @@ class SpeedJob(object):
         try:
             if was:
                 self.switch(False)
-            server = self.pick()
+            server = self.pick(True)
             result = None if self.cancelled else self.measure(server, 0, 50, _("Without VPN") + DOT)
             if self.cancelled:
                 return None

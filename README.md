@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-1.0-blue)
+![Version](https://img.shields.io/badge/version-1.1-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -49,7 +49,8 @@
 ## ✨ Features
 
 - **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates and login
-- **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN
+- **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN, on the fastest server nearby
+- **Large network buffers** for OpenVPN: no packets lost on fast lines
 - **Connection details**: public, local and VPN address, tunnel, encryption, certificates, DNS and live traffic
 - **Privacy test**: address seen by the sites, route of the traffic, DNS servers, IPv6
 - **Ping** of the servers with a real OpenVPN packet, so it works even where the normal ping is blocked

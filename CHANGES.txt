@@ -1,3 +1,8 @@
+1.1 - Speed
+Larger network buffers for OpenVPN: no more packets lost on fast lines
+Speed test: the automatic choice takes the fastest server nearby, not the one with the lowest ping
+Speed test: the tests with and without VPN use the same server, so they can be compared
+
 1.0 - First release
 Import of .ovpn, .conf and zip files with certificates and login
 Speed test with comparison of the line with and without VPN

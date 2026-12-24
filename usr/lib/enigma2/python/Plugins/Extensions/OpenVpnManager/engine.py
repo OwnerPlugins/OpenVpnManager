@@ -55,6 +55,11 @@ class VpnError(Exception):
         self.code, self.detail = code, detail
 
 
+# the default buffers (160 KB on many boxes) overflow at 20-150 Mbps: packets are lost and the speed collapses.
+# The kernel lowers these values by itself to its maximum.
+BUFFERS = (("rcvbuf", 2097152), ("sndbuf", 1048576), ("txqueuelen", 1000))
+
+
 # ---------------------------------------------------------------- files
 def private_dir(path):
     os.makedirs(path, exist_ok=True)
@@ -435,12 +440,15 @@ def version():
 
 
 def runtime_config(text, ver):
-    """Adapts the ciphers to the installed OpenVPN: old configurations work on 2.6+, new ones on 2.4."""
+    """Adapts the ciphers to the installed OpenVPN: old configurations work on 2.6+, new ones on 2.4.
+    Larger network buffers, unless the configuration has its own values (0 = default of the system)."""
     opts = {}
     for kind, name, value in walk(text):
         if kind == "opt":
             opts.setdefault(name, value)
-    out, extra, tag = [], [], None
+    small = [(n, v) for n, v in BUFFERS if opts.get(n, "0").strip() in ("", "0")]
+    skip = re.compile(r"^\s*(%s)\b" % "|".join(n for n, _v in small)) if small else None
+    out, extra, tag = [], ["%s %d" % x for x in small], None
     for line in text.split("\n"):
         m = _OPEN.match(line)
         if tag:
@@ -448,6 +456,8 @@ def runtime_config(text, ver):
                 tag = None
         elif m and m.group(1) != "connection":
             tag = m.group(1)
+        elif skip and skip.match(line):
+            continue
         elif ver < (2, 5):
             if "data-ciphers-fallback" in opts and re.match(r"^\s*cipher\s", line):
                 continue

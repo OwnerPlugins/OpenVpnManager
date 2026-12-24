@@ -1,5 +1,5 @@
 Package: enigma2-plugin-extensions-openvpnmanager
-Version: 1.0
+Version: 1.1
 Description: OpenVpnManager - OpenVPN connections made simple: import, connect, speed test, privacy test, guide in 16 languages
 Section: extra
 Priority: optional

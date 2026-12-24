@@ -4,6 +4,6 @@ find "/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager" -type f -exec c
 find "/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager" -type d -exec chmod 755 {} \; > /dev/null 2>&1
 find "/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager" -name '*.sh' -exec chmod 755 {} \; > /dev/null 2>&1
 chmod 755 /usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/dns.sh
-echo "OpenVpnManager 1.0 installed successfully."
+echo "OpenVpnManager 1.1 installed successfully."
 echo "Please restart Enigma2 to load the plugin."
 exit 0
