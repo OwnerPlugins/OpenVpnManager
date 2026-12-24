@@ -1,0 +1,91 @@
+# OpenVpnManager
+
+## Primeiros passos
+
+Uma VPN envia o tráfego de internet desta box por um túnel cifrado até ao servidor que escolher. O OpenVpnManager usa configurações OpenVPN, ou seja, os ficheiros .ovpn ou .conf do seu fornecedor de VPN ou do seu router.
+
+1. Copie os ficheiros para /tmp ou para uma pen USB: o ficheiro .ovpn com os seus certificados, ou o zip do fornecedor.
+
+2. Prima AMARELO (Importar): os ficheiros são encontrados automaticamente. Marque os que quiser e prima VERDE.
+
+3. Se pedido, escreva o utilizador e a palavra-passe. Em muitos fornecedores NÃO são os do site: procure "OpenVPN" ou "configuração manual" na sua conta.
+
+4. Escolha a VPN e prima OK. Quando o escudo está verde, está ligado.
+
+## Ecrã principal
+
+À esquerda: as suas VPN. À direita: a ligação, com o endereço visto pela internet e o seu país.
+
+OK / VERDE: liga ou desliga a VPN selecionada. Se houver outra ativa, é fechada primeiro.
+
+AMARELO: importar novas configurações.
+
+AZUL: definições.
+
+MENU: acesso, mudar o nome, eliminar, registo da ligação, guia, informações.
+
+EXIT: fecha esta janela, a VPN continua ligada.
+
+INFO: versão, atualizações e como apoiar o projeto.
+
+Cores do escudo: verde ligada, amarelo a ligar, vermelho erro, cinzento desligada.
+
+## Importação
+
+A pesquisa inclui /tmp, USB, disco rígido, /media/hdd/vpn e /etc/openvpn. AZUL: escolher outra pasta.
+
+OK marca um ficheiro, AMARELO marca todos, VERDE importa. Sem nada marcado, VERDE importa o selecionado.
+
+Os certificados e as chaves têm de estar na mesma pasta do ficheiro .ovpn, ou no mesmo zip.
+
+Para importar também o acesso, junte um ficheiro de texto chamado pass.file: utilizador na primeira linha, palavra-passe na segunda.
+
+Tudo é copiado para dentro da box e só o sistema pode ler: depois pode retirar a pen USB e apagar os originais.
+
+Para sua segurança, os comandos dentro das configurações são removidos: um ficheiro da internet não pode executar programas na box.
+
+## Definições
+
+Ligar no arranque: quando a box arranca, a última VPN usada liga-se sozinha.
+
+Servidores DNS: "Da VPN" é a escolha mais segura. "Personalizados" usa os dois endereços que escrever. "Não alterar" mantém os da sua rede, e o seu operador pode ver que sites abre.
+
+Mostrar endereço público: pergunta ao ipinfo.io (ou ip-api.com) que endereço a internet vê. Desligue se não quiser este pedido.
+
+As alterações de DNS aplicam-se na próxima ligação.
+
+Reiniciar o streaming: quando a VPN se liga ou desliga, o canal de internet que está a ver recomeça sozinho com o novo endereço.
+
+Avisos no ecrã: enquanto vê TV, avisa se a VPN cair e quando voltar.
+
+Registo de depuração: escreve tudo o que o plugin e o OpenVPN fazem. Ative-o só para procurar um problema. Utilizadores e palavras-passe nunca são escritos.
+
+Pasta dos registos: onde são guardados registos e relatórios. Se faltar o disco, é usado /tmp.
+
+## Testes e detalhes
+
+No ecrã principal: 1 teste de velocidade, 2 detalhes da ligação, 3 teste de privacidade, 4 ping dos servidores.
+
+Teste de velocidade: VERDE mede download, upload e ping. AZUL compara a linha sem VPN e com a VPN, e depois repõe tudo como estava.
+
+Detalhes da ligação: endereço público e local, túnel, cifragem, certificados, DNS e tráfego, atualizados a cada 2 segundos.
+
+Teste de privacidade: verifica o endereço visto pelos sites, o caminho do tráfego, os servidores DNS e o IPv6. Faça-o uma primeira vez sem VPN: assim o plugin aprende a reconhecer o seu operador.
+
+Ping: quando possível é medido com um pacote OpenVPN real. Sem número, o servidor não responde aos testes, mas pode funcionar.
+
+## Problemas
+
+Acesso recusado: verifique o utilizador e a palavra-passe (MENU), incluindo maiúsculas, e se a subscrição está ativa.
+
+Servidor inacessível: experimente outro servidor, ou uma configuração TCP em vez de UDP.
+
+Nome do servidor não encontrado: a box não tem internet ou o seu DNS não responde. Desligue a VPN e verifique a rede.
+
+Certificado inválido: verifique a data e a hora da box e descarregue de novo os ficheiros do fornecedor.
+
+Ligado mas lento: escolha um servidor mais próximo. A cifragem é pesada para boxes antigas.
+
+Canais ou cartões não funcionam com a VPN: o fornecedor do serviço pode bloquear endereços VPN. Desligue e tente de novo.
+
+MENU > Registos e relatório: AZUL prepara um ficheiro sem endereços nem nomes, para pedir ajuda no fórum.

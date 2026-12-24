@@ -1,0 +1,10 @@
+#!/bin/sh
+echo "Checking for an older version of OpenVpnManager..."
+if [ -d "/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager" ]; then
+    rm -rf "/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager" > /dev/null 2>&1
+    echo "An older version of OpenVpnManager was found and removed."
+else
+    echo "OpenVpnManager was not found on the box: new installation."
+fi
+echo "Proceeding to installation..."
+exit 0

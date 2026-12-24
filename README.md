@@ -1,1 +1,98 @@
-# OpenVpnManager
+<h1 align="center">🛡️ OpenVpnManager for Enigma2
+
+![Version](https://img.shields.io/badge/version-1.0-blue)
+[![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
+![Python](https://img.shields.io/badge/Python3-only-orange.svg)
+![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+</h1>
+
+<p align="center">
+  <a href="https://github.com/Belfagor2005">
+    <img src="https://komarev.com/ghpvc/?username=Belfagor2005&label=Repository%20Views&color=blueviolet" alt="Visitors">
+  </a>
+</p>
+
+<h3 align="center">☕ Do you like this plugin? Offer me a coffee!</h3>
+
+<p align="center">
+  <a href="https://ko-fi.com/lululla"><img src="https://img.shields.io/badge/_-Donate-red.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge" alt="Donate via Ko-fi"></a>
+  <a href="https://paypal.me/belfagor2005"><img src="https://img.shields.io/badge/_-Donate-green.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge" alt="Donate via PayPal"></a>
+</p>
+
+<p align="center">
+  <img src="usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/images/wqhd/logo.png" height="120" alt="OpenVpnManager">
+</p>
+
+---
+
+**OpenVpnManager** brings OpenVPN to your receiver with the remote control: import the files of your provider, press OK, done.
+
+## 📸 Screenshots
+
+| Main screen | Import |
+|:---:|:---:|
+| <img src="screen/main.jpg" width="420"> | <img src="screen/import.jpg" width="420"> |
+| **Speed test, with and without VPN** | **Connection details** |
+| <img src="screen/speedtest.jpg" width="420"> | <img src="screen/details.jpg" width="420"> |
+| **Privacy test** | **Ping of the servers** |
+| <img src="screen/privacy.jpg" width="420"> | <img src="screen/ping.jpg" width="420"> |
+| **Settings** | **Guide** |
+| <img src="screen/settings.jpg" width="420"> | <img src="screen/guide.jpg" width="420"> |
+
+## ✨ Features
+
+- **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates and login
+- **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN
+- **Connection details**: public, local and VPN address, tunnel, encryption, certificates, DNS and live traffic
+- **Privacy test**: address seen by the sites, route of the traffic, DNS servers, IPv6
+- **Ping** of the servers with a real OpenVPN packet, so it works even where the normal ping is blocked
+- **Errors in plain words**: wrong login, server not reachable, certificate not valid...
+- DNS of the VPN, custom or unchanged, always restored at the end
+- Connection at startup, notice when the VPN drops, automatic restart of the streaming
+- Debug log in a folder of your choice, without usernames and passwords, and a **report without addresses** for the forum
+- Adapts the ciphers to the installed OpenVPN and offers to install it when it is missing
+- Commands and plugins inside imported configurations are removed: they would run as root
+- HELP on every screen, interface and guide in 16 languages
+
+## 📦 Installation
+
+```sh
+wget -q --no-check-certificate "https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh" -O - | /bin/sh
+```
+
+Requires a Python 3 image and the `openvpn` package (`opkg update && opkg install openvpn`).
+
+## 📖 Guide
+
+[English](docs/guide.en.md) · [Italiano](docs/guide.it.md) · [Deutsch](docs/guide.de.md) · [Français](docs/guide.fr.md) · [Español](docs/guide.es.md) · [Português](docs/guide.pt.md) · [Nederlands](docs/guide.nl.md) · [Polski](docs/guide.pl.md) · [Čeština](docs/guide.cs.md) · [Русский](docs/guide.ru.md) · [Українська](docs/guide.uk.md) · [Türkçe](docs/guide.tr.md) · [Ελληνικά](docs/guide.el.md) · [العربية](docs/guide.ar.md) · [فارسی](docs/guide.fa.md) · [中文](docs/guide.zh.md)
+
+## 🎮 Keys of the main screen
+
+| Key | Function |
+|---|---|
+| OK / GREEN | connect or disconnect the selected VPN |
+| YELLOW | import |
+| BLUE | settings |
+| MENU | login, rename, delete, logs and all the functions |
+| 1 / 2 / 3 / 4 | speed test / connection details / privacy test / ping |
+| HELP | guide |
+| INFO | version, updates and donations |
+
+## 📁 Files on the receiver
+
+| Path | Content |
+|---|---|
+| `/etc/enigma2/openvpnmanager/` | your VPNs, certificates and logins (root only) |
+| `/run/openvpnmanager/openvpn.log` | log of the connection |
+| `openvpnmanager_debug.log` | debug log, in the folder chosen in the settings (default `/tmp`) |
+
+## 🌐 Services used
+
+The public address comes from [ipinfo.io](https://ipinfo.io) (or ip-api.com), the DNS test from [bash.ws](https://bash.ws), the speed test from public [LibreSpeed](https://github.com/librespeed/speedtest) servers. The address request can be turned off in the settings.
+
+## 🙏 Credits
+
+Written by **Lululla**. Idea from VpnManager 1.x by murxer.
+
+This plugin is independent and is not affiliated with OpenVPN Inc. OpenVPN is a registered trademark of OpenVPN Inc.

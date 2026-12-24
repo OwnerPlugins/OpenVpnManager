@@ -1,0 +1,26 @@
+#!/bin/sh
+case "$1" in
+    remove|purge|"") ;;
+    *) exit 0 ;;
+esac
+# close the VPN started by the plugin and put the DNS back
+for d in /run/openvpnmanager /tmp/openvpnmanager; do
+    if [ -f "$d/openvpn.pid" ]; then
+        pid=$(cat "$d/openvpn.pid")
+        grep -q "$d/active.ovpn" "/proc/$pid/cmdline" 2>/dev/null && kill "$pid" && sleep 2
+        rm -rf "$d"
+    fi
+done
+if [ -f /etc/resolv.conf.openvpnmanager ]; then
+    if grep -q "^# OpenVpnManager" /etc/resolv.conf; then
+        cat /etc/resolv.conf.openvpnmanager > /etc/resolv.conf
+    fi
+    rm -f /etc/resolv.conf.openvpnmanager
+fi
+rm -rf /usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager > /dev/null 2>&1
+echo "****************************************"
+echo "*  OpenVpnManager removed."
+echo "*  Your VPNs are still in /etc/enigma2/openvpnmanager"
+echo "*  Please restart Enigma2.             *"
+echo "****************************************"
+exit 0

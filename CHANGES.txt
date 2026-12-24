@@ -1,0 +1,6 @@
+1.0 - First release
+Import of .ovpn, .conf and zip files with certificates and login
+Speed test with comparison of the line with and without VPN
+Connection details, privacy test (address, route, DNS, IPv6), ping of the servers
+Readable explanation of connection errors, debug log and report for the forum
+Interface and guide in 16 languages

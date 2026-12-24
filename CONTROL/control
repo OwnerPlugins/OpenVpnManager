@@ -1,0 +1,12 @@
+Package: enigma2-plugin-extensions-openvpnmanager
+Version: 1.0
+Description: OpenVpnManager - OpenVPN connections made simple: import, connect, speed test, privacy test, guide in 16 languages
+Section: extra
+Priority: optional
+Maintainer: Lululla
+License: GPL-3.0
+Architecture: all
+OE: 2.0
+Homepage: https://github.com/Belfagor2005/OpenVpnManager
+Source: enigma2-plugin-extensions-openvpnmanager
+Recommends: openvpn
