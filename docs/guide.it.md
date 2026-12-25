@@ -2,11 +2,11 @@
 
 ## Per iniziare
 
-Una VPN fa passare il traffico internet di questo decoder in un tunnel cifrato fino al server che scegli. OpenVpnManager usa le configurazioni OpenVPN, cioè i file .ovpn o .conf forniti dal tuo servizio VPN o dal tuo router.
+Una VPN fa passare il traffico internet di questo decoder in un tunnel cifrato fino al server che scegli. OpenVpnManager usa le configurazioni OpenVPN (.ovpn o .conf) e WireGuard (.conf), cioè i file forniti dal tuo servizio VPN o dal tuo router.
 
-1. Copia i file in /tmp o su una chiavetta USB: il file .ovpn con i suoi certificati, oppure lo zip del fornitore.
+1. Copia i file in /tmp o su una chiavetta USB: .ovpn con i suoi certificati, .conf di WireGuard, oppure lo zip del fornitore.
 
-2. Premi GIALLO (Importa): i file vengono trovati da soli. Segna quelli che vuoi e premi VERDE.
+2. Apri la scheda Importa (tasto 2, oppure CH+): i file vengono trovati da soli. Segna quelli che vuoi e premi VERDE.
 
 3. Se richiesti, scrivi nome utente e password. Con molti fornitori NON sono quelli del sito: cerca "OpenVPN" o "configurazione manuale" nel tuo account.
 
@@ -18,11 +18,9 @@ A sinistra: le tue VPN. A destra: la connessione, con l'indirizzo visto da inter
 
 OK / VERDE: collega o scollega la VPN evidenziata. Se ce n'è un'altra attiva, prima viene chiusa.
 
-GIALLO: importa nuove configurazioni.
+Le schede in alto: CH+ / CH- oppure i tasti 1 - 4. Le mie VPN, Importa, Test, Impostazioni.
 
-BLU: impostazioni.
-
-MENU: accesso, rinomina, elimina, log della connessione, guida, informazioni.
+GIALLO: ping dei server. BLU: altri server, accesso, rinomina ed elimina la VPN evidenziata, log.
 
 EXIT: chiude questa finestra, la VPN resta collegata.
 
@@ -36,6 +34,8 @@ La ricerca comprende /tmp, USB, hard disk, /media/hdd/vpn e /etc/openvpn. BLU: s
 
 OK segna un file, GIALLO li segna tutti, VERDE importa. Se non ne segni nessuno, VERDE importa quello evidenziato.
 
+A WireGuard basta il file .conf: niente nome utente e password, la chiave è già dentro.
+
 Certificati e chiavi devono stare nella stessa cartella del file .ovpn, o nello stesso zip.
 
 Per importare anche l'accesso, aggiungi un file di testo chiamato pass.file: nome utente nella prima riga, password nella seconda.
@@ -43,6 +43,18 @@ Per importare anche l'accesso, aggiungi un file di testo chiamato pass.file: nom
 Tutto viene copiato dentro il decoder e può leggerlo solo il sistema: poi puoi togliere la chiavetta e cancellare gli originali.
 
 Per sicurezza i comandi dentro le configurazioni vengono tolti: un file preso da internet non può avviare programmi sul decoder.
+
+## Altri server
+
+Un file del provider vale per un solo server. Per averne altri: BLU sulla VPN, poi Scegli un altro server.
+
+Scegli il paese, poi il server: il più veloce è in cima. Si aggiunge una nuova VPN, con lo stesso accesso o la stessa chiave, e la vecchia resta.
+
+Funziona con CyberGhost, Proton, NordVPN, Surfshark, Mullvad e IVPN. Per gli altri scarica un altro file dal sito e importalo.
+
+Con un account Proton gratuito si vedono solo i server gratuiti: la sua chiave non apre gli altri.
+
+Le liste arrivano dal progetto pubblico gluetun-servers su GitHub e si aggiornano una volta a settimana.
 
 ## Impostazioni
 
@@ -64,8 +76,6 @@ Cartella dei log: dove si salvano log e rapporti. Se il disco non c'è, si usa /
 
 ## Test e dettagli
 
-Nella schermata principale: 1 test di velocità, 2 dettagli della connessione, 3 test privacy, 4 ping dei server.
-
 Test di velocità: VERDE misura download, upload e ping. BLU confronta la linea senza VPN e con la VPN, poi rimette tutto com'era.
 
 Dettagli della connessione: indirizzo pubblico e locale, tunnel, cifratura, certificati, DNS e traffico, aggiornati ogni 2 secondi.
@@ -76,9 +86,11 @@ Ping: quando possibile si misura con un vero pacchetto OpenVPN. Se il numero man
 
 ## Problemi
 
-Accesso rifiutato: controlla nome utente e password (MENU), maiuscole comprese, e che l'abbonamento sia attivo.
+Accesso rifiutato: controlla nome utente e password (BLU), maiuscole comprese, e che l'abbonamento sia attivo.
 
 Server non raggiungibile: prova un altro server, o una configurazione TCP al posto di UDP.
+
+WireGuard non risponde: la chiave può essere scaduta o il server cambiato. Scarica un file nuovo dal tuo fornitore. Alcune reti lo bloccano: prova OpenVPN con TCP.
 
 Nome del server non trovato: il decoder non ha internet o il suo DNS non risponde. Scollega e controlla la rete.
 
@@ -88,4 +100,4 @@ Collegato ma lento: scegli un server più vicino. La cifratura è pesante per i 
 
 Canali o card non funzionano con la VPN attiva: il fornitore del servizio può bloccare gli indirizzi VPN. Scollega e riprova.
 
-MENU > Log e rapporto: BLU prepara un file senza indirizzi e nomi, per chiedere aiuto sul forum.
+Test > Log e rapporto: BLU prepara un file senza indirizzi e nomi, per chiedere aiuto sul forum.

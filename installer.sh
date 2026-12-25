@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='1.1'
-changelog='No more packets lost on fast lines, better speed test'
+version='2.0'
+changelog='WireGuard, cards, choice of the server with flags, new colours'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """OpenVpnManager - the VPN side: no Enigma2 imports here, so it can be tested on a PC.
+OpenVPN is handled here, WireGuard in wireguard.py; the rest of the plugin only talks to this module.
 
 Profiles live in /etc/enigma2/openvpnmanager/profiles/<name>/ (root only):
-  client.ovpn  the imported configuration, cleaned (see DROP)
+  client.ovpn  the imported configuration, cleaned (see DROP); wireguard.conf for a WireGuard profile
   login.txt    username and password, two lines
   keypass.txt  passphrase of an encrypted private key
   ...          certificates and keys used by client.ovpn
@@ -148,10 +149,6 @@ def is_config(text):
                 re.search(r"^\s*(client|tls-client|pull|secret|<secret>|ifconfig)\b", text, re.M))
 
 
-def is_wireguard(text):
-    return "[Interface]" in text and "PrivateKey" in text
-
-
 def login_pair(text):
     lines = [x.strip() for x in text.split("\n") if x.strip()]
     return lines if len(lines) == 2 and all(len(x) < 256 for x in lines) else None
@@ -202,7 +199,8 @@ class Found(object):
         self.source, self.name = source, name
         self.title = safe_name(os.path.splitext(os.path.basename(name.replace("\\", "/")))[0])
         self.place = source.path if isinstance(source, Zip) else os.path.dirname(name)
-        self.server, self.proto = server_of(text)
+        self.wireguard = wireguard.is_config(text)
+        self.server, self.proto = (wireguard.server_of if self.wireguard else server_of)(text)
 
 
 def server_of(text):
@@ -270,7 +268,7 @@ def inspect(path):
     out = []
     for n in names[:1000]:
         text = to_text(source.read(n))
-        if is_config(text):
+        if wireguard.is_config(text) or is_config(text):
             out.append(Found(source, n, text))
     return out
 
@@ -280,9 +278,15 @@ class Profile(object):
     def __init__(self, name):
         self.name = name
         self.dir = os.path.join(PROFILES, name)
-        text = read_text(os.path.join(self.dir, CONF))
-        self.server, self.proto = server_of(text)
         self.uses_login = self.uses_keypass = False
+        self.wireguard = self.has(wireguard.CONF)
+        self.conf = wireguard.CONF if self.wireguard else CONF
+        self.kind = "WireGuard" if self.wireguard else "OpenVPN"
+        text = read_text(os.path.join(self.dir, self.conf))
+        if self.wireguard:
+            self.server, self.proto = wireguard.server_of(text)
+            return
+        self.server, self.proto = server_of(text)
         for kind, opt, value in walk(text):
             self.uses_login |= kind == "opt" and opt == "auth-user-pass"
             self.uses_keypass |= kind == "opt" and opt == "askpass"
@@ -319,6 +323,10 @@ class Profile(object):
         shutil.rmtree(self.dir)
 
 
+def is_profile(name):
+    return any(os.path.isfile(os.path.join(PROFILES, name, c)) for c in (CONF, wireguard.CONF))
+
+
 def profiles():
     out = []
     try:
@@ -326,7 +334,7 @@ def profiles():
     except OSError:
         return out
     for n in sorted(names, key=lambda s: s.lower()):
-        if os.path.isfile(os.path.join(PROFILES, n, CONF)):
+        if is_profile(n):
             try:
                 out.append(Profile(n))
             except VpnError:
@@ -334,13 +342,27 @@ def profiles():
     return out
 
 
+def new_folder(title, other):
+    """Folder of a profile; other: the configuration of the other type, if the same name had it."""
+    private_dir(os.path.dirname(PROFILES))
+    private_dir(PROFILES)
+    folder = private_dir(os.path.join(PROFILES, title))
+    if os.path.exists(os.path.join(folder, other)):
+        os.remove(os.path.join(folder, other))
+    return folder
+
+
 def import_found(found):
     """Copies a configuration and its files into a profile. Importing the same name again updates it
     and keeps the saved login."""
     source, near = found.source, found.name
     text = to_text(source.read(near))
-    if is_wireguard(text):
-        raise VpnError("wireguard")
+    if found.wireguard:
+        clean = wireguard.dump(wireguard.parse(text))
+        folder = new_folder(found.title, CONF)
+        write_private(os.path.join(folder, wireguard.CONF), clean)
+        log("imported %s: WireGuard" % found.title)
+        return Profile(found.title)
     if not is_config(text):
         raise VpnError("broken", found.title)
     lines, files, login, missing, key_text = [], {}, None, [], ""
@@ -403,9 +425,7 @@ def import_found(found):
         lines.append("auth-user-pass %s" % LOGIN)
     if has_askpass or "ENCRYPTED" in key_text:
         lines.append("askpass %s" % KEYPASS)
-    private_dir(os.path.dirname(PROFILES))
-    private_dir(PROFILES)
-    folder = private_dir(os.path.join(PROFILES, found.title))
+    folder = new_folder(found.title, wireguard.CONF)
     for n, data in files.items():
         write_private(os.path.join(folder, n), data)
     write_private(os.path.join(folder, CONF), "\n".join(lines) + "\n")
@@ -492,6 +512,20 @@ def our_pid():
     return None
 
 
+def active():
+    """The connection started by the plugin, as written in active.json; {} when there is none."""
+    try:
+        return json.loads(read_text(_run("active.json")) or "{}")
+    except ValueError:
+        return {}
+
+
+def running():
+    """Is a VPN of this plugin on, whatever its type? (also while it is still connecting)"""
+    a = active()
+    return wireguard.alive(a) if a.get("kind") == "wireguard" else bool(our_pid())
+
+
 def other_pids():
     """OpenVPN processes not started by OpenVpnManager (old plugin, init script)."""
     out = []
@@ -539,19 +573,33 @@ def restore_dns():
         os.remove(backup)
 
 
+def write_dns(servers):
+    """Same as dns.sh up, for WireGuard."""
+    restore_dns()
+    old = read_text(RESOLV)
+    with open(RESOLV + ".openvpnmanager", "w") as f:
+        f.write(old)
+    with open(RESOLV, "w") as f:
+        f.write("# OpenVpnManager\n" + "".join("nameserver %s\n" % s for s in servers))
+
+
 def valid_ip(text):
     p = text.strip().split(".")
     return len(p) == 4 and all(x.isdigit() and int(x) < 256 for x in p) and p[0] != "0"
 
 
 def connect(name, dns="vpn", servers=()):
-    """Starts OpenVPN for a profile. dns: vpn (from the server), custom (servers) or keep."""
+    """Starts the VPN of a profile. dns: vpn (from the server), custom (servers) or keep."""
+    profile = Profile(name)
     b = binary()
-    if not b:
+    if not b and not profile.wireguard:
         raise VpnError("no_openvpn")
     disconnect(manual=False)
-    profile = Profile(name)
     private_dir(RUN_DIR)
+    if profile.wireguard:
+        write_private(_run("openvpn.log"), "")
+        log("connect %s: WireGuard, dns %s" % (name, dns))
+        return wireguard.up(name, read_text(os.path.join(profile.dir, profile.conf)), dns, servers)
     if not os.path.exists("/dev/net/tun"):
         try:
             subprocess.run(["modprobe", "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
@@ -579,8 +627,17 @@ def connect(name, dns="vpn", servers=()):
 
 
 def disconnect(manual=True):
+    now = active()
     pid = our_pid()
-    if pid:
+    try:  # first of all, or for a moment the VPN looks like one that has dropped
+        os.remove(_run("active.json"))
+    except OSError:
+        pass
+    if now.get("kind") == "wireguard":
+        log("disconnect, WireGuard")
+        wireguard.down(now)
+        wireguard.note("disconnected")
+    elif pid:
         log("disconnect, pid %d" % pid)
         _stop([pid])
     restore_dns()
@@ -655,15 +712,15 @@ class Monitor(object):
                     break
 
     def poll(self):
-        try:
-            active = json.loads(read_text(_run("active.json")) or "{}")
-        except ValueError:
-            active = {}
-        name = active.get("name")
+        now = active()
+        name = now.get("name")
         if not name:
             self.reset()
             return {"state": "off", "name": None}
-        key = (name, active.get("started"))
+        if now.get("kind") == "wireguard":
+            self.reset()
+            return wireguard.poll(now)
+        key = (name, now.get("started"))
         if key != self.key:
             self.reset()
             self.key = key
@@ -682,7 +739,7 @@ class Monitor(object):
         self.seen |= bool(alive)
         if not alive:
             # openvpn needs a moment to write its pid after the start
-            young = time.time() - active.get("started", 0) < 3 and not self.problem and not self.seen
+            young = time.time() - now.get("started", 0) < 3 and not self.problem and not self.seen
             state = "connecting" if young else "failed"
         elif self.up:
             state = "connected"
@@ -714,13 +771,26 @@ def log_text(limit=60000):
 
 def autostart(name, dns, servers):
     """At the start of the GUI: tidy up after a power cut, then connect."""
-    if our_pid():
+    if running():
         return False
     restore_dns()
-    if not name or os.path.exists(_run("manual_off")) or not os.path.isfile(os.path.join(PROFILES, name, CONF)):
+    if not name or os.path.exists(_run("manual_off")) or not is_profile(name):
         return False
     p = Profile(name)
     if p.needs_login() or p.needs_keypass() or other_pids():
         return False
-    connect(name, dns, servers)
-    return True
+    for _i in range(12):
+        try:
+            connect(name, dns, servers)
+            return True
+        except VpnError as e:
+            # OpenVPN waits for the network by itself, WireGuard does not
+            if not p.wireguard or e.code not in ("network", "resolve"):
+                raise
+            time.sleep(5)
+        if os.path.exists(_run("manual_off")) or running():
+            break
+    return False
+
+
+from . import wireguard  # noqa: E402  (at the end: the two modules use each other)

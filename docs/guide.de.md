@@ -2,11 +2,11 @@
 
 ## Erste Schritte
 
-Ein VPN leitet den Internetverkehr dieser Box durch einen verschlüsselten Tunnel zu dem Server, den du auswählst. OpenVpnManager arbeitet mit OpenVPN-Konfigurationen, also den .ovpn- oder .conf-Dateien deines VPN-Anbieters oder Routers.
+Ein VPN schickt den Internetverkehr dieser Box durch einen verschlüsselten Tunnel zum gewählten Server. OpenVpnManager arbeitet mit Konfigurationen von OpenVPN (.ovpn oder .conf) und WireGuard (.conf), also den Dateien deines VPN-Anbieters oder deines Routers.
 
-1. Kopiere deine Dateien nach /tmp oder auf einen USB-Stick: die .ovpn-Datei mit ihren Zertifikaten oder die ZIP-Datei des Anbieters.
+1. Kopiere deine Dateien nach /tmp oder auf einen USB-Stick: .ovpn mit den Zertifikaten, WireGuard .conf oder das Zip des Anbieters.
 
-2. Drücke GELB (Importieren): Die Dateien werden automatisch gefunden. Markiere die gewünschten und drücke GRÜN.
+2. Öffne die Karte Importieren (Taste 2 oder CH+): Die Dateien werden von selbst gefunden. Markiere die gewünschten und drücke GRÜN.
 
 3. Gib bei Nachfrage Benutzername und Passwort ein. Bei vielen Anbietern sind es NICHT die der Webseite: Suche in deinem Konto nach "OpenVPN" oder "manuelle Einrichtung".
 
@@ -18,11 +18,9 @@ Links: deine VPNs. Rechts: die Verbindung mit der Adresse, die das Internet sieh
 
 OK / GRÜN: markiertes VPN verbinden oder trennen. Ist ein anderes aktiv, wird es zuerst beendet.
 
-GELB: neue Konfigurationen importieren.
+Die Karten oben: CH+ / CH- oder die Tasten 1 - 4. Meine VPNs, Importieren, Tests, Einstellungen.
 
-BLAU: Einstellungen.
-
-MENU: Zugangsdaten, Umbenennen, Löschen, Verbindungsprotokoll, Anleitung, Informationen.
+GELB: Ping der Server. BLAU: andere Server, Zugangsdaten, markiertes VPN umbenennen oder löschen, Protokolle.
 
 EXIT: schließt dieses Fenster, das VPN bleibt verbunden.
 
@@ -36,6 +34,8 @@ Durchsucht werden /tmp, USB, Festplatte, /media/hdd/vpn und /etc/openvpn. BLAU: 
 
 OK markiert eine Datei, GELB alle, GRÜN importiert. Ohne Markierung importiert GRÜN die ausgewählte Datei.
 
+WireGuard braucht nur seine .conf-Datei: kein Benutzername, kein Passwort, der Schlüssel steckt darin.
+
 Zertifikate und Schlüssel müssen im selben Ordner wie die .ovpn-Datei oder in derselben ZIP-Datei liegen.
 
 Um auch die Zugangsdaten zu importieren, lege eine Textdatei namens pass.file dazu: Benutzername in der ersten Zeile, Passwort in der zweiten.
@@ -43,6 +43,18 @@ Um auch die Zugangsdaten zu importieren, lege eine Textdatei namens pass.file da
 Alles wird in die Box kopiert und ist nur für das System lesbar: Danach kannst du den USB-Stick entfernen und die Originale löschen.
 
 Zu deiner Sicherheit werden Befehle in den Konfigurationen entfernt: Eine Datei aus dem Internet kann keine Programme auf der Box starten.
+
+## Andere Server
+
+Eine Datei des Anbieters gilt für einen Server. Für weitere: BLAU auf dem VPN, dann Anderen Server wählen.
+
+Wähle das Land, dann den Server: Der schnellste steht oben. Ein neues VPN kommt hinzu, mit denselben Zugangsdaten oder demselben Schlüssel, und das alte bleibt.
+
+Es funktioniert mit CyberGhost, Proton, NordVPN, Surfshark, Mullvad und IVPN. Bei anderen lade eine weitere Datei von der Webseite und importiere sie.
+
+Mit einem kostenlosen Proton-Konto werden nur die kostenlosen Server gezeigt: Der Schlüssel öffnet die anderen nicht.
+
+Die Listen stammen vom öffentlichen Projekt gluetun-servers auf GitHub und werden einmal pro Woche aktualisiert.
 
 ## Einstellungen
 
@@ -64,8 +76,6 @@ Protokollordner: hier werden Protokolle und Berichte gespeichert. Fehlt das Lauf
 
 ## Tests und Details
 
-Im Hauptbildschirm: 1 Geschwindigkeitstest, 2 Verbindungsdetails, 3 Datenschutztest, 4 Ping der Server.
-
 Geschwindigkeitstest: GRÜN misst Download, Upload und Ping. BLAU vergleicht die Leitung ohne und mit VPN und stellt danach alles wieder her.
 
 Verbindungsdetails: öffentliche und lokale Adresse, Tunnel, Verschlüsselung, Zertifikate, DNS und Datenverkehr, alle 2 Sekunden aktualisiert.
@@ -76,9 +86,11 @@ Ping: wird nach Möglichkeit mit einem echten OpenVPN-Paket gemessen. Fehlt die 
 
 ## Probleme
 
-Anmeldung abgelehnt: Prüfe Benutzername und Passwort (MENU), auch Großbuchstaben, und ob dein Abo aktiv ist.
+Anmeldung abgelehnt: Prüfe Benutzername und Passwort (BLAU), auch Groß- und Kleinschreibung, und ob das Abo aktiv ist.
 
 Server nicht erreichbar: Versuche einen anderen Server oder eine TCP- statt einer UDP-Konfiguration.
+
+WireGuard antwortet nicht: Der Schlüssel ist vielleicht abgelaufen oder der Server hat sich geändert. Lade eine neue Datei vom Anbieter. Manche Netze sperren es: Versuche OpenVPN mit TCP.
 
 Servername nicht gefunden: Die Box hat kein Internet oder ihr DNS antwortet nicht. Trenne das VPN und prüfe das Netzwerk.
 
@@ -88,4 +100,4 @@ Verbunden, aber langsam: Wähle einen näheren Server. Verschlüsselung ist für
 
 Sender oder Karten funktionieren mit VPN nicht: Der Dienstanbieter sperrt möglicherweise VPN-Adressen. Trenne das VPN und versuche es erneut.
 
-MENU > Protokolle und Bericht: BLAU erstellt eine Datei ohne Adressen und Namen, um im Forum um Hilfe zu bitten.
+Tests > Protokolle und Bericht: BLAU erstellt eine Datei ohne Adressen und Namen, um im Forum Hilfe zu bekommen.

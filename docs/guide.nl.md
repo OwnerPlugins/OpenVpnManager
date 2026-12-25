@@ -2,11 +2,11 @@
 
 ## Aan de slag
 
-Een VPN stuurt het internetverkeer van deze box door een versleutelde tunnel naar de server die je kiest. OpenVpnManager werkt met OpenVPN-configuraties: de .ovpn- of .conf-bestanden van je VPN-aanbieder of router.
+Een VPN stuurt het internetverkeer van deze ontvanger door een versleutelde tunnel naar de gekozen server. OpenVpnManager werkt met configuraties van OpenVPN (.ovpn of .conf) en WireGuard (.conf), de bestanden van je VPN-aanbieder of je router.
 
-1. Kopieer je bestanden naar /tmp of een USB-stick: het .ovpn-bestand met de certificaten, of de zip van de aanbieder.
+1. Kopieer je bestanden naar /tmp of een USB-stick: .ovpn met de certificaten, WireGuard .conf of de zip van de aanbieder.
 
-2. Druk op GEEL (Importeren): de bestanden worden vanzelf gevonden. Markeer wat je wilt en druk op GROEN.
+2. Open de kaart Importeren (toets 2 of CH+): de bestanden worden vanzelf gevonden. Vink de gewenste aan en druk op GROEN.
 
 3. Typ indien gevraagd de gebruikersnaam en het wachtwoord. Bij veel aanbieders zijn dat NIET die van de website: zoek in je account naar "OpenVPN" of "handmatige configuratie".
 
@@ -18,11 +18,9 @@ Links: je VPN's. Rechts: de verbinding, met het adres dat internet ziet en het l
 
 OK / GROEN: de gekozen VPN verbinden of verbreken. Is er een andere actief, dan wordt die eerst gesloten.
 
-GEEL: nieuwe configuraties importeren.
+De kaarten bovenaan: CH+ / CH- of de toetsen 1 - 4. Mijn VPN's, Importeren, Tests, Instellingen.
 
-BLAUW: instellingen.
-
-MENU: inloggegevens, hernoemen, verwijderen, verbindingslog, handleiding, informatie.
+GEEL: ping van de servers. BLAUW: andere servers, inloggegevens, gekozen VPN hernoemen en verwijderen, logboeken.
 
 EXIT: sluit dit venster, de VPN blijft verbonden.
 
@@ -36,6 +34,8 @@ Er wordt gezocht in /tmp, USB, harde schijf, /media/hdd/vpn en /etc/openvpn. BLA
 
 OK markeert een bestand, GEEL alle, GROEN importeert. Zonder markering importeert GROEN het gekozen bestand.
 
+WireGuard heeft alleen het .conf-bestand nodig: geen gebruikersnaam of wachtwoord, de sleutel zit erin.
+
 Certificaten en sleutels moeten in dezelfde map staan als het .ovpn-bestand, of in dezelfde zip.
 
 Wil je ook de inloggegevens importeren, voeg dan een tekstbestand pass.file toe: gebruikersnaam op de eerste regel, wachtwoord op de tweede.
@@ -43,6 +43,18 @@ Wil je ook de inloggegevens importeren, voeg dan een tekstbestand pass.file toe:
 Alles wordt in de box gekopieerd en is alleen leesbaar voor het systeem: daarna kun je de USB-stick verwijderen en de originelen wissen.
 
 Voor je veiligheid worden opdrachten uit de configuraties verwijderd: een bestand van internet kan geen programma's op de box starten.
+
+## Andere servers
+
+Een bestand van de aanbieder geldt voor één server. Voor andere: BLAUW op de VPN, dan Andere server kiezen.
+
+Kies het land en daarna de server: de snelste staat bovenaan. Er komt een nieuwe VPN bij, met dezelfde inloggegevens of sleutel, en de oude blijft.
+
+Het werkt met CyberGhost, Proton, NordVPN, Surfshark, Mullvad en IVPN. Download voor andere een ander bestand van de website en importeer het.
+
+Met een gratis Proton-account zie je alleen de gratis servers: de sleutel opent de andere niet.
+
+De lijsten komen van het openbare project gluetun-servers op GitHub en worden eens per week bijgewerkt.
 
 ## Instellingen
 
@@ -64,8 +76,6 @@ Logmap: hier worden logs en rapporten opgeslagen. Ontbreekt de schijf, dan wordt
 
 ## Tests en details
 
-Op het hoofdscherm: 1 snelheidstest, 2 verbindingsdetails, 3 privacytest, 4 ping van de servers.
-
 Snelheidstest: GROEN meet download, upload en ping. BLAUW vergelijkt de lijn zonder en met VPN en zet daarna alles terug.
 
 Verbindingsdetails: openbaar en lokaal adres, tunnel, versleuteling, certificaten, DNS en verkeer, elke 2 seconden bijgewerkt.
@@ -76,9 +86,11 @@ Ping: wordt zo mogelijk gemeten met een echt OpenVPN-pakket. Geen getal betekent
 
 ## Problemen
 
-Inloggen geweigerd: controleer gebruikersnaam en wachtwoord (MENU), ook hoofdletters, en of je abonnement actief is.
+Inloggen geweigerd: controleer gebruikersnaam en wachtwoord (BLAUW), ook de hoofdletters, en of het abonnement actief is.
 
 Server onbereikbaar: probeer een andere server, of een TCP-configuratie in plaats van UDP.
+
+WireGuard antwoordt niet: de sleutel kan verlopen zijn of de server kan veranderd zijn. Download een nieuw bestand van je aanbieder. Sommige netwerken blokkeren het: probeer OpenVPN met TCP.
 
 Servernaam niet gevonden: de box heeft geen internet of de DNS antwoordt niet. Verbreek de VPN en controleer het netwerk.
 
@@ -88,4 +100,4 @@ Verbonden maar traag: kies een server dichterbij. Versleuteling is zwaar voor ou
 
 Zenders of kaarten werken niet met de VPN: de dienst blokkeert mogelijk VPN-adressen. Verbreek de VPN en probeer opnieuw.
 
-MENU > Logs en rapport: BLAUW maakt een bestand zonder adressen en namen, om hulp te vragen op het forum.
+Tests > Logs en rapport: BLAUW maakt een bestand zonder adressen en namen, om hulp te vragen op het forum.

@@ -2,11 +2,11 @@
 
 ## Primeiros passos
 
-Uma VPN envia o tráfego de internet desta box por um túnel cifrado até ao servidor que escolher. O OpenVpnManager usa configurações OpenVPN, ou seja, os ficheiros .ovpn ou .conf do seu fornecedor de VPN ou do seu router.
+Uma VPN envia o tráfego de internet deste recetor por um túnel cifrado até ao servidor escolhido. O OpenVpnManager funciona com configurações OpenVPN (.ovpn ou .conf) e WireGuard (.conf), os ficheiros dados pelo seu fornecedor de VPN ou pelo router.
 
-1. Copie os ficheiros para /tmp ou para uma pen USB: o ficheiro .ovpn com os seus certificados, ou o zip do fornecedor.
+1. Copie os ficheiros para /tmp ou para uma pen USB: .ovpn com os certificados, .conf do WireGuard ou o zip do fornecedor.
 
-2. Prima AMARELO (Importar): os ficheiros são encontrados automaticamente. Marque os que quiser e prima VERDE.
+2. Abra o cartão Importar (tecla 2 ou CH+): os ficheiros são encontrados sozinhos. Marque os que quer e prima VERDE.
 
 3. Se pedido, escreva o utilizador e a palavra-passe. Em muitos fornecedores NÃO são os do site: procure "OpenVPN" ou "configuração manual" na sua conta.
 
@@ -18,11 +18,9 @@ Uma VPN envia o tráfego de internet desta box por um túnel cifrado até ao ser
 
 OK / VERDE: liga ou desliga a VPN selecionada. Se houver outra ativa, é fechada primeiro.
 
-AMARELO: importar novas configurações.
+Os cartões em cima: CH+ / CH- ou as teclas 1 - 4. As minhas VPN, Importar, Testes, Definições.
 
-AZUL: definições.
-
-MENU: acesso, mudar o nome, eliminar, registo da ligação, guia, informações.
+AMARELO: ping dos servidores. AZUL: outros servidores, acesso, mudar o nome e apagar a VPN selecionada, registos.
 
 EXIT: fecha esta janela, a VPN continua ligada.
 
@@ -36,6 +34,8 @@ A pesquisa inclui /tmp, USB, disco rígido, /media/hdd/vpn e /etc/openvpn. AZUL:
 
 OK marca um ficheiro, AMARELO marca todos, VERDE importa. Sem nada marcado, VERDE importa o selecionado.
 
+O WireGuard só precisa do ficheiro .conf: sem utilizador nem palavra-passe, a chave está lá dentro.
+
 Os certificados e as chaves têm de estar na mesma pasta do ficheiro .ovpn, ou no mesmo zip.
 
 Para importar também o acesso, junte um ficheiro de texto chamado pass.file: utilizador na primeira linha, palavra-passe na segunda.
@@ -43,6 +43,18 @@ Para importar também o acesso, junte um ficheiro de texto chamado pass.file: ut
 Tudo é copiado para dentro da box e só o sistema pode ler: depois pode retirar a pen USB e apagar os originais.
 
 Para sua segurança, os comandos dentro das configurações são removidos: um ficheiro da internet não pode executar programas na box.
+
+## Outros servidores
+
+Um ficheiro do fornecedor serve para um só servidor. Para ter outros: AZUL sobre a VPN e depois Escolher outro servidor.
+
+Escolha o país e depois o servidor: o mais rápido está em cima. É acrescentada uma nova VPN, com o mesmo acesso ou a mesma chave, e a antiga fica.
+
+Funciona com CyberGhost, Proton, NordVPN, Surfshark, Mullvad e IVPN. Para os outros, descarregue outro ficheiro do site e importe-o.
+
+Com uma conta Proton gratuita só aparecem os servidores gratuitos: a chave não abre os outros.
+
+As listas vêm do projeto público gluetun-servers no GitHub e são atualizadas uma vez por semana.
 
 ## Definições
 
@@ -64,8 +76,6 @@ Pasta dos registos: onde são guardados registos e relatórios. Se faltar o disc
 
 ## Testes e detalhes
 
-No ecrã principal: 1 teste de velocidade, 2 detalhes da ligação, 3 teste de privacidade, 4 ping dos servidores.
-
 Teste de velocidade: VERDE mede download, upload e ping. AZUL compara a linha sem VPN e com a VPN, e depois repõe tudo como estava.
 
 Detalhes da ligação: endereço público e local, túnel, cifragem, certificados, DNS e tráfego, atualizados a cada 2 segundos.
@@ -76,9 +86,11 @@ Ping: quando possível é medido com um pacote OpenVPN real. Sem número, o serv
 
 ## Problemas
 
-Acesso recusado: verifique o utilizador e a palavra-passe (MENU), incluindo maiúsculas, e se a subscrição está ativa.
+Acesso recusado: verifique o utilizador e a palavra-passe (AZUL), incluindo maiúsculas, e se a subscrição está ativa.
 
 Servidor inacessível: experimente outro servidor, ou uma configuração TCP em vez de UDP.
+
+O WireGuard não responde: a chave pode ter expirado ou o servidor pode ter mudado. Descarregue um novo ficheiro do fornecedor. Algumas redes bloqueiam-no: experimente OpenVPN com TCP.
 
 Nome do servidor não encontrado: a box não tem internet ou o seu DNS não responde. Desligue a VPN e verifique a rede.
 
@@ -88,4 +100,4 @@ Ligado mas lento: escolha um servidor mais próximo. A cifragem é pesada para b
 
 Canais ou cartões não funcionam com a VPN: o fornecedor do serviço pode bloquear endereços VPN. Desligue e tente de novo.
 
-MENU > Registos e relatório: AZUL prepara um ficheiro sem endereços nem nomes, para pedir ajuda no fórum.
+Testes > Registos e relatório: AZUL prepara um ficheiro sem endereços nem nomes, para pedir ajuda no fórum.

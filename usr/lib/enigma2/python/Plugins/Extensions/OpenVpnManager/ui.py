@@ -3,7 +3,7 @@
 import os
 import re
 
-from enigma import getDesktop, eTimer, eListboxPythonMultiContent, gFont, \
+from enigma import BT_SCALE, getDesktop, eTimer, eListboxPythonMultiContent, gFont, \
     RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER, RT_VALIGN_BOTTOM
 from twisted.internet.threads import deferToThread
 
@@ -26,16 +26,16 @@ try:
     F = getDesktop(0).size().width() / 1920.0
 except Exception:
     F = 1.0
-RES = "wqhd" if F > 1.2 else "fhd" if F > 0.75 else "hd"
-IMG = os.path.join(PLUGIN_PATH, "images", RES)
+# one set of images, drawn for 1920x1080: Enigma2 resizes it (scale="1" in the skins, BT_SCALE in the lists)
+IMG = os.path.join(PLUGIN_PATH, "images")
 
 
 def S(v):
     return int(round(v * F))
 
 
-C_TEXT, C_MUTED, C_LIGHT, C_WHITE = 0xe8edf5, 0x8ea3c2, 0xd6e4f7, 0xffffff
-C_YELLOW, C_GREEN, C_ORANGE, C_INFO, C_RED = 0xffcc00, 0x5fd38a, 0xffb86b, 0xcfe0f5, 0xff7a7a
+C_TEXT, C_MUTED, C_LIGHT, C_WHITE = 0xf2efec, 0xb0a8a0, 0xe6ddd4, 0xffffff
+C_YELLOW, C_GREEN, C_ORANGE, C_INFO, C_RED = 0xffcc00, 0x5fd38a, 0xffb86b, 0xddd6cf, 0xff7a7a
 LEFT = RT_HALIGN_LEFT | RT_VALIGN_CENTER
 RIGHT = RT_HALIGN_RIGHT | RT_VALIGN_CENTER
 BOTTOM = RT_HALIGN_LEFT | RT_VALIGN_BOTTOM
@@ -66,27 +66,27 @@ def pix(name):
 
 
 def picture(name, x, y, size):
-    return ('<widget name="%s" position="%d,%d" size="%d,%d" alphatest="blend" zPosition="3" />' %
+    return ('<widget name="%s" position="%d,%d" size="%d,%d" alphatest="blend" scale="1" zPosition="3" />' %
             (name, x, y, size, size))
 
 
-def box(x, y, w, h, fill="#0a111e", border="#23324d"):
+def box(x, y, w, h, fill="#121213", border="#45403c"):
     return ('<eLabel position="%d,%d" size="%d,%d" backgroundColor="%s" zPosition="1" />'
             '<eLabel position="%d,%d" size="%d,%d" backgroundColor="%s" zPosition="1" />' %
             (x, y, w, h, border, x + 2, y + 2, w - 4, h - 4, fill))
 
 
-def label(name, x, y, w, h, size, color="#e8edf5", bg="#0e1626", extra=""):
+def label(name, x, y, w, h, size, color="#f2efec", bg="#1a1a1b", extra=""):
     return ('<widget name="%s" position="%d,%d" size="%d,%d" font="Regular;%d" foregroundColor="%s" '
             'backgroundColor="%s" transparent="1" zPosition="3" %s/>' % (name, x, y, w, h, size, color, bg, extra))
 
 
 def key_box(x, w, key, name, room):
     """A key that is not a colour (MENU, HELP...) drawn in the bottom bar, with its label."""
-    return (box(x, 930, w, 42, "#1c2c49", "#8ea3c2") +
+    return (box(x, 930, w, 42, "#3a342f", "#b0a8a0") +
             '<eLabel position="%d,932" size="%d,38" text="%s" font="Regular;21" halign="center" valign="center" '
-            'foregroundColor="#ffffff" backgroundColor="#1c2c49" transparent="1" zPosition="3" />' % (x + 2, w - 4, key) +
-            label(name, x + w + 10, 922, room, 58, 21, "#e8edf5", "#0a111e", 'valign="center" '))
+            'foregroundColor="#ffffff" backgroundColor="#3a342f" transparent="1" zPosition="3" />' % (x + 2, w - 4, key) +
+            label(name, x + w + 10, 922, room, 58, 21, "#f2efec", "#121213", 'valign="center" '))
 
 
 def frame(name, content, title_x=36, step=440):
@@ -94,33 +94,51 @@ def frame(name, content, title_x=36, step=440):
     keys = ""
     for i, k in enumerate(("red", "green", "yellow", "blue")):
         x = 36 + i * step
-        keys += ('<ePixmap position="%d,934" size="34,34" pixmap="%s/key_%s.png" alphatest="blend" zPosition="2" />'
+        keys += ('<ePixmap position="%d,934" size="34,34" pixmap="%s/key_%s.png" alphatest="blend" scale="1" zPosition="2" />'
                  '<widget source="key_%s" render="Label" position="%d,922" size="%d,58" font="Regular;26" '
-                 'valign="center" foregroundColor="#e8edf5" backgroundColor="#0a111e" transparent="1" zPosition="3" />' %
+                 'valign="center" foregroundColor="#f2efec" backgroundColor="#121213" transparent="1" zPosition="3" />' %
                  (x, IMG, k, k, x + 50, step - 60))
     return _scale(
-        '<screen name="%s" position="center,center" size="1800,1000" flags="wfNoBorder" backgroundColor="#05080f">'
-        '<eLabel position="0,0" size="1800,1000" backgroundColor="#23324d" zPosition="-2" />'
-        '<eLabel position="2,2" size="1796,996" backgroundColor="#0e1626" zPosition="-1" />'
-        '<eLabel position="2,2" size="1796,76" backgroundColor="#13233d" zPosition="1" />'
-        '<eLabel position="2,78" size="1796,2" backgroundColor="#23324d" zPosition="1" />'
-        '<widget name="title" position="%d,14" size="1000,50" font="Regular;34" foregroundColor="#e8edf5" '
-        'backgroundColor="#13233d" transparent="1" zPosition="3" valign="center" />'
+        '<screen name="%s" position="center,center" size="1800,1000" flags="wfNoBorder" backgroundColor="#0a0a0a">'
+        '<eLabel position="0,0" size="1800,1000" backgroundColor="#45403c" zPosition="-2" />'
+        '<eLabel position="2,2" size="1796,996" backgroundColor="#1a1a1b" zPosition="-1" />'
+        '<eLabel position="2,2" size="1796,76" backgroundColor="#2a2624" zPosition="1" />'
+        '<eLabel position="2,78" size="1796,2" backgroundColor="#45403c" zPosition="1" />'
+        '<widget name="title" position="%d,14" size="1000,50" font="Regular;34" foregroundColor="#f2efec" '
+        'backgroundColor="#2a2624" transparent="1" zPosition="3" valign="center" />'
         '<widget name="headright" position="1050,20" size="714,40" font="Regular;22" halign="right" valign="center" '
-        'foregroundColor="#8ea3c2" backgroundColor="#13233d" transparent="1" zPosition="3" />'
-        '<eLabel position="2,902" size="1796,2" backgroundColor="#23324d" zPosition="1" />'
-        '<eLabel position="2,904" size="1796,94" backgroundColor="#0a111e" zPosition="1" />'
+        'foregroundColor="#b0a8a0" backgroundColor="#2a2624" transparent="1" zPosition="3" />'
+        '<eLabel position="2,902" size="1796,2" backgroundColor="#45403c" zPosition="1" />'
+        '<eLabel position="2,904" size="1796,94" backgroundColor="#121213" zPosition="1" />'
         '%s%s</screen>' % (name, title_x, keys, content))
 
 
 def list_widget(name, x, y, w, h):
-    return ('<widget name="%s" position="%d,%d" size="%d,%d" backgroundColor="#0e1626" '
-            'backgroundColorSelected="#1e5aa8" foregroundColor="#e8edf5" foregroundColorSelected="#ffffff" '
+    return ('<widget name="%s" position="%d,%d" size="%d,%d" backgroundColor="#1a1a1b" '
+            'backgroundColorSelected="#9a4a16" foregroundColor="#f2efec" foregroundColorSelected="#ffffff" '
             'scrollbarMode="showOnDemand" zPosition="2" />' % (name, x, y, w, h))
 
 
-def divider(x):
-    return '<eLabel position="%d,80" size="2,822" backgroundColor="#23324d" zPosition="1" />' % x
+def divider(x, y=80):
+    return '<eLabel position="%d,%d" size="2,%d" backgroundColor="#45403c" zPosition="1" />' % (x, y, 902 - y)
+
+
+TABS = 4
+
+
+def tab_bar(active):
+    """The cards under the title: CH+ / CH- or the keys 1-4 move between them. The content starts at y = 194."""
+    out = '<eLabel position="2,192" size="1796,2" backgroundColor="#45403c" zPosition="1" />'
+    for i in range(TABS):
+        x, on = 24 + i * 441, i == active
+        bg = "#9a4a16" if on else "#2a2624"
+        out += ('<ePixmap position="%d,94" size="427,82" pixmap="%s/tab_%s.png" alphatest="blend" scale="1" zPosition="2" />'
+                '<eLabel position="%d,112" size="44,46" text="%d" font="Regular;26" halign="center" valign="center" '
+                'foregroundColor="#ffffff" backgroundColor="#141414" transparent="1" zPosition="3" />' %
+                (x, IMG, "on" if on else "off", x + 18, i + 1) +
+                label("tab%d" % i, x + 78, 98, 340, 42, 27, "#ffffff" if on else "#f2efec", bg, 'valign="center" ') +
+                label("tabsub%d" % i, x + 78, 138, 340, 30, 19, "#e6ddd4" if on else "#b0a8a0", bg, 'valign="center" '))
+    return out
 
 
 class Rows(MenuList):
@@ -150,7 +168,12 @@ def T(x, y, w, h, text, font=0, color=C_TEXT, sel=C_WHITE, flags=LEFT):
 
 
 def P(x, y, size, name):
-    return PixEntry(pos=(S(x), S(y)), size=(S(size), S(size)), png=pix(name))
+    return PixEntry(pos=(S(x), S(y)), size=(S(size), S(size)), png=pix(name), flags=BT_SCALE)
+
+
+def Flag(x, y, code):
+    """Flag of a country, 48x36; nothing if the code is unknown."""
+    return [PixEntry(pos=(S(x), S(y)), size=(S(48), S(36)), png=pix("flags/" + code.lower()), flags=BT_SCALE)] if code else []
 
 
 class Timer(object):
@@ -179,8 +202,12 @@ class State(object):
 class BaseScreen(Screen):
     """Title, colour keys, HELP on every screen, errors shown instead of crashing Enigma2."""
     page = "start"  # page of the guide opened by HELP / INFO
+    tab = None      # number of the card, for the screens that have the bar
 
     def setupBase(self, title, keys):
+        # Enigma2 looks for a window with this name in the skin of the box before using ours. The name of the class
+        # alone is too common: some skins have their own LogScreen, and the window stayed empty.
+        self.skinName = "OpenVpnManager" + self.__class__.__name__
         self["title"] = Label(title)
         self["headright"] = Label("")
         for k, txt in zip(("red", "green", "yellow", "blue"), keys):
@@ -219,12 +246,31 @@ class BaseScreen(Screen):
                     pass
         return wrapped
 
+    def setupTabs(self, texts):
+        """texts: [(title, second line)]"""
+        for i, (title, sub) in enumerate(texts):
+            self["tab%d" % i], self["tabsub%d" % i] = Label(fit(title, 340, 27)), Label(fit(sub, 340, 19))
+
+    def goTab(self, n):
+        """Overridden by the main screen. The other cards close and tell it where to go."""
+        if n != self.tab:
+            self.leave(n)
+
+    def leave(self, tab=0):
+        self.close(tab)
+
     def actions(self, mapping):
+        if self.tab is not None:
+            for i in range(TABS):
+                mapping[str(i + 1)] = lambda n=i: self.goTab(n)
+            # CH+ and CH- have different names in openATV and OpenPLi
+            for name, step in (("nextBouquet", 1), ("nextService", 1), ("prevBouquet", -1), ("prevService", -1)):
+                mapping[name] = lambda s=step: self.goTab((self.tab + s) % TABS)
         mapping.setdefault("info", self.openGuide)
         mapping.setdefault("displayHelp", self.openGuide)
         self["actions"] = ActionMap(
             ["OkCancelActions", "ColorActions", "DirectionActions", "MenuActions", "EPGSelectActions", "HelpActions",
-             "NumberActions"],
+             "NumberActions", "ChannelSelectBaseActions"],
             dict((k, self._key(v)) for k, v in mapping.items()), -1)
 
     def _key(self, fn):

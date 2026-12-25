@@ -11,6 +11,12 @@ for d in /run/openvpnmanager /tmp/openvpnmanager; do
         rm -rf "$d"
     fi
 done
+# WireGuard: without its interface wireguard-go stops by itself
+if [ -d /sys/class/net/wg-ovm ]; then
+    ip link del dev wg-ovm
+    sleep 1
+    rm -rf /run/openvpnmanager /tmp/openvpnmanager
+fi
 if [ -f /etc/resolv.conf.openvpnmanager ]; then
     if grep -q "^# OpenVpnManager" /etc/resolv.conf; then
         cat /etc/resolv.conf.openvpnmanager > /etc/resolv.conf

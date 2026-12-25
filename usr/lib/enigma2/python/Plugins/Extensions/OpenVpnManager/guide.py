@@ -12,11 +12,12 @@ def pages():
     return [
         ("start", _("Getting started"), [
             _("A VPN sends the internet traffic of this box through an encrypted tunnel to the server you choose. "
-              "OpenVpnManager works with OpenVPN configurations, the .ovpn or .conf files given by your VPN provider "
-              "or your router."),
-            _("1. Copy your files to /tmp or to a USB stick: the .ovpn file with its certificates, or the zip of the "
-              "provider."),
-            _("2. Press YELLOW (Import): the files are found by themselves. Mark the ones you want and press GREEN."),
+              "OpenVpnManager works with OpenVPN (.ovpn or .conf) and WireGuard (.conf) configurations, the files given by "
+              "your VPN provider or your router."),
+            _("1. Copy your files to /tmp or to a USB stick: .ovpn with its certificates, WireGuard .conf, or the zip of "
+              "the provider."),
+            _("2. Open the Import card (key 2, or CH+): the files are found by themselves. Mark the ones you want and press "
+              "GREEN."),
             _("3. If asked, type the username and password. With many providers they are NOT those of the website: "
               "look for \"OpenVPN\" or \"manual setup\" in your account."),
             _("4. Choose the VPN and press OK. When the shield is green you are connected."),
@@ -24,9 +25,8 @@ def pages():
         ("home", _("Main screen"), [
             _("Left: your VPNs. Right: the connection, with the address the internet sees and its country."),
             _("OK / GREEN: connect or disconnect the highlighted VPN. If another one is active it is closed first."),
-            _("YELLOW: import new configurations."),
-            _("BLUE: settings."),
-            _("MENU: login, rename, delete, connection log, guide, information."),
+            _("The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, Settings."),
+            _("YELLOW: ping of the servers. BLUE: other servers, login, rename and delete the highlighted VPN, logs."),
             _("EXIT: closes this window, the VPN stays connected."),
             _("INFO: version, updates and how to support the project."),
             _("Colours of the shield: green connected, yellow connecting, red error, grey off."),
@@ -35,6 +35,7 @@ def pages():
             _("The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. BLUE: choose another folder."),
             _("OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, GREEN imports the "
               "highlighted one."),
+            _("WireGuard needs only its .conf file: no username and password, the key is inside."),
             _("Certificates and keys must be in the same folder as the .ovpn file, or in the same zip."),
             _("To import the login too, add a text file named pass.file: username on the first line, password on the "
               "second."),
@@ -42,6 +43,15 @@ def pages():
               "and delete the originals."),
             _("For your safety, commands inside the configurations are removed: a file from the internet cannot run "
               "programs on the box."),
+        ]),
+        ("servers", _("Other servers"), [
+            _("A file of the provider is good for one server. To have others: BLUE on the VPN, then Choose another server."),
+            _("Choose the country, then the server: the fastest is on top. A new VPN is added, with the same login or key, "
+              "and the old one stays."),
+            _("It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For the others, download another file "
+              "from the website and import it."),
+            _("With a free Proton account only the free servers are shown: its key does not open the others."),
+            _("The lists come from the public project gluetun-servers on GitHub and are updated once a week."),
         ]),
         ("settings", _("Settings"), [
             _("Connect at startup: when the box starts, the last VPN used connects by itself."),
@@ -58,7 +68,6 @@ def pages():
             _("Log folder: where logs and reports are saved. If the drive is missing, /tmp is used."),
         ]),
         ("tests", _("Tests and details"), [
-            _("On the main screen: 1 speed test, 2 connection details, 3 privacy test, 4 ping of the servers."),
             _("Speed test: GREEN measures download, upload and ping. BLUE compares the line without VPN and with the "
               "VPN, then puts everything back as it was."),
             _("Connection details: public and local address, tunnel, encryption, certificates, DNS and traffic, updated "
@@ -69,9 +78,11 @@ def pages():
               "answer to tests, but it may work."),
         ]),
         ("problems", _("Problems"), [
-            _("Login rejected: check username and password (MENU), capital letters included, and that the "
+            _("Login rejected: check username and password (BLUE), capital letters included, and that the "
               "subscription is active."),
             _("Server not reachable: try another server, or a TCP configuration instead of UDP."),
+            _("WireGuard does not answer: the key may have expired or the server may have changed. Download a new file from "
+              "your provider. Some networks block it: try OpenVPN with TCP."),
             _("Server name not found: the box has no internet or its DNS does not answer. Disconnect and check the "
               "network."),
             _("Certificate not valid: check the date and time of the box, then download the files again from the "
@@ -79,7 +90,7 @@ def pages():
             _("Connected but slow: choose a closer server. Encryption is heavy for older boxes."),
             _("Channels or cards do not work with the VPN on: the provider of the service may block VPN addresses. "
               "Disconnect and try again."),
-            _("MENU > Logs and report: BLUE prepares a file without addresses and names, to ask for help on the forum."),
+            _("Tests > Logs and report: BLUE prepares a file without addresses and names, to ask for help on the forum."),
         ]),
     ]
 
@@ -117,8 +128,8 @@ class GuideScreen(BaseScreen):
     def __init__(self, session, page="start"):
         self.skin = frame("OpenVpnManagerGuide", (
             list_widget("list", 2, 94, 520, 806) + divider(522) +
-            label("text", 560, 106, 1200, 740, 28, "#d6e4f7") +
-            label("sheet", 560, 852, 1200, 40, 22, "#8ea3c2", extra='halign="right" valign="center" ')))
+            label("text", 560, 106, 1200, 740, 28, "#e6ddd4") +
+            label("sheet", 560, 852, 1200, 40, 22, "#b0a8a0", extra='halign="right" valign="center" ')))
         Screen.__init__(self, session)
         self.setupBase(_("Guide"), (_("Back"), "", "", ""))
         self["headright"].setText(_("UP / DOWN: topic   LEFT / RIGHT: scroll"))

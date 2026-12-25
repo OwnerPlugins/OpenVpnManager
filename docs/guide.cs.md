@@ -2,11 +2,11 @@
 
 ## Začínáme
 
-VPN posílá internetový provoz tohoto přijímače šifrovaným tunelem na server, který si zvolíte. OpenVpnManager pracuje s konfiguracemi OpenVPN, tedy se soubory .ovpn nebo .conf od poskytovatele VPN nebo z vašeho routeru.
+VPN posílá internetový provoz tohoto přijímače šifrovaným tunelem na zvolený server. OpenVpnManager pracuje s konfiguracemi OpenVPN (.ovpn nebo .conf) a WireGuard (.conf), tedy se soubory od poskytovatele VPN nebo z routeru.
 
-1. Zkopírujte soubory do /tmp nebo na USB disk: soubor .ovpn s certifikáty, nebo zip od poskytovatele.
+1. Zkopírujte soubory do /tmp nebo na USB: .ovpn s certifikáty, .conf pro WireGuard nebo zip poskytovatele.
 
-2. Stiskněte ŽLUTÉ (Importovat): soubory se najdou samy. Označte ty, které chcete, a stiskněte ZELENÉ.
+2. Otevřete kartu Importovat (tlačítko 2 nebo CH+): soubory se najdou samy. Označte požadované a stiskněte ZELENÉ.
 
 3. Pokud je to potřeba, zadejte jméno a heslo. U mnoha poskytovatelů to NEJSOU údaje z webu: hledejte ve svém účtu "OpenVPN" nebo "ruční nastavení".
 
@@ -18,11 +18,9 @@ Vlevo: vaše VPN. Vpravo: připojení, adresa viditelná z internetu a její zem
 
 OK / ZELENÉ: připojí nebo odpojí vybranou VPN. Je-li aktivní jiná, nejprve se ukončí.
 
-ŽLUTÉ: import nových konfigurací.
+Karty nahoře: CH+ / CH- nebo tlačítka 1 - 4. Moje VPN, Importovat, Testy, Nastavení.
 
-MODRÉ: nastavení.
-
-MENU: přihlášení, přejmenování, smazání, protokol připojení, průvodce, informace.
+ŽLUTÉ: ping serverů. MODRÉ: další servery, přihlášení, přejmenování a smazání označené VPN, protokoly.
 
 EXIT: zavře toto okno, VPN zůstane připojená.
 
@@ -36,6 +34,8 @@ Prohledává se /tmp, USB, pevný disk, /media/hdd/vpn a /etc/openvpn. MODRÉ: v
 
 OK označí soubor, ŽLUTÉ všechny, ZELENÉ importuje. Není-li nic označeno, ZELENÉ importuje vybraný soubor.
 
+WireGuard potřebuje jen svůj soubor .conf: žádné jméno ani heslo, klíč je uvnitř.
+
 Certifikáty a klíče musí být ve stejné složce jako soubor .ovpn, nebo ve stejném zipu.
 
 Chcete-li importovat i přihlášení, přidejte textový soubor pass.file: jméno na prvním řádku, heslo na druhém.
@@ -43,6 +43,18 @@ Chcete-li importovat i přihlášení, přidejte textový soubor pass.file: jmé
 Vše se zkopíruje do přijímače a čte to jen systém: potom můžete vyjmout USB disk a smazat originály.
 
 Pro vaši bezpečnost se příkazy uvnitř konfigurací odstraňují: soubor z internetu nemůže v přijímači spouštět programy.
+
+## Další servery
+
+Soubor poskytovatele platí pro jeden server. Pro další: MODRÉ na VPN, potom Zvolit jiný server.
+
+Zvolte zemi a pak server: nejrychlejší je nahoře. Přidá se nová VPN se stejným přihlášením nebo klíčem a stará zůstane.
+
+Funguje s CyberGhost, Proton, NordVPN, Surfshark, Mullvad a IVPN. U ostatních stáhněte z webu další soubor a importujte ho.
+
+S bezplatným účtem Proton se zobrazí jen bezplatné servery: jeho klíč ostatní neotevře.
+
+Seznamy pocházejí z veřejného projektu gluetun-servers na GitHubu a obnovují se jednou týdně.
 
 ## Nastavení
 
@@ -64,8 +76,6 @@ Složka protokolů: kam se ukládají protokoly a zprávy. Chybí-li disk, použ
 
 ## Testy a podrobnosti
 
-Na hlavní obrazovce: 1 test rychlosti, 2 podrobnosti připojení, 3 test soukromí, 4 ping serverů.
-
 Test rychlosti: ZELENÉ měří stahování, odesílání a ping. MODRÉ porovná linku bez VPN a s VPN a pak vše vrátí zpět.
 
 Podrobnosti připojení: veřejná a místní adresa, tunel, šifrování, certifikáty, DNS a provoz, obnovované každé 2 sekundy.
@@ -76,9 +86,11 @@ Ping: pokud to jde, měří se skutečným paketem OpenVPN. Chybí-li číslo, s
 
 ## Potíže
 
-Přihlášení odmítnuto: zkontrolujte jméno a heslo (MENU) včetně velkých písmen a zda je předplatné aktivní.
+Přihlášení odmítnuto: zkontrolujte jméno a heslo (MODRÉ), i velká písmena, a zda je předplatné aktivní.
 
 Server není dostupný: zkuste jiný server nebo konfiguraci TCP místo UDP.
+
+WireGuard neodpovídá: klíč mohl vypršet nebo se změnil server. Stáhněte nový soubor od poskytovatele. Některé sítě ho blokují: zkuste OpenVPN s TCP.
 
 Název serveru nenalezen: přijímač nemá internet nebo jeho DNS neodpovídá. Odpojte VPN a zkontrolujte síť.
 
@@ -88,4 +100,4 @@ Připojeno, ale pomalé: vyberte bližší server. Šifrování je pro starší 
 
 Kanály nebo karty s VPN nefungují: poskytovatel služby může adresy VPN blokovat. Odpojte VPN a zkuste to znovu.
 
-MENU > Protokoly a zpráva: MODRÉ připraví soubor bez adres a jmen pro žádost o pomoc na fóru.
+Testy > Protokoly a zpráva: MODRÉ připraví soubor bez adres a jmen pro dotaz na fóru.

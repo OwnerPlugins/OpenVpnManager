@@ -2,11 +2,11 @@
 
 ## Başlarken
 
-VPN, bu cihazın internet trafiğini şifreli bir tünelden seçtiğiniz sunucuya gönderir. OpenVpnManager, VPN sağlayıcınızın veya yönlendiricinizin verdiği .ovpn ya da .conf dosyalarıyla, yani OpenVPN yapılandırmalarıyla çalışır.
+VPN, bu cihazın internet trafiğini şifreli bir tünelle seçtiğiniz sunucuya gönderir. OpenVpnManager, VPN sağlayıcınızın veya yönlendiricinizin verdiği OpenVPN (.ovpn veya .conf) ve WireGuard (.conf) yapılandırmalarıyla çalışır.
 
-1. Dosyalarınızı /tmp klasörüne veya bir USB belleğe kopyalayın: sertifikalarıyla birlikte .ovpn dosyası ya da sağlayıcının zip dosyası.
+1. Dosyalarınızı /tmp klasörüne veya USB belleğe kopyalayın: sertifikalarıyla .ovpn, WireGuard .conf ya da sağlayıcının zip dosyası.
 
-2. SARI tuşa (İçe aktar) basın: dosyalar kendiliğinden bulunur. İstediklerinizi işaretleyip YEŞİL tuşa basın.
+2. İçe aktar kartını açın (2 tuşu veya CH+): dosyalar kendiliğinden bulunur. İstediklerinizi işaretleyip YEŞİL tuşa basın.
 
 3. İstenirse kullanıcı adını ve parolayı yazın. Birçok sağlayıcıda bunlar web sitesindekiler DEĞİLDİR: hesabınızda "OpenVPN" veya "manuel kurulum" bölümünü arayın.
 
@@ -18,11 +18,9 @@ Solda: VPN'leriniz. Sağda: bağlantı, internetin gördüğü adres ve ülkesi.
 
 OK / YEŞİL: seçili VPN'i bağlar veya keser. Başka biri etkinse önce o kapatılır.
 
-SARI: yeni yapılandırmaları içe aktarır.
+Üstteki kartlar: CH+ / CH- veya 1 - 4 tuşları. VPN'lerim, İçe aktar, Testler, Ayarlar.
 
-MAVİ: ayarlar.
-
-MENU: giriş bilgileri, yeniden adlandırma, silme, bağlantı günlüğü, kılavuz, bilgi.
+SARI: sunucuların ping değeri. MAVİ: diğer sunucular, giriş, seçili VPN'i yeniden adlandırma ve silme, günlükler.
 
 EXIT: bu pencereyi kapatır, VPN bağlı kalır.
 
@@ -36,6 +34,8 @@ Arama /tmp, USB, sabit disk, /media/hdd/vpn ve /etc/openvpn klasörlerini kapsar
 
 OK bir dosyayı, SARI hepsini işaretler, YEŞİL içe aktarır. İşaret yoksa YEŞİL seçili olanı içe aktarır.
 
+WireGuard yalnızca .conf dosyasını ister: kullanıcı adı ve parola yok, anahtar içindedir.
+
 Sertifikalar ve anahtarlar .ovpn dosyasıyla aynı klasörde veya aynı zip içinde olmalıdır.
 
 Giriş bilgilerini de aktarmak için pass.file adlı bir metin dosyası ekleyin: ilk satırda kullanıcı adı, ikinci satırda parola.
@@ -43,6 +43,18 @@ Giriş bilgilerini de aktarmak için pass.file adlı bir metin dosyası ekleyin:
 Her şey cihazın içine kopyalanır ve yalnızca sistem okuyabilir: sonra USB belleği çıkarıp asıl dosyaları silebilirsiniz.
 
 Güvenliğiniz için yapılandırmalardaki komutlar kaldırılır: internetten gelen bir dosya cihazda program çalıştıramaz.
+
+## Diğer sunucular
+
+Sağlayıcının bir dosyası tek sunucu içindir. Başkaları için: VPN üzerinde MAVİ, sonra Başka sunucu seç.
+
+Önce ülkeyi, sonra sunucuyu seçin: en hızlısı üsttedir. Aynı giriş veya anahtarla yeni bir VPN eklenir, eskisi kalır.
+
+CyberGhost, Proton, NordVPN, Surfshark, Mullvad ve IVPN ile çalışır. Diğerleri için siteden başka bir dosya indirip içe aktarın.
+
+Ücretsiz Proton hesabında yalnızca ücretsiz sunucular gösterilir: anahtarı diğerlerini açmaz.
+
+Listeler GitHub'daki açık gluetun-servers projesinden gelir ve haftada bir güncellenir.
 
 ## Ayarlar
 
@@ -64,8 +76,6 @@ Günlük klasörü: günlüklerin ve raporların kaydedildiği yer. Disk yoksa /
 
 ## Testler ve ayrıntılar
 
-Ana ekranda: 1 hız testi, 2 bağlantı ayrıntıları, 3 gizlilik testi, 4 sunucuların pingi.
-
 Hız testi: YEŞİL indirme, yükleme ve pingi ölçer. MAVİ hattı VPN'siz ve VPN ile karşılaştırır, sonra her şeyi eski haline getirir.
 
 Bağlantı ayrıntıları: genel ve yerel adres, tünel, şifreleme, sertifikalar, DNS ve trafik; her 2 saniyede güncellenir.
@@ -76,9 +86,11 @@ Ping: mümkünse gerçek bir OpenVPN paketiyle ölçülür. Sayı yoksa sunucu t
 
 ## Sorunlar
 
-Giriş reddedildi: büyük harfler dahil kullanıcı adını ve parolayı (MENU), ayrıca aboneliğin etkin olduğunu kontrol edin.
+Giriş reddedildi: kullanıcı adını ve parolayı (MAVİ), büyük harfleri ve aboneliğin etkin olduğunu kontrol edin.
 
 Sunucuya ulaşılamıyor: başka bir sunucu ya da UDP yerine TCP yapılandırması deneyin.
+
+WireGuard yanıt vermiyor: anahtarın süresi dolmuş veya sunucu değişmiş olabilir. Sağlayıcınızdan yeni dosya indirin. Bazı ağlar engeller: TCP ile OpenVPN deneyin.
 
 Sunucu adı bulunamadı: cihazın interneti yok veya DNS yanıt vermiyor. Bağlantıyı kesip ağı kontrol edin.
 
@@ -88,4 +100,4 @@ Bağlı ama yavaş: daha yakın bir sunucu seçin. Şifreleme eski cihazlar içi
 
 VPN açıkken kanallar veya kartlar çalışmıyor: hizmet sağlayıcı VPN adreslerini engelliyor olabilir. Bağlantıyı kesip yeniden deneyin.
 
-MENU > Günlükler ve rapor: MAVİ, forumda yardım istemek için adres ve ad içermeyen bir dosya hazırlar.
+Testler > Günlükler ve rapor: MAVİ, forumda yardım istemek için adres ve ad içermeyen bir dosya hazırlar.

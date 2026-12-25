@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 #
-# OpenVpnManager - OpenVPN on Enigma2, made simple (Python 3).
+# OpenVpnManager - OpenVPN and WireGuard on Enigma2, made simple (Python 3).
 # Written from scratch by Lululla; idea from VpnManager 1.x by murxer.
 #
 import os
+import re
+import shutil
 import sys
+import textwrap
 import time
+import unicodedata
 
 from Components.config import config, configfile, ConfigSelection, ConfigSubsection, ConfigText, ConfigYesNo
 from Components.Label import Label
@@ -16,14 +20,15 @@ from Screens.Console import Console
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
+from enigma import BT_SCALE
 from twisted.internet.threads import deferToThread
 
-from . import _, __build__, __version__, debug, engine, netinfo
+from . import _, __build__, __version__, countries, debug, engine, netinfo, servers, wireguard
 from .guide import GuideScreen
-from .ui import BaseScreen, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
-    IMG, RES, DOT, LEFT, RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_WHITE, C_YELLOW, C_GREEN, \
+from .ui import BaseScreen, Flag, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
+    tab_bar, IMG, DOT, LEFT, RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_WHITE, C_YELLOW, C_GREEN, \
     C_ORANGE, C_RED, C_INFO
-from .tests import DetailsScreen, PrivacyScreen, SpeedScreen, amount, duration, speed_running
+from .tests import DetailsScreen, PrivacyScreen, SpeedScreen, amount, duration, speed, speed_running
 
 PLUGIN_NAME = "OpenVpnManager"
 
@@ -65,7 +70,7 @@ STATE_COLOR = {"connected": C_GREEN, "connecting": C_YELLOW, "retrying": C_ORANG
 
 def problem_text(code, detail=""):
     text = {
-        "auth": _("Login rejected by the server: check username and password (MENU)."),
+        "auth": _("Login rejected by the server: check username and password (BLUE)."),
         "resolve": _("Server name not found: check the internet connection of the box."),
         "server": _("The server does not answer. Try another server or a TCP configuration."),
         "cert": _("Certificate not valid: check date and time of the box, or download the files again."),
@@ -75,12 +80,14 @@ def problem_text(code, detail=""):
         "options": _("OpenVPN does not accept an option of this configuration:"),
         "no_openvpn": _("OpenVPN is not installed on this box."),
         "missing": _("Missing files, put them next to the configuration:"),
-        "wireguard": _("This is a WireGuard configuration: only OpenVPN is supported."),
+        "handshake": _("The WireGuard server does not answer: the key may have expired, or the network blocks it."),
+        "wgengine": _("WireGuard cannot start on this box:"),
+        "network": _("The box is not connected to the network."),
         "broken": _("The configuration is damaged or incomplete:"),
         "exists": _("This name already exists:"),
     }.get(code)
     if text is None:
-        return _("OpenVPN stopped: see the connection log (MENU).")
+        return _("The VPN stopped: see the connection log (BLUE).")
     return "%s %s" % (text, detail) if text.endswith(":") and detail else text
 
 
@@ -89,6 +96,23 @@ def error_text(e):
         return problem_text(e.code, e.detail)
     debug.error("background", repr(e))
     return _("Unexpected error:\n%s") % e
+
+
+def label_of(p):
+    """OpenVPN - UDP 1194: also tells ping_all how to measure."""
+    return p.kind + DOT + p.proto
+
+
+def ping_items(profiles):
+    return [(p.name, p.server, p.proto + (" WireGuard" if p.wireguard else "")) for p in profiles]
+
+
+def tab_texts():
+    """[(title, second line)] of the cards."""
+    data = netinfo.load(netinfo.SPEED_FILE)
+    last = [speed(data[k]["dl"]) + " Mbps" for k in ("vpn", "line") if (data.get(k) or {}).get("dl")]
+    return [(_("My VPNs"), _("Ready: %d") % len(engine.profiles())), (_("Import"), "OpenVPN, WireGuard"),
+            (_("Tests"), last[0] if last else _("Speed test")), (_("Settings"), "DNS, " + _("LOG").lower())]
 
 
 def ping_text(ms, name):
@@ -130,36 +154,38 @@ class LoginMixin(object):
 class VpnHome(LoginMixin, BaseScreen):
     page = "home"
     ROWS = 8
+    tab = 0
 
     def __init__(self, session):
         content = (
-            '<ePixmap position="24,12" size="56,56" pixmap="%s/shield_connected.png" alphatest="blend" zPosition="2" />'
+            '<ePixmap position="24,12" size="56,56" pixmap="%s/shield_connected.png" alphatest="blend" scale="1" zPosition="2" />'
             '<widget source="global.CurrentTime" render="Label" position="1500,20" size="264,40" font="Regular;26" '
-            'halign="right" valign="center" foregroundColor="#8ea3c2" backgroundColor="#13233d" transparent="1" '
+            'halign="right" valign="center" foregroundColor="#b0a8a0" backgroundColor="#2a2624" transparent="1" '
             'zPosition="3"><convert type="ClockToText">Default</convert></widget>' % IMG +
-            label("subtitle", 440, 22, 1040, 40, 22, "#8ea3c2", "#13233d", 'valign="center" ') +
-            list_widget("list", 2, 94, 1040, 806) + divider(1042) +
-            box(1080, 104, 680, 416) + picture("icon", 1104, 124, 56) +
-            label("state", 1180, 118, 560, 44, 32, "#e8edf5", "#0a111e", 'valign="center" ') +
-            label("active", 1180, 162, 560, 32, 22, "#8ea3c2", "#0a111e", 'valign="center" '))
+            label("subtitle", 440, 22, 1040, 40, 22, "#b0a8a0", "#2a2624", 'valign="center" ') + tab_bar(0) +
+            list_widget("list", 2, 196, 1040, 700) + divider(1042, 194) +
+            box(1080, 208, 680, 396) + picture("icon", 1104, 222, 56) +
+            '<widget name="flag" position="1688,224" size="48,36" alphatest="blend" scale="1" zPosition="4" />' +
+            label("state", 1180, 214, 560, 42, 30, "#f2efec", "#121213", 'valign="center" ') +
+            label("active", 1180, 254, 560, 30, 21, "#b0a8a0", "#121213", 'valign="center" '))
         for i in range(self.ROWS):
-            y = 204 + i * 38
-            content += (label("k%d" % i, 1104, y, 250, 36, 22, "#8ea3c2", "#0a111e", 'valign="center" ') +
-                        label("v%d" % i, 1354, y, 382, 36, 22, "#e8edf5", "#0a111e", 'halign="right" valign="center" '))
-        content += (box(1080, 540, 680, 186) + label("selhead", 1104, 554, 640, 28, 18, "#8ea3c2", "#0a111e") +
-                    label("selname", 1104, 586, 632, 42, 30, "#e8edf5", "#0a111e", 'valign="center" ') +
-                    label("selinfo", 1104, 634, 632, 80, 22, "#cfe0f5", "#0a111e") +
-                    box(1080, 746, 680, 136, "#1b1608", "#7a6315") +
-                    label("hint", 1104, 756, 632, 116, 23, "#ffe08a", "#1b1608", 'valign="center" '))
-        self.skin = frame("OpenVpnManagerHome", content + key_box(1376, 88, "MENU", "menulabel", 80) +
+            y = 294 + i * 37
+            content += (label("k%d" % i, 1104, y, 250, 36, 22, "#b0a8a0", "#121213", 'valign="center" ') +
+                        label("v%d" % i, 1354, y, 382, 36, 22, "#f2efec", "#121213", 'halign="right" valign="center" '))
+        content += (box(1080, 616, 680, 142) + label("selhead", 1104, 624, 640, 26, 18, "#b0a8a0", "#121213") +
+                    label("selname", 1104, 650, 632, 40, 28, "#f2efec", "#121213", 'valign="center" ') +
+                    label("selinfo", 1104, 692, 632, 60, 21, "#ddd6cf", "#121213") +
+                    box(1080, 770, 680, 120, "#1b1608", "#7a6315") +
+                    label("hint", 1104, 774, 632, 112, 23, "#ffe08a", "#1b1608", 'valign="center" '))
+        self.skin = frame("OpenVpnManagerHome", content + key_box(1376, 88, "CH +/-", "chlabel", 80) +
                           key_box(1564, 82, "HELP", "helplabel", 136), title_x=96, step=334)
         Screen.__init__(self, session)
-        self.setupBase(PLUGIN_NAME, (_("Exit"), "", _("Import"), _("Settings")))
-        self["subtitle"] = Label(fit("v%s%s1 %s%s2 %s%s3 %s%s4 Ping" % (
-            (__version__ + " " + __build__).strip(), DOT, _("Speed test"), DOT, _("Details"), DOT, _("Privacy test"), DOT), 1040, 22))
-        self["list"] = Rows(104, (32, 22))
-        self["menulabel"], self["helplabel"] = Label("Menu"), Label(_("Guide"))
-        self["icon"] = Pixmap()
+        self.setupBase(PLUGIN_NAME, (_("Exit"), "", "Ping", _("Edit")))
+        self["subtitle"] = Label("v" + (__version__ + " " + __build__).strip())
+        self.setupTabs(tab_texts())
+        self["list"] = Rows(100, (32, 22))
+        self["chlabel"], self["helplabel"] = Label("Tab"), Label(_("Guide"))
+        self["icon"], self["flag"] = Pixmap(), Pixmap()
         for n in ("state", "active", "selhead", "selname", "selinfo", "hint"):
             self[n] = Label("")
         for i in range(self.ROWS):
@@ -170,13 +196,27 @@ class VpnHome(LoginMixin, BaseScreen):
         self.profiles, self.drawn, self.ip, self.ip_asked, self.pinging = [], None, None, None, False
         self.timer = Timer(self.guard(self.poll))
         self.actions({"ok": self.toggle, "green": self.toggle, "cancel": self.close, "red": self.close,
-                      "yellow": self.openImport, "blue": self.openSettings, "menu": self.openMenu,
-                      "1": self.openSpeed, "2": self.openDetails, "3": self.openPrivacy, "4": self.openPing, "info": lambda: self.session.open(AboutScreen),
+                      "yellow": self.openPing, "blue": self.openMenu, "menu": self.openMenu,
+                      "info": lambda: self.session.open(AboutScreen),
                       "up": self["list"].up, "down": self["list"].down,
                       "left": self["list"].pageUp, "right": self["list"].pageDown})
         self["list"].onSelectionChanged.append(self.showSelected)
         self.atStart(self.start)
         self.onClose.append(self.timer.stop)
+
+    # ------------------------------------------------------------ cards
+    def goTab(self, n):
+        """The other cards open over this one, so TV never shows through while moving."""
+        if n:
+            self.openCB(self.tabClosed, (ImportScreen, TestsScreen, SettingsScreen)[n - 1], self)
+
+    def tabClosed(self, n=0, name=None):
+        if n:
+            return self.goTab(n)
+        p = self.current()
+        self.reload(name or (p.name if p else None))
+        for i, (_title, sub) in enumerate(tab_texts()):
+            self["tabsub%d" % i].setText(fit(sub, 340, 19))
 
     # ------------------------------------------------------------ data
     def start(self):
@@ -229,10 +269,14 @@ class VpnHome(LoginMixin, BaseScreen):
             if not state.gone and ticket == self.ip_asked:
                 self.ip = info
                 self.drawStatus()
+                p = next((x for x in self.profiles if x.name == self.status["name"]), None)
+                if p and self.status["state"] == "connected" and countries.remember(p, info.get("country")):
+                    now = self.current()
+                    self.reload(now.name if now else None)
         deferToThread(netinfo.public_ip).addCallbacks(got, lambda f: None)
 
     def measurePing(self):
-        items, state = [(p.name, p.server, p.proto) for p in engine.profiles()], self.state
+        items, state = ping_items(engine.profiles()), self.state
 
         def got(ms):
             PINGS.update(time=time.time(), ms=ms)
@@ -249,20 +293,22 @@ class VpnHome(LoginMixin, BaseScreen):
 
     # ------------------------------------------------------------ drawing
     def drawList(self):
-        rows = []
+        rows, codes = [], {p.name: countries.of_profile(p) for p in self.profiles}
+        x = 184 if any(codes.values()) else 118  # room for the flags
         for p in self.profiles:
             state = self.status["state"] if p.name == self.status["name"] else "off"
-            info = p.proto + DOT + p.server
+            info = label_of(p) + DOT + p.server
             text, color = ("", C_MUTED) if state == "off" else (state_text(state), STATE_COLOR[state])
             ping, ping_color = ping_text(PINGS["ms"], p.name)
-            rows.append([p.name, P(36, 24, 56, "shield_" + state),
-                         T(118, 12, 620, 46, fit(p.name, 620, 32)),
-                         T(118, 58, 620, 34, fit(info, 620, 22), 1, C_MUTED, C_LIGHT),
+            rows.append([p.name, P(36, 22, 56, "shield_" + state),
+                         T(x, 12, 738 - x, 46, fit(p.name, 738 - x, 32)),
+                         T(x, 58, 738 - x, 34, fit(info, 738 - x, 22), 1, C_MUTED, C_LIGHT),
                          T(740, 12, 270, 46, fit(text, 270, 22), 1, color, C_WHITE, RIGHT),
-                         T(740, 58, 270, 34, fit(ping, 270, 22), 1, ping_color, C_WHITE, RIGHT)])
+                         T(740, 58, 270, 34, fit(ping, 270, 22), 1, ping_color, C_WHITE, RIGHT)] +
+                        Flag(114, 32, codes[p.name]))
         if not rows:
-            rows = [["#import", P(36, 24, 56, "import"), T(118, 12, 880, 46, _("Import your first VPN")),
-                     T(118, 58, 880, 34, fit(_("Copy the .ovpn files to /tmp or USB, then press OK"), 880, 22), 1,
+            rows = [["#import", P(36, 22, 56, "import"), T(118, 12, 880, 46, _("Import your first VPN")),
+                     T(118, 58, 880, 34, fit(_("Copy the .ovpn or .conf files to /tmp or USB, then press OK"), 880, 22), 1,
                        C_MUTED, C_LIGHT)]]
         self["list"].fill(rows)
 
@@ -272,6 +318,12 @@ class VpnHome(LoginMixin, BaseScreen):
         self["state"].setText(state_text(state))
         self["active"].setText(fit(s["name"] or _("The traffic goes through your normal line"), 560, 22))
         ip = self.ip or {}
+        code = countries.valid(ip.get("country"))
+        if code:
+            self["flag"].instance.setPixmap(pix("flags/" + code.lower()))
+            self["flag"].show()
+        else:
+            self["flag"].hide()
         waiting = "..." if cfg.show_ip.value and self.ip is None and state in ("connected", "off", "failed") else "-"
         rows = [(_("Public address"), ip.get("ip") or waiting), (_("Place"), ip.get("place") or waiting),
                 (_("Provider"), ip.get("org") or waiting), (_("Local address"), netinfo.lan().get("ip") or "-"),
@@ -295,8 +347,8 @@ class VpnHome(LoginMixin, BaseScreen):
             return
         login = _("not needed") if not p.uses_login else _("missing") if p.needs_login() else p.username()
         self["selname"].setText(fit(p.name, 632, 30))
-        self["selinfo"].setText("%s\n%s" % (fit(p.proto + DOT + p.server, 632, 22),
-                                            fit("%s: %s" % (_("Login"), login), 632, 22)))
+        self["selinfo"].setText("%s\n%s" % (fit(label_of(p) + DOT + p.server, 632, 21),
+                                            fit("%s: %s" % (_("Login"), login), 632, 21)))
         active = p.name == s["name"] and s["state"] != "failed"
         self["key_green"].setText(_("Disconnect") if active else _("Connect"))
         if self.busy:
@@ -312,7 +364,7 @@ class VpnHome(LoginMixin, BaseScreen):
         elif p.needs_login():
             hint = _("OK: connect. Username and password will be asked.")
         else:
-            hint = _("OK: connect. MENU: login, rename, delete. HELP: guide.")
+            hint = _("OK: connect. BLUE: other servers, login, rename, delete. CH+ / CH-: the other cards.")
         self["hint"].setText(hint)
 
     # ------------------------------------------------------------ connect / disconnect
@@ -323,7 +375,7 @@ class VpnHome(LoginMixin, BaseScreen):
         if speed_running():
             return self.message(_("Please wait..."), timeout=4)
         if not p:
-            self.openImport()
+            self.goTab(1)
         elif p.name == self.status["name"] and self.status["state"] != "failed":
             self.run(engine.disconnect, self.finished, self.failed)
             self.showSelected()
@@ -332,7 +384,7 @@ class VpnHome(LoginMixin, BaseScreen):
 
     def connect(self, name, others_ok=False):
         p = engine.Profile(name)
-        if not engine.binary():
+        if not p.wireguard and not engine.binary():
             self.openCB(lambda yes: yes and self.install(name), MessageBox, _("OpenVPN is not installed on this box.") + "\n" +
                         _("Install it now from the image feed?"), MessageBox.TYPE_YESNO)
         elif p.needs_login():
@@ -370,52 +422,35 @@ class VpnHome(LoginMixin, BaseScreen):
         self.openCB(back, Console, title=_("Installing OpenVPN"), closeOnSuccess=False, cmdlist=[
             "opkg update; true", "opkg install openvpn; true", "opkg install kernel-module-tun; true"])
 
-    # ------------------------------------------------------------ menu
+    # ------------------------------------------------------------ what can be done with the highlighted VPN
     def openMenu(self):
         p = self.current()
-        # ChoiceBox numbers the rows by itself: the first four match the keys 1-4 of the main screen
-        rows = [(_("Speed test"), "speed"), (_("Connection details"), "details"),
-                (_("Privacy test"), "privacy"), (_("Ping of the servers"), "ping")]
-        if p:
-            if p.uses_login:
-                rows.append((_("Username and password"), "login"))
-            rows += [(_("Rename"), "rename"), (_("Delete"), "delete")]
-        rows += [(_("Logs and report"), "log"), (_("Import"), "import"), (_("Settings"), "settings"),
-                 (_("Guide"), "guide"), (_("Information and updates"), "about")]
-        self.openCB(self.menuChosen, ChoiceBox, title=p.name if p else PLUGIN_NAME, list=rows)
-
-    def menuChosen(self, choice):
-        if not choice:
+        if not p:
             return
+        rows = [(_("Choose another server"), "server")] if servers.provider_of(p) else []
+        if p.uses_login:
+            rows.append((_("Username and password"), "login"))
+        rows += [(_("Rename"), "rename"), (_("Delete"), "delete"), (_("Logs and report"), "log")]
+        self.openCB(self.menuChosen, ChoiceBox, title=p.name, list=rows)
+
+    def menuChosen(self, choice=None):
         p = self.current()
+        if not choice or not p:
+            return
         key = choice[1]
-        if key == "login":
+        if key == "log":
+            self.session.open(LogScreen)
+        elif key == "server":
+            self.openCB(lambda name=None: self.reload(name or p.name), ServersScreen, p, self.status["state"] == "connected")
+        elif key == "login":
             self.askLogin([p.name], self.reloadSame)
-        elif key in ("rename", "delete") and p.name == self.status["name"]:
+        elif p.name == self.status["name"] and self.status["state"] != "failed":
             self.message(_("Disconnect this VPN first."), timeout=5)
         elif key == "rename":
             self.openCB(self.renamed, VirtualKeyBoard, title=_("New name"), text=p.name)
         elif key == "delete":
             self.openCB(self.deleted, MessageBox, _("Delete %s with its certificates and login?") % p.name,
                         MessageBox.TYPE_YESNO, default=False)
-        elif key == "speed":
-            self.openSpeed()
-        elif key == "details":
-            self.openDetails()
-        elif key == "privacy":
-            self.openPrivacy()
-        elif key == "ping":
-            self.openPing()
-        elif key == "log":
-            self.session.open(LogScreen)
-        elif key == "import":
-            self.openImport()
-        elif key == "settings":
-            self.openSettings()
-        elif key == "guide":
-            self.session.open(GuideScreen)
-        elif key == "about":
-            self.session.open(AboutScreen)
 
     def reloadSame(self):
         p = self.current()
@@ -423,6 +458,8 @@ class VpnHome(LoginMixin, BaseScreen):
 
     def renamed(self, name):
         p = self.current()
+        if p and p.name == self.status["name"]:
+            engine.disconnect()  # it had failed: nothing is running, only its state is left
         if not name or not p:
             return
         try:
@@ -435,36 +472,37 @@ class VpnHome(LoginMixin, BaseScreen):
 
     def deleted(self, yes):
         p = self.current()
+        if p and p.name == self.status["name"]:
+            engine.disconnect()  # it had failed: nothing is running, only its state is left
         if yes and p:
             p.delete()
             self.reload()
 
-    def openImport(self):
-        self.openCB(lambda name=None: self.reload(name or (self.current() and self.current().name)), ImportScreen)
-
-    def openSpeed(self):
+    # ------------------------------------------------------------ tests, also opened by their card
+    def openSpeed(self, after=None):
         if speed_running():
             return self.message(_("Please wait..."), timeout=4)
 
         def back(*args):
             self.finished(None)
             self.askIp()
+            if after:
+                after()
         name = self.status["name"]
         if not name:
             p = self.current()
-            ready = p and engine.binary() and not (p.needs_login() or p.needs_keypass() or engine.other_pids())
+            ready = p and (p.wireguard or engine.binary()) and not (p.needs_login() or p.needs_keypass() or engine.other_pids())
             name = p.name if ready else None
         self.openCB(back, SpeedScreen, name, (cfg.dns.value, dns_servers()))
 
-    def openPing(self):
+    def openPing(self, after=None):
         def back(name=None):
             p = self.current()
             self.reload(name or (p.name if p else None))
+            if after:
+                after()
         if self.profiles:
-            self.openCB(back, PingScreen, [(p.name, p.server, p.proto) for p in self.profiles],
-                        self.status["state"] == "connected")
-        else:
-            self.openImport()
+            self.openCB(back, PingScreen, ping_items(self.profiles), self.status["state"] == "connected")
 
     def openDetails(self):
         self.session.open(DetailsScreen, state_text)
@@ -472,11 +510,191 @@ class VpnHome(LoginMixin, BaseScreen):
     def openPrivacy(self):
         self.session.open(PrivacyScreen)
 
-    def openSettings(self):
-        def back(*args):
-            self.askIp()
-            self.reloadSame()
-        self.openCB(back, SettingsScreen)
+
+# ================================================================ servers of the provider
+class ServersScreen(BaseScreen):
+    """First the countries, then their servers with the ping. Closes with the name of the new VPN."""
+    page = "servers"
+    MEASURED = 40
+
+    def __init__(self, session, profile, on):
+        self.skin = frame("OpenVpnManagerServers", (
+            list_widget("list", 2, 94, 1796, 660) + box(36, 770, 1728, 116, "#1b1608", "#7a6315") +
+            label("hint", 60, 778, 1680, 100, 25, "#ffe08a", "#1b1608", 'valign="center" ')))
+        Screen.__init__(self, session)
+        self.profile, self.on = profile, on
+        self.provider = servers.provider_of(profile)
+        self.setupBase("%s: %s" % (servers.PROVIDERS[self.provider][0], _("servers")), (_("Back"), "", "", ""))
+        self["list"], self["hint"] = Rows(66, (28, 21)), Label("")
+        self.every, self.shown_rows, self.free, self.country, self.ms = [], [], False, None, {}
+        self.actions({"ok": self.enter, "green": self.measure, "blue": self.switchFree, "cancel": self.back, "red": self.back,
+                      "up": self["list"].up, "down": self["list"].down,
+                      "left": self["list"].pageUp, "right": self["list"].pageDown})
+        self.atStart(self.begin)
+
+    def begin(self):
+        self["hint"].setText(_("Please wait..."))
+        self.run(servers.load, self.loaded, lambda e: self["hint"].setText(error_text(e)), self.provider,
+                 "wireguard" if self.profile.wireguard else "openvpn")
+
+    def loaded(self, rows):
+        self.every = servers.usable(rows, self.profile)
+        self.free = any(r["free"] for r in self.every) and servers.is_free(self.every, self.profile)
+        self.draw()
+
+    def rows(self):
+        return [r for r in self.every if r["free"] or not self.free]
+
+    @staticmethod
+    def names(found):
+        """The countries in the order of their names in the language of the box."""
+        def key(c):
+            text = unicodedata.normalize("NFD", countries.name_of(countries.code_of(c), c))
+            return "".join(x for x in text if not unicodedata.combining(x)).lower()
+        return sorted(found, key=key)
+
+    def draw(self, index=0):
+        out, rows = [], self.rows()
+        if self.country is None:
+            count = {}
+            for r in rows:
+                count[r["country"]] = count.get(r["country"], 0) + 1
+            for c in self.names(count):
+                code = countries.code_of(c)
+                out.append([c, T(108, 0, 900, 66, fit(countries.name_of(code, c), 900, 28)),
+                            T(1360, 0, 400, 66, _("servers: %d") % count[c], 1, C_MUTED, C_LIGHT, RIGHT)] +
+                           Flag(36, 15, code))
+            hint = _("Choose a country. The new VPN uses the login or the key of %s.") % self.profile.name
+        else:
+            self.shown_rows = sorted((r for r in rows if r["country"] == self.country),
+                                     key=lambda r: (99999 if self.ms.get(r["name"]) is None else self.ms[r["name"]], r["name"]))
+            for i, r in enumerate(self.shown_rows):
+                text, color = ping_text(self.ms, r["name"])
+                out.append([i, T(108, 0, 640, 66, fit(r["name"], 640, 28)),
+                            T(760, 0, 620, 66, fit(r["city"] or countries.name_of(countries.code_of(r["country"]), r["country"]), 620, 21), 1, C_MUTED, C_LIGHT),
+                            T(1400, 0, 360, 66, fit(text, 360, 28), 0, color, C_WHITE, RIGHT)] +
+                           Flag(36, 15, countries.code_of(r["country"])))
+            hint = _("OK: creates the VPN with this server. The fastest is on top.") + ("\n" + _(
+                "With the VPN on, the other servers are measured through the tunnel: disconnect for the real values.")
+                if self.on else "")
+        self["headright"].setText(countries.name_of(countries.code_of(self.country), self.country) if self.country else "")
+        self["key_green"].setText("Ping" if self.country else "")
+        self["key_blue"].setText("" if not any(r["free"] for r in self.every) else
+                                 _("All the servers") if self.free else _("Only the free ones"))
+        self["list"].fill(out, index)
+        self["hint"].setText(hint if out else _("No server found."))
+
+    def switchFree(self):
+        if any(r["free"] for r in self.every) and not self.busy:
+            self.free, self.country = not self.free, None
+            self.draw()
+
+    def measure(self):
+        if self.busy or self.country is None:
+            return
+        self["hint"].setText(_("Measuring the ping of the servers..."))
+        kind = " WireGuard" if self.profile.wireguard else ""
+        country = self.country
+
+        def got(ms):
+            self.ms.update(ms)
+            if self.country == country:
+                self.draw()
+        self.run(netinfo.ping_all, got, lambda e: self["hint"].setText(error_text(e)),
+                 [(r["name"], r["ip"], self.profile.proto + kind) for r in self.shown_rows[:self.MEASURED]])
+
+    def enter(self):
+        key = self["list"].key()
+        if key is None or not self.every:
+            return
+        if self.country is None:
+            self.country = key
+            self.draw()
+            return self.measure()
+        self.create(self.shown_rows[key])
+
+    def create(self, row):
+        try:
+            name = servers.create(self.profile, self.provider, row)
+        except (engine.VpnError, OSError) as e:
+            return self.message(error_text(e), MessageBox.TYPE_ERROR)
+        self.close(name)
+
+    def back(self):
+        if self.country is None:
+            return self.close()
+        old, self.country = self.country, None
+        self.draw(self.names(set(r["country"] for r in self.rows())).index(old))
+
+
+# ================================================================ tests card
+class TestsScreen(BaseScreen):
+    page = "tests"
+    tab = 2
+
+    def __init__(self, session, home):
+        self.skin = frame("OpenVpnManagerTests", (
+            tab_bar(2) + list_widget("list", 2, 196, 1040, 700) + divider(1042, 194) +
+            label("helphead", 1080, 216, 680, 40, 28, "#ffcc00", extra='valign="center" ') +
+            label("help", 1080, 268, 680, 480, 26, "#e6ddd4") + box(1080, 770, 680, 120) +
+            label("hint", 1104, 774, 632, 112, 23, "#ddd6cf", "#121213", 'valign="center" ')))
+        Screen.__init__(self, session)
+        self.setupBase(PLUGIN_NAME, (_("Back"), _("Open"), "", ""))
+        self.setupTabs(tab_texts())
+        self.home = home
+        self["list"] = Rows(116, (32, 22))
+        self["helphead"], self["help"], self["hint"] = Label(""), Label(""), Label("")
+        self.actions({"ok": self.enter, "green": self.enter, "cancel": self.leave, "red": self.leave,
+                      "up": self["list"].up, "down": self["list"].down,
+                      "left": self["list"].pageUp, "right": self["list"].pageDown})
+        self["list"].onSelectionChanged.append(self.showExplanation)
+        self.atStart(self.draw)
+
+    def rows(self):
+        data = netinfo.load(netinfo.SPEED_FILE)
+        speeds = DOT.join("%s: %s Mbps" % (title, speed(data[k]["dl"])) for k, title in
+                          (("line", _("Without VPN")), ("vpn", _("With VPN"))) if (data.get(k) or {}).get("dl"))
+        return [("speed", _("Speed test"), speeds or "Download, upload, ping",
+                 _("Speed test: GREEN measures download, upload and ping. BLUE compares the line without VPN and with the "
+                   "VPN, then puts everything back as it was.")),
+                ("details", _("Connection details"), _("Public address") + ", " + _("TUNNEL").lower() + ", DNS",
+                 _("Connection details: public and local address, tunnel, encryption, certificates, DNS and traffic, updated "
+                   "every 2 seconds.")),
+                ("privacy", _("Privacy test"), "IP, DNS, IPv6",
+                 _("Privacy test: checks the address seen by the sites, the path of the traffic, the DNS servers and IPv6. The "
+                   "first time do it once without VPN: this is how the plugin learns to recognize your provider.")),
+                ("ping", _("Ping of the servers"), _("Ready: %d") % len(engine.profiles()),
+                 _("Ping: when possible it is measured with a real OpenVPN packet. No number means that the server does not "
+                   "answer to tests, but it may work.")),
+                ("log", _("Logs and report"), "OpenVPN, WireGuard",
+                 _("Shows the logs. BLUE prepares a report without addresses and names, to publish on the forum."))]
+
+    def draw(self):
+        self["tabsub2"].setText(fit(tab_texts()[2][1], 340, 19))
+        state = self.home.status
+        self["hint"].setText(fit("%s%s" % (state_text(state["state"]), DOT + state["name"] if state["name"] else ""),
+                                 632, 23))
+        self["list"].fill([[k, P(36, 30, 56, "test_" + k), T(118, 16, 900, 48, fit(title, 900, 32)),
+                            T(118, 64, 900, 36, fit(info, 900, 22), 1, C_MUTED, C_LIGHT)]
+                           for k, title, info, _help in self.rows()])
+        self.showExplanation()
+
+    def showExplanation(self):
+        for key, title, _info, text in self.rows():
+            if key == self["list"].key():
+                self["helphead"].setText(fit(title, 680, 28))
+                self["help"].setText(text)
+
+    def enter(self):
+        key = self["list"].key()
+        if key == "speed":
+            self.home.openSpeed(self.draw)
+        elif key == "ping":
+            self.home.openPing(self.draw)
+        elif key == "log":
+            self.session.open(LogScreen)
+        elif key:
+            (self.home.openDetails if key == "details" else self.home.openPrivacy)()
 
 
 # ================================================================ ping
@@ -522,7 +740,7 @@ class PingScreen(BaseScreen):
                    T(1540, 0, 220, 66, fit(text, 220, 28), 0, color, C_WHITE, RIGHT)]
             if ms.get(name) is not None:
                 step = max(1, min(10, int(ms[name] / 20) + 1))  # a full bar is 200 ms
-                row.append(PixEntry(pos=(S(1210), S(26)), size=(S(300), S(14)), png=pix("bar_%02d" % step)))
+                row.append(PixEntry(pos=(S(1210), S(26)), size=(S(300), S(14)), png=pix("bar_%02d" % step), flags=BT_SCALE))
             rows.append(row)
         self["list"].fill(rows, 0)
 
@@ -530,20 +748,22 @@ class PingScreen(BaseScreen):
 # ================================================================ import
 class ImportScreen(LoginMixin, BaseScreen):
     page = "import"
+    tab = 1
 
-    def __init__(self, session):
+    def __init__(self, session, home=None):
         self.skin = frame("OpenVpnManagerImport", (
-            list_widget("list", 2, 94, 1140, 806) + divider(1142) +
-            label("helphead", 1180, 108, 584, 34, 22, "#ffcc00") +
-            label("help", 1180, 152, 584, 560, 25, "#d6e4f7") +
-            box(1180, 746, 584, 136, "#1b1608", "#7a6315") +
-            label("hint", 1204, 756, 536, 116, 23, "#ffe08a", "#1b1608", 'valign="center" ')))
+            tab_bar(1) + list_widget("list", 2, 196, 1140, 672) + divider(1142, 194) +
+            label("helphead", 1180, 210, 584, 34, 22, "#ffcc00") +
+            label("help", 1180, 250, 584, 500, 25, "#e6ddd4") +
+            box(1180, 770, 584, 120, "#1b1608", "#7a6315") +
+            label("hint", 1204, 774, 536, 112, 23, "#ffe08a", "#1b1608", 'valign="center" ')))
         Screen.__init__(self, session)
-        self.setupBase(_("Import"), (_("Back"), _("Import"), _("Mark all"), _("Choose folder")))
+        self.setupBase(PLUGIN_NAME, (_("Back"), _("Import"), _("Mark all"), _("Choose folder")))
+        self.setupTabs(tab_texts())
         self["list"] = Rows(84, (28, 20))
         self["helphead"] = Label(_("HOW TO DO IT"))
         self["help"] = Label("\n\n".join([
-            _("1. Copy the .ovpn files with their certificates, or the zip of the provider, to /tmp or USB."),
+            _("1. Copy the files of the provider to /tmp or USB: .ovpn with its certificates, WireGuard .conf, or the zip."),
             _("2. OK marks the ones you want."), _("3. GREEN imports them."),
             _("Then you can delete the originals: the copy stays inside the box.")]))
         self["hint"] = Label("")
@@ -554,8 +774,8 @@ class ImportScreen(LoginMixin, BaseScreen):
                       "left": self["list"].pageUp, "right": self["list"].pageDown})
         self.atStart(self.search)
 
-    def leave(self):
-        self.close(self.first)
+    def leave(self, tab=0):
+        self.close(tab, self.first)
 
     def search(self, path=None):
         self["hint"].setText(_("Searching..."))
@@ -579,7 +799,7 @@ class ImportScreen(LoginMixin, BaseScreen):
         have = set(p.name for p in engine.profiles())
         rows = []
         for i, f in enumerate(self.found):
-            info = f.proto + DOT + f.server + DOT + f.place
+            info = ("WireGuard" if f.wireguard else "OpenVPN") + DOT + f.proto + DOT + f.server + DOT + f.place
             rows.append([i, P(30, 29, 26, "check_on" if i in self.marked else "check_off"),
                          T(80, 8, 740, 40, fit(f.title, 740, 28)),
                          T(80, 48, 1030, 28, fit(info, 1030, 20), 1, C_MUTED, C_LIGHT),
@@ -688,16 +908,19 @@ class BrowserScreen(BaseScreen):
 # ================================================================ settings
 class SettingsScreen(BaseScreen):
     page = "settings"
+    tab = 3
 
-    def __init__(self, session):
+    def __init__(self, session, home=None):
         self.skin = frame("OpenVpnManagerSettings", (
-            list_widget("list", 2, 94, 1100, 806) + divider(1102) +
-            label("help", 1140, 110, 620, 500, 26, "#d6e4f7")))
+            tab_bar(3) + list_widget("list", 2, 196, 1100, 700) + divider(1102, 194) +
+            label("help", 1140, 216, 620, 500, 26, "#e6ddd4")))
         Screen.__init__(self, session)
-        self.setupBase(_("Settings"), (_("Back"), _("Change"), "", ""))
-        self["list"] = Rows(56, (26, 19))
+        self.setupBase(PLUGIN_NAME, (_("Back"), _("Change"), "", ""))
+        self.setupTabs(tab_texts())
+        self.home = home
+        self["list"] = Rows(50, (26, 19))
         self["help"] = Label("")
-        self.actions({"ok": self.change, "green": self.change, "cancel": self.close, "red": self.close,
+        self.actions({"ok": self.change, "green": self.change, "cancel": self.leave, "red": self.leave,
                       "left": lambda: self.change(-1), "right": self.change,
                       "up": lambda: self.move(-1), "down": lambda: self.move(1)})
         self["list"].onSelectionChanged.append(self.showRowHelp)
@@ -736,17 +959,21 @@ class SettingsScreen(BaseScreen):
                 ("log_folder", _("Log folder"), cfg.log_folder.value,
                  _("Log folder: where logs and reports are saved. If the drive is missing, /tmp is used.")),
                 ("viewlog", _("View logs"), "",
-                 _("Shows the logs. BLUE prepares a report without addresses and names, to publish on the forum."))]
+                 _("Shows the logs. BLUE prepares a report without addresses and names, to publish on the forum.")),
+                ("#i", _("Information and updates").upper(), "", ""),
+                ("about", _("Information and updates"), "v" + __version__,
+                 _("INFO: version, updates and how to support the project.")),
+                ("guide", _("Guide"), "", _("Press HELP at any time: the guide explains everything step by step."))]
         return out
 
     def draw(self, index=None):
         out = []
         for key, name, value, _help in self.rows():
             if key.startswith("#"):
-                out.append([key, T(36, 6, 1000, 42, name, 1, C_YELLOW, C_YELLOW, BOTTOM)])
+                out.append([key, T(36, 4, 1000, 40, name, 1, C_YELLOW, C_YELLOW, BOTTOM)])
             else:
-                out.append([key, T(36, 0, 620, 56, fit(name, 620, 26), 0, C_TEXT, C_WHITE),
-                            T(660, 0, 410, 56, fit(value, 410, 26), 0, C_INFO, C_WHITE, RIGHT)])
+                out.append([key, T(36, 0, 620, 50, fit(name, 620, 26), 0, C_TEXT, C_WHITE),
+                            T(660, 0, 410, 50, fit(value, 410, 26), 0, C_INFO, C_WHITE, RIGHT)])
         self["list"].fill(out, index)
         self.showRowHelp()
 
@@ -767,6 +994,8 @@ class SettingsScreen(BaseScreen):
         if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "debug"):
             element = getattr(cfg, key)
             save(element, not element.value)
+            if key == "show_ip" and self.home:
+                self.home.askIp()
             if key == "debug":
                 debug.setup(cfg.debug.value, cfg.log_folder.value)
                 debug.log("debug log on, OpenVpnManager %s, Python %s, OpenVPN %s, %s" % (
@@ -780,6 +1009,10 @@ class SettingsScreen(BaseScreen):
             return self.openCB(self.folderChosen, BrowserScreen, "/media/", _("Use this folder"))
         elif key == "viewlog":
             return self.session.open(LogScreen)
+        elif key == "about":
+            return self.session.open(AboutScreen)
+        elif key == "guide":
+            return self.session.open(GuideScreen)
         elif key in ("dns1", "dns2"):
             return self.openCB(lambda text: self.dnsTyped(key, text), VirtualKeyBoard, title="DNS %s" % key[-1],
                                text=getattr(cfg, key).value)
@@ -809,10 +1042,10 @@ class LogScreen(BaseScreen):
     page = "problems"
 
     def __init__(self, session):
-        self.skin = frame("OpenVpnManagerLog", list_widget("list", 2, 94, 1796, 806))
+        self.skin = frame("OpenVpnManagerLog", list_widget("list", 2, 98, 1796, 792))
         Screen.__init__(self, session)
         self.setupBase(_("Logs and report"), (_("Back"), _("Refresh"), _("Debug log"), _("Prepare report")))
-        self["list"] = Rows(34, (20,))
+        self["list"] = Rows(44, (28,))
         self.debug = False
         self.actions({"ok": self.close, "cancel": self.close, "red": self.close, "green": self.draw,
                       "yellow": self.switch, "blue": self.report,
@@ -835,7 +1068,11 @@ class LogScreen(BaseScreen):
         for i, line in enumerate(lines):
             color = C_RED if any(w in line for w in ("ERROR", "error", "FAILED", "failed", "Cannot")) else \
                 C_GREEN if "Initialization Sequence Completed" in line else C_INFO
-            rows.append([i, T(24, 0, 1740, 34, fit(line, 1740, 20), 0, color, C_WHITE, LEFT)])
+            # the time is enough, the date only takes room; long lines go on in the next row
+            line = re.sub(r"^\d{4}-\d\d-\d\d (\d\d:\d\d:\d\d)(?:[.,]\d+| us=\d+)?", r"\1 ", line)
+            for n, part in enumerate(textwrap.wrap(line, 108, break_on_hyphens=False) or [""]):
+                x = 124 if n else 24
+                rows.append([i, T(x, 0, 1764 - x, 44, part, 0, color, C_WHITE, LEFT)])
         self["list"].fill(rows, len(rows) - 1)
 
     def report(self):
@@ -843,7 +1080,8 @@ class LogScreen(BaseScreen):
         for p in engine.profiles():
             words += [p.name, p.server, p.username()]
             skip = False
-            for line in engine.read_text(os.path.join(p.dir, engine.CONF)).split("\n"):
+            for line in engine.read_text(os.path.join(p.dir, p.conf)).split("\n"):
+                line = re.sub(r"^(\w*(?:Key|Address|DNS|Endpoint))\s*=.*", r"\1 = ...", line)
                 if line.startswith("</"):
                     skip = False
                 if not skip:
@@ -855,7 +1093,8 @@ class LogScreen(BaseScreen):
         line = netinfo.load(netinfo.LINE_FILE)
         words.append(line.get("org"))
         info = ["OpenVpnManager %s %s" % (__version__, __build__), "Python %s" % sys.version.split()[0], netinfo.image(),
-                "OpenVPN %s" % (engine.version(),), "tun: %s" % os.path.exists("/dev/net/tun"),
+                "OpenVPN %s" % (engine.version(),),
+                "WireGuard: tool %s, module %s" % (bool(wireguard.tool()), os.path.isdir("/sys/module/wireguard")), "tun: %s" % os.path.exists("/dev/net/tun"),
                 "DNS: %s, %s" % (cfg.dns.value, ", ".join(engine.nameservers())),
                 "routes: %s" % netinfo.routes(), "autostart: %s" % cfg.autostart.value]
         path = debug.report([("BOX", "\n".join(info)), ("CONFIGURATIONS", "\n".join(confs)),
@@ -869,21 +1108,22 @@ class AboutScreen(BaseScreen):
 
     def __init__(self, session):
         self.skin = frame("OpenVpnManagerAbout", (
-            '<ePixmap position="200,120" size="160,160" pixmap="%s/logo.png" alphatest="blend" zPosition="2" />' % IMG +
+            '<ePixmap position="200,120" size="160,160" pixmap="%s/logo.png" alphatest="blend" scale="1" zPosition="2" />' % IMG +
             label("name", 400, 130, 1200, 60, 44, extra='valign="center" ') +
-            label("about", 400, 192, 1200, 112, 24, "#8ea3c2") +
+            label("about", 400, 192, 1200, 112, 24, "#b0a8a0") +
             box(200, 310, 1400, 110) +
-            label("upd", 230, 320, 1340, 90, 26, "#cfe0f5", "#0a111e", 'valign="center" ') +
+            label("upd", 230, 320, 1340, 90, 26, "#ddd6cf", "#121213", 'valign="center" ') +
             label("coffee", 200, 440, 1400, 50, 32, "#ffcc00", extra='halign="center" valign="center" ') +
-            '<ePixmap position="500,510" size="300,300" pixmap="%s/qr_paypal.png" zPosition="2" />' % IMG +
-            '<ePixmap position="1000,510" size="300,300" pixmap="%s/qr_kofi.png" zPosition="2" />' % IMG +
-            label("l1", 500, 822, 300, 50, 26, "#d6e4f7", extra='halign="center" valign="center" ') +
-            label("l2", 1000, 822, 300, 50, 26, "#d6e4f7", extra='halign="center" valign="center" ')))
+            '<ePixmap position="500,510" size="300,300" pixmap="%s/qr_paypal.png" scale="1" zPosition="2" />' % IMG +
+            '<ePixmap position="1000,510" size="300,300" pixmap="%s/qr_kofi.png" scale="1" zPosition="2" />' % IMG +
+            label("l1", 500, 822, 300, 50, 26, "#e6ddd4", extra='halign="center" valign="center" ') +
+            label("l2", 1000, 822, 300, 50, 26, "#e6ddd4", extra='halign="center" valign="center" ')))
         Screen.__init__(self, session)
         self.setupBase(_("Information and updates"), (_("Back"), _("Check for updates"), "", ""))
         self["name"] = Label(("%s %s  %s" % (PLUGIN_NAME, __version__, __build__)).strip())
         self["about"] = Label("by Lululla" + DOT + "github.com/Belfagor2005\n" +
                               "OpenVPN %s" % (".".join(map(str, engine.version())) if engine.binary() else "-") +
+                              DOT + "WireGuard" +
                               "\n" + _("Independent plugin, not affiliated with OpenVPN Inc."))
         self["coffee"] = Label(_("Do you like this plugin? Offer me a coffee!"))
         self["l1"], self["l2"] = Label("PayPal"), Label("Ko-fi")
@@ -989,6 +1229,8 @@ def sessionstart(reason, session=None, **kwargs):
         return
 
     def go():
+        for old in ("hd", "fhd", "wqhd"):  # images of version 1.x, no longer used
+            shutil.rmtree(os.path.join(IMG, old), ignore_errors=True)
         name = cfg.last.value if cfg.autostart.value else ""
         d = deferToThread(engine.autostart, name, cfg.dns.value, dns_servers())
         d.addErrback(lambda f: debug.error("autostart", str(f.value)))
@@ -1001,8 +1243,8 @@ def sessionstart(reason, session=None, **kwargs):
 
 
 def Plugins(**kwargs):
-    desc = _("OpenVPN connections, made simple")
-    out = [PluginDescriptor(name=PLUGIN_NAME, description=desc, icon="images/%s/plugin.png" % RES,
+    desc = _("OpenVPN and WireGuard, made simple")
+    out = [PluginDescriptor(name=PLUGIN_NAME, description=desc, icon="images/plugin.png",
                             where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main),
            PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart)]
     if cfg.ext_menu.value:

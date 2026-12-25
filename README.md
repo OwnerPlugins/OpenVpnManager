@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-1.1-blue)
+![Version](https://img.shields.io/badge/version-2.0-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -21,39 +21,47 @@
 </p>
 
 <p align="center">
-  <img src="usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/images/wqhd/logo.png" height="120" alt="OpenVpnManager">
+  <img src="usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/images/logo.png" height="120" alt="OpenVpnManager">
 </p>
 
 ---
 
-**OpenVpnManager** brings OpenVPN to your receiver with the remote control: import the files of your provider, press OK, done.
+**OpenVpnManager** brings OpenVPN and WireGuard to your receiver with the remote control: import the file of your provider, press OK, done.
 
 ## 📸 Screenshots
 
 | Main screen | Import |
 |:---:|:---:|
 | <img src="screen/main.jpg" width="420"> | <img src="screen/import.jpg" width="420"> |
-| **Speed test, with and without VPN** | **Connection details** |
-| <img src="screen/speedtest.jpg" width="420"> | <img src="screen/details.jpg" width="420"> |
-| **Privacy test** | **Ping of the servers** |
-| <img src="screen/privacy.jpg" width="420"> | <img src="screen/ping.jpg" width="420"> |
-| **Settings** | **Guide** |
-| <img src="screen/settings.jpg" width="420"> | <img src="screen/guide.jpg" width="420"> |
-| **Menu** | **Import from several sources** |
+| **Choice of the country** | **Servers with their ping** |
+| <img src="screen/countries.jpg" width="420"> | <img src="screen/servers.jpg" width="420"> |
+| **Speed test, with and without VPN** | **Tests** |
+| <img src="screen/speedtest.jpg" width="420"> | <img src="screen/tests.jpg" width="420"> |
+| **Connection details** | **Privacy test** |
+| <img src="screen/details.jpg" width="420"> | <img src="screen/privacy.jpg" width="420"> |
+| **Ping of the servers** | **Ping before connecting** |
+| <img src="screen/ping.jpg" width="420"> | <img src="screen/ping_server.jpg" width="420"> |
+| **Settings** | **Log of the connection** |
+| <img src="screen/settings.jpg" width="420"> | <img src="screen/log.jpg" width="420"> |
+| **Menu of a VPN** | **Import from several sources** |
 | <img src="screen/menu.jpg" width="420"> | <img src="screen/import_vpn.jpg" width="420"> |
-| **Choice of the speed test server** | **Ping before connecting** |
-| <img src="screen/speedtest-server.jpg" width="420"> | <img src="screen/ping_server.jpg" width="420"> |
-| **Guide: solving problems** | **Information and updates** |
-| <img src="screen/guida.jpg" width="420"> | <img src="screen/informazioni.jpg" width="420"> |
+| **Choice of the speed test server** | **Information and updates** |
+| <img src="screen/speedtest-server.jpg" width="420"> | <img src="screen/informazioni.jpg" width="420"> |
+| **Guide** | **Guide: solving problems** |
+| <img src="screen/guide.jpg" width="420"> | <img src="screen/guida.jpg" width="420"> |
 
 ## ✨ Features
 
+- **OpenVPN and WireGuard** in the same list. WireGuard needs no other package: the kernel module is used when the receiver has it, otherwise the official `wireguard-go` program included in the plugin (ARM and MIPS)
+- **Other servers without other files**: with one configuration of CyberGhost, Proton, NordVPN, Surfshark, Mullvad or IVPN, choose country and server from the list; the ping puts the fastest on top
+- **Four cards** moved with CH+ / CH-: My VPNs, Import, Tests, Settings
+- **Flags** of the countries, also for the place you come out from
 - **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates and login
 - **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN, on the fastest server nearby
 - **Large network buffers** for OpenVPN: no packets lost on fast lines
 - **Connection details**: public, local and VPN address, tunnel, encryption, certificates, DNS and live traffic
 - **Privacy test**: address seen by the sites, route of the traffic, DNS servers, IPv6
-- **Ping** of the servers with a real OpenVPN packet, so it works even where the normal ping is blocked
+- **Ping** of the servers with a real OpenVPN packet, or the normal ping for WireGuard
 - **Errors in plain words**: wrong login, server not reachable, certificate not valid...
 - DNS of the VPN, custom or unchanged, always restored at the end
 - Connection at startup, notice when the VPN drops, automatic restart of the streaming
@@ -68,7 +76,7 @@
 wget -q --no-check-certificate "https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh" -O - | /bin/sh
 ```
 
-Requires a Python 3 image and the `openvpn` package (`opkg update && opkg install openvpn`).
+Requires a Python 3 image. OpenVPN configurations also need the `openvpn` package (`opkg update && opkg install openvpn`): the plugin offers to install it. WireGuard configurations need nothing else.
 
 ## 📖 Guide
 
@@ -79,10 +87,9 @@ Requires a Python 3 image and the `openvpn` package (`opkg update && opkg instal
 | Key | Function |
 |---|---|
 | OK / GREEN | connect or disconnect the selected VPN |
-| YELLOW | import |
-| BLUE | settings |
-| MENU | login, rename, delete, logs and all the functions |
-| 1 / 2 / 3 / 4 | speed test / connection details / privacy test / ping |
+| YELLOW | ping of the servers |
+| BLUE / MENU | other servers, login, rename, delete, logs |
+| CH+ / CH- or 1 - 4 | the cards: My VPNs, Import, Tests, Settings |
 | HELP | guide |
 | INFO | version, updates and donations |
 
@@ -96,10 +103,14 @@ Requires a Python 3 image and the `openvpn` package (`opkg update && opkg instal
 
 ## 🌐 Services used
 
-The public address comes from [ipinfo.io](https://ipinfo.io) (or ip-api.com), the DNS test from [bash.ws](https://bash.ws), the speed test from public [LibreSpeed](https://github.com/librespeed/speedtest) servers. The address request can be turned off in the settings.
+The public address comes from [ipinfo.io](https://ipinfo.io) (or ip-api.com), the DNS test from [bash.ws](https://bash.ws), the speed test from public [LibreSpeed](https://github.com/librespeed/speedtest) servers. The address request can be turned off in the settings. The lists of the servers come from [gluetun-servers](https://github.com/qdm12/gluetun-servers) and are downloaded only when you open the choice of the server.
 
 ## 🙏 Credits
 
 Written by **Lululla**. Idea from VpnManager 1.x by murxer.
 
-This plugin is independent and is not affiliated with OpenVPN Inc. OpenVPN is a registered trademark of OpenVPN Inc.
+- [wireguard-go](https://git.zx2c4.com/wireguard-go) (MIT), unmodified, in `bin/`
+- [gluetun-servers](https://github.com/qdm12/gluetun-servers) by Quentin McGaw (MIT), lists of the servers
+- [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis (MIT), flags; names of the countries from Unicode CLDR
+
+This plugin is independent and is not affiliated with OpenVPN Inc. OpenVPN is a registered trademark of OpenVPN Inc. WireGuard is a registered trademark of Jason A. Donenfeld. The names of the providers belong to their owners.

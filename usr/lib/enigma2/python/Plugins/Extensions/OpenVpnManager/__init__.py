@@ -6,13 +6,14 @@ import os
 
 __author__ = "Lululla"
 __license__ = "GPL-3.0"
-__version__ = "1.1"
+__version__ = "2.0"
 __build__ = ""  # shown next to the version; empty for the release
 
 PluginLanguageDomain = "OpenVpnManager"
 PLUGIN_PATH = os.path.dirname(os.path.abspath(__file__))
 PluginLanguagePath = os.path.join(PLUGIN_PATH, "locale")
 _catalog = [gettext.NullTranslations()]
+_language = ["en"]
 
 
 def localeInit():
@@ -22,8 +23,13 @@ def localeInit():
         lang = language.getLanguage() or "en"
     except Exception:
         lang = os.environ.get("LANGUAGE", "en")
+    _language[0] = lang[:2]
     _catalog[0] = gettext.translation(PluginLanguageDomain, PluginLanguagePath,
                                       languages=[lang, lang[:2]], fallback=True)
+
+
+def current_language():
+    return _language[0]
 
 
 def _(txt):

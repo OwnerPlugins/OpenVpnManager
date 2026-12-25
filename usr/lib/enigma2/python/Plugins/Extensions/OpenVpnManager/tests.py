@@ -62,7 +62,9 @@ class SpeedJob(object):
     def __init__(self, server, vpn, dns, pings):
         self.server, self.vpn, self.dns, self.pings = server, vpn, dns, pings
         self.cancelled = False
-        self.live = {"dl": 0.0, "ul": 0.0, "active": None, "ping": None, "jitter": None, "server": "", "status": "",
+        self.saved = []  # columns of the table already measured by this test
+        self.seen = {}  # public address of the two tests of a comparison: {vpn on: address}
+        self.live = {"dl": 0.0, "ul": 0.0, "active": None, "ping": None, "jitter": None, "server": "", "status": "", "mode": "",
                      "progress": 0, "dl_end": None, "ul_end": None}
 
     def work(self, compare):
@@ -78,7 +80,7 @@ class SpeedJob(object):
     def measure(self, server, start=0, share=100, title=""):
         """One complete test, saved in the column of the connection in use."""
         s = self.live
-        active = netinfo.load(engine._run("active.json")).get("name") if engine.our_pid() else None
+        active = engine.active().get("name") if engine.running() else None
 
         def step(text, p):
             s["status"], s["progress"] = title + text, start + share * p
@@ -86,6 +88,7 @@ class SpeedJob(object):
         out = {"dl": None, "ul": None, "ping": None, "jitter": None, "name": active,
                "server": speed_engine.server_label(server), "date": time.strftime("%d/%m %H:%M")}
         s["server"] = out["server"]
+        s["mode"] = _("With VPN") if active else _("Without VPN")
         step(_("Measuring the ping..."), 0.05)
         p = speed_engine.measure_ping(server, 10, self.stopped)
         if p.ok:
@@ -104,9 +107,14 @@ class SpeedJob(object):
             s["active"] = None
         if self.cancelled:
             return None
+        seen = netinfo.public_ip()  # the proof of where each test went out
+        out["place"], self.seen[bool(active)] = seen.get("place", ""), seen.get("ip")
+        out["same"] = bool(active and seen.get("ip") and self.seen.get(False) == seen["ip"])
+        debug.log("speed, vpn %s: interface %s, seen from %s" % (active, netinfo.outgoing(), out["place"]))
         data = netinfo.load(netinfo.SPEED_FILE)
         data["vpn" if active else "line"] = out
         netinfo.save(netinfo.SPEED_FILE, data)
+        self.saved.append("vpn" if active else "line")
         return out
 
     def pick(self, compare=False):
@@ -114,7 +122,7 @@ class SpeedJob(object):
             return self.server
         self.live["status"] = _("Looking for the closest server...")
         if not compare:  # the server of the other column, if it was measured today: the two tests can be compared
-            other = netinfo.load(netinfo.SPEED_FILE).get("line" if engine.our_pid() else "vpn") or {}
+            other = netinfo.load(netinfo.SPEED_FILE).get("line" if engine.running() else "vpn") or {}
             if str(other.get("date")).startswith(time.strftime("%d/%m ")):
                 for server in speed_engine.SERVERS:
                     if speed_engine.server_label(server) == other.get("server") and speed_engine.measure_ping(
@@ -134,6 +142,9 @@ class SpeedJob(object):
         if not on:
             self.live["status"] = _("Disconnecting the VPN...")
             engine.disconnect()
+            end = time.time() + 12
+            while netinfo.is_tunnel(netinfo.outgoing()) and time.time() < end and not self.cancelled:
+                time.sleep(0.3)
             time.sleep(1.5)
             return
         self.live["status"] = _("Connecting the VPN...")
@@ -151,10 +162,14 @@ class SpeedJob(object):
             raise ValueError(_("The VPN did not connect: the comparison was not completed."))
 
     def compare(self):
-        was = netinfo.load(engine._run("active.json")).get("name") if engine.our_pid() else None
+        was = engine.active().get("name") if engine.running() else None
         try:
             if was:
                 self.switch(False)
+            dev = netinfo.outgoing()
+            debug.log("comparison, line without VPN: the traffic uses %s" % dev)
+            if netinfo.is_tunnel(dev) and not self.cancelled:
+                raise ValueError(_("The traffic still goes through a VPN (%s): the line cannot be measured.") % dev)
             server = self.pick(True)
             result = None if self.cancelled else self.measure(server, 0, 50, _("Without VPN") + DOT)
             if self.cancelled:
@@ -162,7 +177,7 @@ class SpeedJob(object):
             self.switch(True)
             return None if self.cancelled else (self.measure(server, 50, 50, _("With VPN") + DOT) or result)
         finally:
-            now = netinfo.load(engine._run("active.json")).get("name") if engine.our_pid() else None
+            now = engine.active().get("name") if engine.running() else None
             if was and now != was:
                 engine.connect(was, *self.dns)
             elif not was and now:
@@ -171,35 +186,35 @@ class SpeedJob(object):
 
 class SpeedScreen(BaseScreen):
     page = "tests"
-    TABLE = ("dl", "ul", "ping", "jitter", "server", "date")
+    TABLE = ("dl", "ul", "ping", "jitter", "place", "server", "date")
 
     def __init__(self, session, vpn=None, dns=("vpn", ())):
         """vpn: name of the profile used by the comparison; dns: mode and servers of the settings."""
-        content = label("server", 40, 96, 1080, 40, 26, "#e8edf5", extra='halign="center" valign="center" ')
+        content = label("server", 40, 96, 1080, 40, 26, "#f2efec", extra='halign="center" valign="center" ')
         for i, kind in enumerate(("dl", "ul")):
             x = 60 + i * 540
             content += (
-                '<ePixmap position="%d,150" size="480,352" pixmap="%s/gauge_bg.png" alphatest="blend" zPosition="2" />'
-                '<widget name="%s_gauge" position="%d,150" size="480,352" alphatest="blend" zPosition="3" />'
+                '<ePixmap position="%d,150" size="480,352" pixmap="%s/gauge_bg.png" alphatest="blend" scale="1" zPosition="2" />'
+                '<widget name="%s_gauge" position="%d,150" size="480,352" alphatest="blend" scale="1" zPosition="3" />'
                 % (x, IMG, kind, x) +
                 label(kind + "_value", x + 90, 276, 300, 84, 68, "#ffffff", extra='halign="center" valign="center" ') +
-                label(kind + "_unit", x + 90, 362, 300, 34, 22, "#8ea3c2", extra='halign="center" valign="center" ') +
+                label(kind + "_unit", x + 90, 362, 300, 34, 22, "#b0a8a0", extra='halign="center" valign="center" ') +
                 label(kind + "_label", x, 500, 480, 44, 30, "#29b6f6" if kind == "dl" else "#c77dff",
                       extra='halign="center" valign="center" '))
         content += (
             label("ping", 60, 560, 480, 44, 28, extra='halign="center" valign="center" ') +
             label("jitter", 600, 560, 480, 44, 28, extra='halign="center" valign="center" ') +
             '<widget name="progress" position="160,626" size="820,10" zPosition="3" foregroundColor="#5fd38a" '
-            'backgroundColor="#23324d" />' +
+            'backgroundColor="#45403c" />' +
             label("status", 40, 650, 1080, 44, 26, "#ffe08a", extra='halign="center" valign="center" ') +
-            label("verdict", 60, 710, 1040, 170, 26, "#d6e4f7", extra='halign="center" ') + divider(1142) +
+            label("verdict", 60, 710, 1040, 170, 26, "#e6ddd4", extra='halign="center" ') + divider(1142) +
             label("tabhead", 1180, 100, 584, 34, 22, "#ffcc00") + box(1180, 146, 584, 470))
         for c, x, w in (("k", 1200, 180), ("a", 1380, 180), ("b", 1564, 180)):
             align = "" if c == "k" else 'halign="right" '
-            content += label("t%s_head" % c, x, 160, w, 60, 20, "#8ea3c2", "#0a111e", align + 'valign="center" ')
+            content += label("t%s_head" % c, x, 160, w, 60, 20, "#b0a8a0", "#121213", align + 'valign="center" ')
             for i, key in enumerate(self.TABLE):
-                content += label("t%s_%s" % (c, key), x, 226 + i * 64, w, 58, 24 if i < 4 else 17,
-                                 "#8ea3c2" if c == "k" else "#e8edf5", "#0a111e", align + 'valign="center" ')
+                content += label("t%s_%s" % (c, key), x, 222 + i * 55, w, 54, 24 if i < 4 else 17,
+                                 "#b0a8a0" if c == "k" else "#f2efec", "#121213", align + 'valign="center" ')
         content += (box(1180, 640, 584, 242, "#1b1608", "#7a6315") +
                     label("hint", 1204, 650, 536, 222, 24, "#ffe08a", "#1b1608", 'valign="center" '))
         self.skin = frame("OpenVpnManagerSpeed", content)
@@ -213,7 +228,7 @@ class SpeedScreen(BaseScreen):
             self[n] = Label("")
         self["progress"] = ProgressBar()
         self["tabhead"] = Label(_("COMPARISON"))
-        heads = {"dl": "Download", "ul": "Upload", "ping": "Ping", "jitter": "Jitter", "server": _("Server"),
+        heads = {"dl": "Download", "ul": "Upload", "ping": "Ping", "jitter": "Jitter", "server": _("Server"), "place": _("Place"),
                  "date": _("Date")}
         self["tk_head"], self["ta_head"], self["tb_head"] = Label("Mbps / ms"), Label(_("Without VPN")), \
             Label(_("With VPN"))
@@ -233,6 +248,7 @@ class SpeedScreen(BaseScreen):
         # the thread writes into job.live, the timer of the GUI reads it
         self.job = SpeedJob(self.server, self.vpn, self.dns, self.pings)
         self.drawn = {"dl": 0.0, "ul": 0.0}
+        self.pending = set()  # columns being measured: their old numbers are not shown
 
     def ready(self):
         self["progress"].setRange((0, 100))
@@ -254,6 +270,9 @@ class SpeedScreen(BaseScreen):
 
     def animate(self):
         s = self.job.live
+        if self.pending.intersection(self.job.saved):
+            self.pending.difference_update(self.job.saved)
+            self.drawTable()
         for kind in ("dl", "ul"):
             target = s[kind]
             self.drawn[kind] += (target - self.drawn[kind]) * 0.35
@@ -267,7 +286,7 @@ class SpeedScreen(BaseScreen):
             else:
                 self[kind + "_value"].setText("-")
         if s["server"]:
-            self["server"].setText(fit(_("Server: %s") % s["server"], 1080, 26))
+            self["server"].setText(fit(s["mode"].upper() + DOT + _("Server: %s") % s["server"], 1080, 26))
         self["ping"].setText("Ping: -" if s["ping"] is None else "Ping: %.0f ms" % s["ping"])
         self["jitter"].setText("Jitter: -" if s["jitter"] is None else "Jitter: %.1f ms" % s["jitter"])
         self["status"].setText(s["status"])
@@ -276,16 +295,25 @@ class SpeedScreen(BaseScreen):
     def drawTable(self):
         data = netinfo.load(netinfo.SPEED_FILE)
         for c, key in (("a", "line"), ("b", "vpn")):
+            if key in self.pending:
+                for f in self.TABLE:
+                    self["t%s_%s" % (c, f)].setText("...")
+                continue
             r = data.get(key) or {}
             for f in ("dl", "ul"):
                 self["t%s_%s" % (c, f)].setText(speed(r.get(f)))
             for f in ("ping", "jitter"):
                 self["t%s_%s" % (c, f)].setText("-" if r.get(f) is None else "%.0f" % r[f])
             self["t%s_server" % c].setText(fit((r.get("server") or "-").split(" (")[0], 178, 17))
+            self["t%s_place" % c].setText(fit(" ".join(reversed((r.get("place") or "-").rsplit(", ", 1))), 178, 17))
             self["t%s_date" % c].setText(r.get("date") or "-")
         a, b = data.get("line") or {}, data.get("vpn") or {}
-        if a.get("dl") and b.get("dl") and a.get("server") != b.get("server"):
+        if self.pending:
+            text = _("Please wait...")
+        elif a.get("dl") and b.get("dl") and a.get("server") != b.get("server"):
             text = _("The two tests used different servers, so they cannot be compared. BLUE repeats both on the same server.")
+        elif b.get("same"):
+            text = _("Both tests came out from the same public address: the traffic does not go through this VPN.")
         elif a.get("dl") and b.get("dl"):
             text = _("With the VPN you keep %d%% of the download speed of your line.") % min(100, round(
                 100.0 * b["dl"] / a["dl"]))
@@ -319,6 +347,8 @@ class SpeedScreen(BaseScreen):
     def begin(self, compare):
         self.running = True
         self.fresh()
+        self.pending = {"line", "vpn"} if compare else {"vpn" if engine.running() else "line"}
+        self.drawTable()
         self["verdict"].setText("")
         for k, t in (("green", _("Stop")), ("yellow", ""), ("blue", "")):
             self["key_" + k].setText(t)
@@ -327,6 +357,7 @@ class SpeedScreen(BaseScreen):
 
     def ended(self):
         self.running = False
+        self.pending = set()  # a stopped test leaves the old numbers
         self.pings = self.job.pings
         self.timer.stop()
         self.animate()
@@ -440,7 +471,7 @@ class DetailsScreen(BaseScreen):
                     ("#", _("TUNNEL")), (_("Internet traffic"), traffic), (_("VPN address"), t.get("ip")),
                     (_("Subnet mask"), t.get("mask")), (_("Gateway"), t.get("gateway")),
                     (_("Interface"), t.get("dev")), ("MTU", t.get("mtu")), (_("Encryption"), t.get("cipher")),
-                    ("TLS", " ".join(x for x in (t.get("tls"), t.get("tls_cipher")) if x)),
+                    (_("Program"), t.get("engine")) if t.get("engine") else ("TLS", " ".join(x for x in (t.get("tls"), t.get("tls_cipher")) if x)),
                     (_("Server certificate"), ", ".join(x for x in (t.get("server_cn"), t.get("certificate")) if x)),
                     (_("DNS of the VPN"), t.get("dns"))]
         wait = "..." if p is None else None
@@ -491,7 +522,7 @@ class PrivacyScreen(BaseScreen):
         self.skin = frame("OpenVpnManagerPrivacy", (
             list_widget("list", 2, 94, 1100, 806) + divider(1102) + picture("icon", 1140, 112, 56) +
             label("result", 1216, 104, 548, 76, 28, extra='valign="center" ') +
-            label("dnshead", 1140, 206, 624, 34, 22, "#ffcc00") + label("dns", 1140, 250, 624, 470, 22, "#cfe0f5") +
+            label("dnshead", 1140, 206, 624, 34, 22, "#ffcc00") + label("dns", 1140, 250, 624, 470, 22, "#ddd6cf") +
             box(1140, 746, 624, 136, "#1b1608", "#7a6315") +
             label("hint", 1164, 756, 576, 116, 22, "#ffe08a", "#1b1608", 'valign="center" ')))
         Screen.__init__(self, session)

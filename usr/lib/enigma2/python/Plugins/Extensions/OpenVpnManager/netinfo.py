@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
 
-from . import engine
+from . import engine, wireguard
 from .debug import log
 
 LINE_FILE = "/etc/enigma2/openvpnmanager/line.json"    # provider seen without VPN: needed to recognize a DNS leak
@@ -60,7 +60,7 @@ def public_ip():
                 "host": d.get("hostname") or d.get("reverse") or "",
                 "asn": m.group(1) if m else "", "org": (m.group(2) if m else org) or d.get("isp") or ""}
         info["place"] = ", ".join(x for x in (info["city"], info["country"]) if x)
-        if not engine.our_pid():
+        if not engine.running():
             save(LINE_FILE, {"ip": ip, "asn": info["asn"], "org": info["org"]})
         return info
     return {}
@@ -89,7 +89,7 @@ def routes():
 
 
 def is_tunnel(dev):
-    return dev.startswith(("tun", "tap", "ovpn")) or os.path.exists("/sys/class/net/%s/tun_flags" % dev)
+    return dev.startswith(("tun", "tap", "ovpn", "wg", "awg")) or os.path.exists("/sys/class/net/%s/tun_flags" % dev)
 
 
 def interface(name):
@@ -111,6 +111,19 @@ def lan():
     return {}
 
 
+def outgoing():
+    """The interface used right now to reach the internet: asked to the kernel, nothing is sent."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("1.1.1.1", 53))
+        ip = s.getsockname()[0]
+    except OSError:
+        return ""
+    finally:
+        s.close()
+    return next((d for d in os.listdir("/sys/class/net") if _ioctl(d, 0x8915) == ip), "")
+
+
 def through_vpn(dev):
     """Does the internet traffic really use the tunnel?"""
     return bool(dev) and any(d == dev and dest == "0.0.0.0" for d, dest, _gw, _m in routes())
@@ -125,6 +138,9 @@ def ipv6_outside():
 
 def tunnel():
     """What the log of OpenVPN and the system know about the connection."""
+    now = engine.active()
+    if now.get("kind") == "wireguard":
+        return with_interface(wireguard.tunnel(now))
     text = engine.log_text(2000000)
 
     def last(rx):
@@ -141,6 +157,11 @@ def tunnel():
            "gateway": last(r"route-gateway ([\d.]+)"),
            "dns": ", ".join(re.findall(r"dhcp-option DNS ([\d.]+)", last(r"(PUSH_REPLY.*)"))),
            "dev": dev}
+    return with_interface(out)
+
+
+def with_interface(out):
+    dev = out["dev"]
     if dev and os.path.isdir("/sys/class/net/" + dev):
         i = interface(dev)
         out.update(ip=i["ip"], mask=i["mask"], mtu=i["mtu"], all_traffic=through_vpn(dev))
@@ -207,11 +228,13 @@ def icmp_ping(ip):
 
 def ping_server(host, proto):
     """ms or None. proto: "UDP 1194" as in Profile.proto."""
-    kind, port = proto.split()
+    kind, port = proto.split()[:2]
     try:
         ip = socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
     except (OSError, IndexError):
         return None
+    if "WireGuard" in proto:  # it never answers to who does not have a key
+        return icmp_ping(ip)
     ms = tcp_ping(ip, int(port)) if kind == "TCP" else openvpn_ping(ip, int(port))
     return icmp_ping(ip) if ms is None else ms
 
@@ -250,7 +273,7 @@ def _asn(text):
 
 def privacy():
     """In a thread. {"checks": [(key, True/False/None, detail)], "servers": [...]}; None = cannot tell."""
-    on = bool(engine.our_pid())
+    on = engine.running()
     line = load(LINE_FILE)
     me = public_ip()
     t = tunnel() if on else {}

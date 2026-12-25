@@ -1,3 +1,14 @@
+2.0 - WireGuard and choice of the server
+WireGuard: import a .conf file and press OK. It uses the kernel module when the box has it, otherwise the wireguard-go program included in the plugin
+Other servers: choose country and server of CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN with the login or key you already have
+Cards instead of the menu: My VPNs, Import, Tests, Settings, with CH+ / CH- or the keys 1 - 4
+Flags of the countries, new colours, larger text in the logs
+Speed test: the table shows the place each test came out from and is updated while the test runs
+Speed test: the line is measured only when the traffic is really outside the VPN
+Fixed: the log window stayed empty with some skins
+Fixed: notice of an interrupted VPN when it was switched off by hand
+One set of images, resized by Enigma2
+
 1.1 - Speed
 Larger network buffers for OpenVPN: no more packets lost on fast lines
 Speed test: the automatic choice takes the fastest server nearby, not the one with the lowest ping
