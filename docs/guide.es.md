@@ -32,6 +32,8 @@ Colores del escudo: verde conectada, amarillo conectando, rojo error, gris apaga
 
 La búsqueda incluye /tmp, USB, disco duro, /media/hdd/vpn y /etc/openvpn. AZUL: elegir otra carpeta.
 
+Desde el teléfono o el PC: la primera línea de la pestaña Importar. Escanea con el teléfono el código de la TV, o escribe la dirección en el navegador del PC. Elige los archivos, pega usuario y contraseña y envía. La página solo funciona en la red de casa y mientras su ventana está abierta en la TV.
+
 OK marca un archivo, AMARILLO los marca todos, VERDE importa. Si no hay nada marcado, VERDE importa el seleccionado.
 
 WireGuard solo necesita su archivo .conf: sin usuario ni contraseña, la clave está dentro.
@@ -60,15 +62,43 @@ Las listas vienen del proyecto público gluetun-servers en GitHub y se actualiza
 
 Puedes elegir qué pasa por una VPN: todo, solo algunos sitios o todo menos algunos sitios.
 
-AZUL sobre la VPN y luego Sitios que usan esta VPN. VERDE añade un sitio, OK en la primera fila cambia la elección.
+AZUL sobre la VPN y luego Sitios que usan esta VPN. VERDE añade los sitios, OK en la primera fila cambia la elección.
 
-Listas más largas: escríbelas en un archivo de texto, un sitio por línea, cópialo en /tmp o USB y pulsa AMARILLO.
+Listas más largas: escríbelas en un archivo de texto, un sitio por línea, y cópialo en /tmp o USB. AMARILLO guarda tu lista igual, para compartirla.
 
 Con solo algunos sitios, los canales y todo lo demás mantienen la velocidad completa de tu línea. Si la VPN cae, esos sitios se paran: nunca usan la línea normal.
 
 AZUL comprueba por dónde pasa cada sitio. Un servicio de streaming suele usar varios sitios: si un vídeo no arranca, falta uno en la lista.
 
 Las aplicaciones que no usan el DNS del receptor ignoran la lista.
+
+## Encontrar los sitios
+
+Un vídeo de internet usa varios sitios, y normalmente solo se conoce una parte. El plugin los encuentra por ti: durante 10 minutos anota cada sitio que pide el receptor.
+
+1. Si el vídeo solo funciona con la VPN, conéctala primero, para todo el tráfico.
+
+2. AZUL sobre la VPN, Sitios que usan esta VPN, VERDE, Encontrarlos con un vídeo, Sí.
+
+3. Cierra el plugin e inicia el vídeo ahora. Si ya estaba abierto, ciérralo y ábrelo otra vez: los sitios solo se piden al principio. Basta medio minuto.
+
+4. Vuelve a la misma ventana y pulsa VERDE. Arriba están los últimos sitios pedidos: OK marca los correctos, VERDE los añade.
+
+¿Cuáles? El nombre del servicio y los que tienen palabras como video, cdn, live o stream. Ejemplo, un vídeo de YouTube: youtube.com, googlevideo.com e ytimg.com.
+
+¿Cuáles no? Picons, EPG, tiempo, actualizaciones del receptor: solo se pidieron en esos mismos minutos.
+
+5. Sal de la ventana: la VPN se conecta de nuevo con la lista nueva. Prueba el vídeo. Si no arranca, falta un sitio: repite la búsqueda.
+
+6. Cuando funcione, AMARILLO guarda la lista en un archivo de texto: compártela y los demás no tendrán que buscar.
+
+No funciona con canales de satélite ni con películas del disco: no usan internet.
+
+## Canales
+
+Un canal de internet puede encender una VPN solo: abre el canal, luego AZUL sobre la VPN, Canales que encienden esta VPN, y VERDE.
+
+Puedes elegir solo ese canal o todos los del mismo servidor. Al salir, la VPN se apaga o vuelve la que tenías antes.
 
 ## Ajustes
 
@@ -82,11 +112,19 @@ Los cambios de DNS se aplican en la próxima conexión.
 
 Reiniciar el streaming: cuando la VPN se conecta o se desconecta, el canal de internet que ves arranca de nuevo solo con la nueva dirección.
 
+Parar internet si se cae la VPN: nada sale por la línea normal hasta que vuelva la VPN. La red de casa sigue funcionando. Para volver a abrir internet: AZUL, primera línea, o desconecta la VPN.
+
 Avisos en pantalla: mientras ves la TV, avisa si la VPN se cae y cuando vuelve.
 
 Registro de depuración: escribe todo lo que hacen el plugin y OpenVPN. Actívalo solo para buscar un problema. Nunca se escriben usuarios ni contraseñas.
 
 Carpeta de registros: donde se guardan registros e informes. Si falta la unidad, se usa /tmp.
+
+## Copia de seguridad
+
+Ajustes, Guardar todo en USB: VPN, accesos, sitios, canales y ajustes van a un solo archivo. Tras una imagen nueva, instala el plugin y elige Recuperar una copia.
+
+El archivo contiene tus contraseñas y claves: guárdalo para ti y no lo publiques nunca.
 
 ## Pruebas y detalles
 

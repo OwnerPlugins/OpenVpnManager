@@ -32,6 +32,8 @@ Kolory tarczy: zielony połączony, żółty łączenie, czerwony błąd, szary 
 
 Przeszukiwane są /tmp, USB, dysk twardy, /media/hdd/vpn i /etc/openvpn. NIEBIESKI: wybór innego folderu.
 
+Z telefonu lub PC: pierwszy wiersz karty Importuj. Zeskanuj telefonem kod z TV albo wpisz adres w przeglądarce PC. Wybierz pliki, wklej nazwę użytkownika i hasło i wyślij. Strona działa tylko w sieci domowej i tylko gdy jej okno jest otwarte na TV.
+
 OK zaznacza plik, ŻÓŁTY wszystkie, ZIELONY importuje. Gdy nic nie zaznaczono, ZIELONY importuje podświetlony plik.
 
 WireGuard potrzebuje tylko pliku .conf: bez nazwy użytkownika i hasła, klucz jest w środku.
@@ -60,15 +62,43 @@ Listy pochodzą z publicznego projektu gluetun-servers na GitHubie i są odświe
 
 Możesz wybrać, co idzie przez VPN: wszystko, tylko niektóre strony albo wszystko oprócz niektórych stron.
 
-NIEBIESKI na VPN, potem Strony używające tej VPN. ZIELONY dodaje stronę, OK w pierwszym wierszu zmienia wybór.
+NIEBIESKI na VPN, potem Strony używające tej VPN. ZIELONY dodaje strony, OK w pierwszym wierszu zmienia wybór.
 
-Dłuższe listy: zapisz je w pliku tekstowym, jedna strona w wierszu, skopiuj do /tmp lub na USB i naciśnij ŻÓŁTY.
+Dłuższe listy: zapisz je w pliku tekstowym, jedna strona w wierszu, i skopiuj do /tmp lub na USB. ŻÓŁTY zapisuje twoją listę tak samo, aby ją udostępnić.
 
 Przy wybranych stronach kanały i cała reszta zachowują pełną prędkość łącza. Gdy VPN padnie, te strony się zatrzymają: nigdy nie użyją zwykłego łącza.
 
 NIEBIESKI sprawdza, którędy idzie każda strona. Serwis streamingowy często używa kilku stron: jeśli film nie startuje, którejś brakuje na liście.
 
 Aplikacje, które nie używają DNS dekodera, pomijają listę.
+
+## Znajdź strony
+
+Film w internecie używa kilku stron, a zwykle zna się tylko część. Wtyczka znajdzie je za ciebie: przez 10 min zapisuje każdą stronę, o którą pyta dekoder.
+
+1. Jeśli film działa tylko z VPN, najpierw ją połącz, dla całego ruchu.
+
+2. NIEBIESKI na VPN, Strony używające tej VPN, ZIELONY, Znajdź je przez film, Tak.
+
+3. Zamknij wtyczkę i uruchom teraz film. Jeśli był już otwarty, zamknij go i otwórz ponownie: strony są pytane tylko na początku. Wystarczy pół minuty.
+
+4. Wróć do tego samego okna i naciśnij ZIELONY. Na górze są ostatnio pytane strony: OK zaznacza właściwe, ZIELONY je dodaje.
+
+Które? Nazwę serwisu i te ze słowami jak video, cdn, live lub stream. Przykład, film z YouTube: youtube.com, googlevideo.com i ytimg.com.
+
+Których nie? Pikony, EPG, pogoda, aktualizacje dekodera: tylko były pytane w tych samych minutach.
+
+5. Wyjdź z okna: VPN połączy się ponownie z nową listą. Sprawdź film. Jeśli nie startuje, brakuje strony: powtórz szukanie.
+
+6. Gdy działa, ŻÓŁTY zapisuje listę w pliku tekstowym: udostępnij ją, aby inni nie musieli szukać.
+
+Nie działa z kanałami satelitarnymi i filmami na dysku: nie używają internetu.
+
+## Kanały
+
+Kanał internetowy może sam włączyć VPN: otwórz kanał, potem NIEBIESKI na VPN, Kanały włączające tę VPN i ZIELONY.
+
+Możesz wybrać tylko ten kanał albo wszystkie z tego samego serwera. Gdy go opuścisz, VPN się wyłączy albo wróci poprzednia.
 
 ## Ustawienia
 
@@ -82,11 +112,19 @@ Zmiany DNS działają od następnego połączenia.
 
 Uruchom streaming ponownie: gdy VPN łączy się lub rozłącza, oglądany kanał internetowy sam startuje od nowa z nowym adresem.
 
+Zatrzymaj internet, gdy VPN padnie: nic nie wychodzi zwykłym łączem, dopóki VPN nie wróci. Sieć domowa działa dalej. Aby otworzyć internet: NIEBIESKI, pierwszy wiersz, albo rozłącz VPN.
+
 Powiadomienia na ekranie: podczas oglądania TV informuje, gdy VPN się zerwie i gdy wróci.
 
 Dziennik debugowania: zapisuje wszystko, co robią wtyczka i OpenVPN. Włączaj tylko do szukania problemu. Nazwy użytkowników i hasła nigdy nie są zapisywane.
 
 Folder dzienników: miejsce zapisu dzienników i raportów. Gdy brakuje dysku, używany jest /tmp.
+
+## Kopia zapasowa
+
+Ustawienia, Zapisz wszystko na USB: VPN, logowania, strony, kanały i ustawienia trafiają do jednego pliku. Po nowym obrazie zainstaluj wtyczkę i wybierz Przywróć kopię.
+
+Plik zawiera twoje hasła i klucze: zachowaj go dla siebie i nigdy nie publikuj.
 
 ## Testy i szczegóły
 

@@ -7,6 +7,7 @@ before the answer is given: no iptables, ipset or "ip rule" is needed, many imag
 
   only    the sites of the list use the VPN, everything else the normal line
   except  everything uses the VPN, the sites of the list the normal line
+  learn   nothing changes, the names are only written down (learn.py); also with the other two, if split.learn exists
 
 Files in the folder: split.json (written by the plugin), split.up (interface and DNS of the tunnel, written when it is
 up), split.routes (what has to be removed at the end), split.ready, split.log.
@@ -157,6 +158,7 @@ class Service(object):
         with open(self.path("split.json")) as f:
             self.conf = c = json.load(f)
         self.only = c["mode"] == "only"
+        self.learn = c["mode"] == "learn"
         self.names = set(s for s in c["sites"] if not is_net(s))
         self.nets = [s for s in c["sites"] if is_net(s)]
         self.home, self.keep = c["home"], c.get("keep")
@@ -255,6 +257,12 @@ class Service(object):
     # -------------------------------------------- questions
     def answer(self, data, tcp):
         name, kind, _end = question(data)
+        if kind == A and os.path.exists(self.path("split.learn")):
+            with self.lock, open(self.path("split.names"), "a") as f:
+                if f.tell() < 400000:
+                    f.write(name.lower() + "\n")
+        if self.learn:
+            return self.forward(self.home, data, tcp) or empty(data, 2)
         found = listed(name, self.names)
         up = self.tunnel_up()
         inside = found == self.only and name.lower() != self.server
@@ -264,13 +272,7 @@ class Service(object):
             inside = False
         if inside and kind in (AAAA, SVCB, HTTPS):
             return empty(data)  # the tunnel is IPv4: an IPv6 address would go around it
-        out = None
-        for server in (self.dns or self.home) if inside else self.home:
-            try:
-                out = ask(server, data, tcp)
-                break
-            except (OSError, ValueError):
-                continue
+        out = self.forward((self.dns or self.home) if inside else self.home, data, tcp)
         if out is None:
             return empty(data, 3 if inside and self.only else 2)
         if found:
@@ -280,6 +282,15 @@ class Service(object):
             for a in addresses(out):
                 self.add(a)
         return out
+
+    @staticmethod
+    def forward(servers, data, tcp):
+        for server in servers:
+            try:
+                return ask(server, data, tcp)
+            except (OSError, ValueError):
+                continue
+        return None
 
     def serve(self, data, reply, tcp=False):
         try:
@@ -364,6 +375,8 @@ class Service(object):
                         return
             except (OSError, ValueError, KeyError):
                 return  # the plugin has disconnected
+            if self.learn:
+                continue
             self.tunnel_up()
             if n % 5 == 0:
                 self.keep_resolv()

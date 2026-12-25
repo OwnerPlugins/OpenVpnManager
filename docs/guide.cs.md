@@ -32,6 +32,8 @@ Barvy štítu: zelená připojeno, žlutá připojování, červená chyba, šed
 
 Prohledává se /tmp, USB, pevný disk, /media/hdd/vpn a /etc/openvpn. MODRÉ: vybrat jinou složku.
 
+Z telefonu nebo PC: první řádek karty Importovat. Naskenuj telefonem kód na TV, nebo napiš adresu do prohlížeče PC. Vyber soubory, vlož jméno a heslo a odešli. Stránka funguje jen v domácí síti a jen dokud je její okno otevřené na TV.
+
 OK označí soubor, ŽLUTÉ všechny, ZELENÉ importuje. Není-li nic označeno, ZELENÉ importuje vybraný soubor.
 
 WireGuard potřebuje jen svůj soubor .conf: žádné jméno ani heslo, klíč je uvnitř.
@@ -60,15 +62,43 @@ Seznamy pocházejí z veřejného projektu gluetun-servers na GitHubu a obnovuj�
 
 Můžete zvolit, co půjde přes VPN: vše, jen některé weby, nebo vše kromě některých webů.
 
-MODRÉ na VPN, potom Weby používající tuto VPN. ZELENÉ přidá web, OK na prvním řádku změní volbu.
+MODRÉ na VPN, potom Weby používající tuto VPN. ZELENÉ přidá weby, OK na prvním řádku změní volbu.
 
-Delší seznamy: napište je do textového souboru, jeden web na řádek, zkopírujte do /tmp nebo na USB a stiskněte ŽLUTÉ.
+Delší seznamy: napište je do textového souboru, jeden web na řádek, a zkopírujte do /tmp nebo na USB. ŽLUTÉ uloží váš seznam stejně, ke sdílení.
 
 Jen s některými weby si kanály a vše ostatní zachovají plnou rychlost linky. Když VPN vypadne, tyto weby se zastaví: nikdy nepoužijí běžnou linku.
 
 MODRÉ zjistí, kudy jde každý web. Streamovací služba často používá více webů: když se video nespustí, některý v seznamu chybí.
 
 Aplikace, které nepoužívají DNS přijímače, seznam ignorují.
+
+## Najít weby
+
+Video na internetu používá více webů a obvykle znáte jen část. Plugin je najde za vás: 10 minut zapisuje každý web, na který se přijímač ptá.
+
+1. Pokud video funguje jen s VPN, nejdřív ji připojte, pro veškerý provoz.
+
+2. MODRÉ na VPN, Weby používající tuto VPN, ZELENÉ, Najít podle videa, Ano.
+
+3. Zavřete plugin a teď spusťte video. Pokud už bylo otevřené, zavřete ho a otevřete znovu: na weby se ptá jen na začátku. Stačí půl minuty.
+
+4. Vraťte se do stejného okna a stiskněte ZELENÉ. Nahoře jsou poslední weby: OK označí správné, ZELENÉ je přidá.
+
+Které? Název služby a ty se slovy jako video, cdn, live nebo stream. Příklad, video z YouTube: youtube.com, googlevideo.com a ytimg.com.
+
+Které ne? Pikony, EPG, počasí, aktualizace přijímače: jen se objevily ve stejných minutách.
+
+5. Opusťte okno: VPN se znovu připojí s novým seznamem. Zkuste video. Když se nespustí, některý web chybí: hledání zopakujte.
+
+6. Když to funguje, ŽLUTÉ uloží seznam do textového souboru: sdílejte ho, ostatní pak nemusí hledat.
+
+Nefunguje se satelitními kanály a filmy na disku: nepoužívají internet.
+
+## Kanály
+
+Internetový kanál může sám zapnout VPN: otevřete kanál, potom MODRÉ na VPN, Kanály, které zapnou tuto VPN a ZELENÉ.
+
+Můžete zvolit jen tento kanál nebo všechny ze stejného serveru. Když ho opustíte, VPN se vypne nebo se vrátí ta předchozí.
 
 ## Nastavení
 
@@ -82,11 +112,19 @@ Změny DNS platí od příštího připojení.
 
 Restartovat streaming: když se VPN připojí nebo odpojí, sledovaný internetový kanál se sám spustí znovu s novou adresou.
 
+Zastavit internet, když VPN spadne: nic nejde ven běžnou linkou, dokud se VPN nevrátí. Domácí síť funguje dál. Internet znovu otevřeš: MODRÉ, první řádek, nebo odpoj VPN.
+
 Upozornění na obrazovce: při sledování TV oznámí, když VPN vypadne a když se vrátí.
 
 Ladicí protokol: zapisuje vše, co plugin a OpenVPN dělají. Zapněte jen při hledání potíží. Jména a hesla se nikdy nezapisují.
 
 Složka protokolů: kam se ukládají protokoly a zprávy. Chybí-li disk, použije se /tmp.
+
+## Záloha
+
+Nastavení, Uložit vše na USB: VPN, přihlášení, weby, kanály a nastavení jdou do jednoho souboru. Po nové image nainstalujte plugin a zvolte Obnovit zálohu.
+
+Soubor obsahuje vaše hesla a klíče: nechte si ho pro sebe a nikdy ho nezveřejňujte.
 
 ## Testy a podrobnosti
 

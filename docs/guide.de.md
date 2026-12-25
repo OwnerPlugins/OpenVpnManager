@@ -32,6 +32,8 @@ Farben des Schilds: grün verbunden, gelb wird verbunden, rot Fehler, grau aus.
 
 Durchsucht werden /tmp, USB, Festplatte, /media/hdd/vpn und /etc/openvpn. BLAU: anderen Ordner wählen.
 
+Vom Handy oder PC: die erste Zeile der Karte Importieren. Scanne den Code auf dem TV mit dem Handy oder gib die Adresse im Browser des PCs ein. Dateien wählen, Benutzername und Passwort einfügen, senden. Die Seite funktioniert nur im Heimnetz und nur, solange ihr Fenster auf dem TV offen ist.
+
 OK markiert eine Datei, GELB alle, GRÜN importiert. Ohne Markierung importiert GRÜN die ausgewählte Datei.
 
 WireGuard braucht nur seine .conf-Datei: kein Benutzername, kein Passwort, der Schlüssel steckt darin.
@@ -60,15 +62,43 @@ Die Listen stammen vom öffentlichen Projekt gluetun-servers auf GitHub und werd
 
 Du bestimmst, was durch ein VPN läuft: alles, nur einige Webseiten oder alles außer einigen Webseiten.
 
-BLAU auf dem VPN, dann Webseiten für dieses VPN. GRÜN fügt eine Webseite hinzu, OK auf der ersten Zeile ändert die Auswahl.
+BLAU auf dem VPN, dann Webseiten für dieses VPN. GRÜN fügt die Webseiten hinzu, OK auf der ersten Zeile ändert die Auswahl.
 
-Längere Listen: Schreibe sie in eine Textdatei, eine Webseite pro Zeile, kopiere sie nach /tmp oder USB und drücke GELB.
+Längere Listen: Schreibe sie in eine Textdatei, eine Webseite pro Zeile, und kopiere sie nach /tmp oder USB. GELB speichert deine Liste genauso, zum Weitergeben.
 
 Bei nur einigen Webseiten behalten Sender und alles andere das volle Tempo deiner Leitung. Fällt das VPN aus, halten diese Webseiten an: Sie nutzen nie die normale Leitung.
 
 BLAU prüft, welchen Weg jede Webseite nimmt. Streamingdienste nutzen oft mehrere Webseiten: Startet ein Video nicht, fehlt eine in der Liste.
 
 Apps, die nicht das DNS der Box nutzen, beachten die Liste nicht.
+
+## Webseiten finden
+
+Ein Video im Internet nutzt mehrere Webseiten, und meist kennt man nur einen Teil davon. Das Plugin findet sie für dich: 10 Minuten lang notiert es jede Webseite, die die Box anfragt.
+
+1. Läuft das Video nur mit VPN, verbinde es zuerst, für den ganzen Verkehr.
+
+2. BLAU auf dem VPN, Webseiten für dieses VPN, GRÜN, Über ein Video finden, Ja.
+
+3. Schließe das Plugin und starte jetzt das Video. War es schon offen, schließe und öffne es neu: Die Webseiten werden nur am Anfang angefragt. Eine halbe Minute genügt.
+
+4. Geh zurück in dasselbe Fenster und drücke GRÜN. Oben stehen die zuletzt angefragten: OK markiert die richtigen, GRÜN fügt sie hinzu.
+
+Welche? Den Namen des Dienstes und die mit Wörtern wie video, cdn, live oder stream. Beispiel YouTube-Video: youtube.com, googlevideo.com und ytimg.com.
+
+Welche nicht? Picons, EPG, Wetter, Updates der Box: Sie wurden nur in denselben Minuten angefragt.
+
+5. Verlasse das Fenster: Das VPN verbindet sich mit der neuen Liste. Probiere das Video. Startet es nicht, fehlt eine Webseite: Suche noch einmal.
+
+6. Wenn es geht, speichert GELB die Liste in einer Textdatei: Gib sie weiter, dann müssen die anderen nicht suchen.
+
+Es geht nicht mit Satellitensendern und Filmen auf der Festplatte: Sie nutzen das Internet nicht.
+
+## Sender
+
+Ein Internetsender kann ein VPN von selbst einschalten: Öffne den Sender, dann BLAU auf dem VPN, Sender, die dieses VPN einschalten, und GRÜN.
+
+Du kannst nur diesen Sender wählen oder alle desselben Servers. Verlässt du ihn, geht das VPN aus oder das vorherige kommt zurück.
 
 ## Einstellungen
 
@@ -82,11 +112,19 @@ DNS-Änderungen gelten ab der nächsten Verbindung.
 
 Streaming neu starten: Wenn sich das VPN verbindet oder trennt, startet ein laufender Internetsender von selbst mit der neuen Adresse neu.
 
+Internet stoppen, wenn das VPN ausfällt: Nichts geht über die normale Leitung, bis das VPN zurück ist. Das Heimnetz läuft weiter. Internet wieder öffnen: BLAU, erste Zeile, oder das VPN trennen.
+
 Hinweise auf dem Bildschirm: meldet beim Fernsehen, wenn das VPN ausfällt und wenn es wieder da ist.
 
 Debug-Protokoll: schreibt alles, was Plugin und OpenVPN tun. Nur zur Fehlersuche einschalten. Benutzernamen und Passwörter werden nie geschrieben.
 
 Protokollordner: hier werden Protokolle und Berichte gespeichert. Fehlt das Laufwerk, wird /tmp benutzt.
+
+## Sicherung
+
+Einstellungen, Alles auf USB sichern: VPNs, Zugangsdaten, Webseiten, Sender und Einstellungen kommen in eine Datei. Nach einem neuen Image installiere das Plugin und wähle Sicherung zurückspielen.
+
+Die Datei enthält deine Passwörter und Schlüssel: Behalte sie für dich und veröffentliche sie nie.
 
 ## Tests und Details
 

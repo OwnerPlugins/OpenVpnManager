@@ -1,17 +1,104 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenVpnManager 2.0\n"
+"Project-Id-Version: OpenVpnManager 2.2\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: guide.py:13
+#: channels.py:73 guide.py:87
+msgid "Channels"
+msgstr "Zenders"
+
+#: channels.py:73 guide.py:178 phone.py:255 plugin.py:555 plugin.py:670
+#: plugin.py:738 plugin.py:789 plugin.py:914 plugin.py:959 plugin.py:1151
+#: plugin.py:1226 sites.py:42 sites.py:215 tests.py:223 tests.py:423
+#: tests.py:533
+msgid "Back"
+msgstr "Terug"
+
+#: channels.py:73 channels.py:127
+msgid "Add the channel"
+msgstr "Zender toevoegen"
+
+#: channels.py:75
+msgid ""
+"When you open one of these channels the VPN turns on by itself. When you "
+"leave it, everything goes back as it was."
+msgstr ""
+"Open je een van deze zenders, dan gaat de VPN vanzelf aan. Verlaat je hem, "
+"dan is alles weer zoals het was."
+
+#: channels.py:77
+msgid "If the VPN was already on before the channel, it stays on."
+msgstr "Stond de VPN al aan vóór de zender, dan blijft hij aan."
+
+#: channels.py:77
+msgid "Only for internet channels: satellite does not need a VPN."
+msgstr "Alleen voor internetzenders: satelliet heeft geen VPN nodig."
+
+#: channels.py:102
+msgid "all its channels"
+msgstr "al zijn zenders"
+
+#: channels.py:102 channels.py:136
+msgid "channel"
+msgstr "zender"
+
+#: channels.py:105
+msgid "VPN on"
+msgstr "VPN aan"
+
+#: channels.py:105 plugin.py:68
+msgid "Connecting..."
+msgstr "Verbinden..."
+
+#: channels.py:106
+msgid "VPN off"
+msgstr "VPN uit"
+
+#: channels.py:112
+msgid "You are watching this channel with the VPN on."
+msgstr "Je kijkt naar deze zender met de VPN aan."
+
+#: channels.py:115
+msgid "OK on a row removes it."
+msgstr "OK op een regel verwijdert hem."
+
+#: channels.py:116
+msgid "Open the internet channel, come back here and press GREEN."
+msgstr "Open de internetzender, kom hier terug en druk op GROEN."
+
+#: channels.py:122
+msgid "The channel you are watching is not an internet channel."
+msgstr "De zender die je kijkt is geen internetzender."
+
+#: channels.py:124
+#, python-format
+msgid "This channel: %s"
+msgstr "Deze zender: %s"
+
+#: channels.py:126
+#, python-format
+msgid "All the channels of %s"
+msgstr "Alle zenders van %s"
+
+#: channels.py:144
+#, python-format
+msgid "Added: %s"
+msgstr "Toegevoegd: %s"
+
+#: channels.py:156 sites.py:91
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "%s uit de lijst verwijderen?"
+
+#: guide.py:14
 msgid "Getting started"
 msgstr "Aan de slag"
 
-#: guide.py:14
+#: guide.py:15
 msgid ""
 "A VPN sends the internet traffic of this box through an encrypted tunnel to "
 "the server you choose. OpenVpnManager works with OpenVPN (.ovpn or .conf) "
@@ -23,7 +110,7 @@ msgstr ""
 "OpenVPN (.ovpn of .conf) en WireGuard (.conf), de bestanden van je VPN-"
 "aanbieder of je router."
 
-#: guide.py:17
+#: guide.py:18
 msgid ""
 "1. Copy your files to /tmp or to a USB stick: .ovpn with its certificates, "
 "WireGuard .conf, or the zip of the provider."
@@ -31,7 +118,7 @@ msgstr ""
 "1. Kopieer je bestanden naar /tmp of een USB-stick: .ovpn met de "
 "certificaten, WireGuard .conf of de zip van de aanbieder."
 
-#: guide.py:19
+#: guide.py:20
 msgid ""
 "2. Open the Import card (key 2, or CH+): the files are found by themselves. "
 "Mark the ones you want and press GREEN."
@@ -39,7 +126,7 @@ msgstr ""
 "2. Open de kaart Importeren (toets 2 of CH+): de bestanden worden vanzelf "
 "gevonden. Vink de gewenste aan en druk op GROEN."
 
-#: guide.py:21
+#: guide.py:22
 msgid ""
 "3. If asked, type the username and password. With many providers they are "
 "NOT those of the website: look for \"OpenVPN\" or \"manual setup\" in your "
@@ -49,17 +136,17 @@ msgstr ""
 "aanbieders zijn dat NIET die van de website: zoek in je account naar "
 "\"OpenVPN\" of \"handmatige configuratie\"."
 
-#: guide.py:23
+#: guide.py:24
 msgid ""
 "4. Choose the VPN and press OK. When the shield is green you are connected."
 msgstr ""
 "4. Kies de VPN en druk op OK. Als het schild groen is, ben je verbonden."
 
-#: guide.py:25
+#: guide.py:26
 msgid "Main screen"
 msgstr "Hoofdscherm"
 
-#: guide.py:26
+#: guide.py:27
 msgid ""
 "Left: your VPNs. Right: the connection, with the address the internet sees "
 "and its country."
@@ -67,7 +154,7 @@ msgstr ""
 "Links: je VPN's. Rechts: de verbinding, met het adres dat internet ziet en "
 "het land."
 
-#: guide.py:27
+#: guide.py:28
 msgid ""
 "OK / GREEN: connect or disconnect the highlighted VPN. If another one is "
 "active it is closed first."
@@ -75,7 +162,7 @@ msgstr ""
 "OK / GROEN: de gekozen VPN verbinden of verbreken. Is er een andere actief, "
 "dan wordt die eerst gesloten."
 
-#: guide.py:28
+#: guide.py:29
 msgid ""
 "The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, "
 "Settings."
@@ -83,7 +170,7 @@ msgstr ""
 "De kaarten bovenaan: CH+ / CH- of de toetsen 1 - 4. Mijn VPN's, Importeren, "
 "Tests, Instellingen."
 
-#: guide.py:29
+#: guide.py:30
 msgid ""
 "YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
 "delete the highlighted VPN, logs."
@@ -91,15 +178,15 @@ msgstr ""
 "GEEL: ping van de servers. BLAUW: andere servers, sites, inloggegevens, "
 "gekozen VPN hernoemen en verwijderen, logboeken."
 
-#: guide.py:30
+#: guide.py:31
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: sluit dit venster, de VPN blijft verbonden."
 
-#: guide.py:31 plugin.py:978
+#: guide.py:32 plugin.py:1019
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: versie, updates en hoe je het project steunt."
 
-#: guide.py:32
+#: guide.py:33
 msgid ""
 "Colours of the shield: green connected, yellow connecting, red error, grey "
 "off."
@@ -107,11 +194,11 @@ msgstr ""
 "Kleuren van het schild: groen verbonden, geel bezig met verbinden, rood "
 "fout, grijs uit."
 
-#: guide.py:34
+#: guide.py:35
 msgid "Importing"
 msgstr "Bestanden importeren"
 
-#: guide.py:35
+#: guide.py:36
 msgid ""
 "The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. "
 "BLUE: choose another folder."
@@ -119,7 +206,19 @@ msgstr ""
 "Er wordt gezocht in /tmp, USB, harde schijf, /media/hdd/vpn en /etc/openvpn."
 " BLAUW: een andere map kiezen."
 
-#: guide.py:36
+#: guide.py:37
+msgid ""
+"From the phone or the PC: the first row of the Import card. Scan the code on"
+" TV with the phone, or write the address in the browser of the PC. Choose "
+"the files, paste username and password and send. The page works only in your"
+" home network and only while its window is open on TV."
+msgstr ""
+"Vanaf de telefoon of pc: de eerste regel van het tabblad Importeren. Scan "
+"met de telefoon de code op de tv, of typ het adres in de browser van de pc. "
+"Kies de bestanden, plak gebruikersnaam en wachtwoord en verstuur. De pagina "
+"werkt alleen in je thuisnetwerk en alleen zolang het venster op tv open is."
+
+#: guide.py:40
 msgid ""
 "OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, "
 "GREEN imports the highlighted one."
@@ -127,7 +226,7 @@ msgstr ""
 "OK markeert een bestand, GEEL alle, GROEN importeert. Zonder markering "
 "importeert GROEN het gekozen bestand."
 
-#: guide.py:38
+#: guide.py:42
 msgid ""
 "WireGuard needs only its .conf file: no username and password, the key is "
 "inside."
@@ -135,7 +234,7 @@ msgstr ""
 "WireGuard heeft alleen het .conf-bestand nodig: geen gebruikersnaam of "
 "wachtwoord, de sleutel zit erin."
 
-#: guide.py:39
+#: guide.py:43
 msgid ""
 "Certificates and keys must be in the same folder as the .ovpn file, or in "
 "the same zip."
@@ -143,7 +242,7 @@ msgstr ""
 "Certificaten en sleutels moeten in dezelfde map staan als het .ovpn-bestand,"
 " of in dezelfde zip."
 
-#: guide.py:40
+#: guide.py:44
 msgid ""
 "To import the login too, add a text file named pass.file: username on the "
 "first line, password on the second."
@@ -151,7 +250,7 @@ msgstr ""
 "Wil je ook de inloggegevens importeren, voeg dan een tekstbestand pass.file "
 "toe: gebruikersnaam op de eerste regel, wachtwoord op de tweede."
 
-#: guide.py:42
+#: guide.py:46
 msgid ""
 "Everything is copied inside the box, readable by the system only: then you "
 "can remove the USB stick and delete the originals."
@@ -159,7 +258,7 @@ msgstr ""
 "Alles wordt in de box gekopieerd en is alleen leesbaar voor het systeem: "
 "daarna kun je de USB-stick verwijderen en de originelen wissen."
 
-#: guide.py:44
+#: guide.py:48
 msgid ""
 "For your safety, commands inside the configurations are removed: a file from"
 " the internet cannot run programs on the box."
@@ -167,11 +266,11 @@ msgstr ""
 "Voor je veiligheid worden opdrachten uit de configuraties verwijderd: een "
 "bestand van internet kan geen programma's op de box starten."
 
-#: guide.py:47
+#: guide.py:51
 msgid "Other servers"
 msgstr "Andere servers"
 
-#: guide.py:48
+#: guide.py:52
 msgid ""
 "A file of the provider is good for one server. To have others: BLUE on the "
 "VPN, then Choose another server."
@@ -179,7 +278,7 @@ msgstr ""
 "Een bestand van de aanbieder geldt voor één server. Voor andere: BLAUW op de"
 " VPN, dan Andere server kiezen."
 
-#: guide.py:49
+#: guide.py:53
 msgid ""
 "Choose the country, then the server: the fastest is on top. A new VPN is "
 "added, with the same login or key, and the old one stays."
@@ -187,7 +286,7 @@ msgstr ""
 "Kies het land en daarna de server: de snelste staat bovenaan. Er komt een "
 "nieuwe VPN bij, met dezelfde inloggegevens of sleutel, en de oude blijft."
 
-#: guide.py:51
+#: guide.py:55
 msgid ""
 "It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For "
 "the others, download another file from the website and import it."
@@ -195,7 +294,7 @@ msgstr ""
 "Het werkt met CyberGhost, Proton, NordVPN, Surfshark, Mullvad en IVPN. "
 "Download voor andere een ander bestand van de website en importeer het."
 
-#: guide.py:53
+#: guide.py:57
 msgid ""
 "With a free Proton account only the free servers are shown: its key does not"
 " open the others."
@@ -203,7 +302,7 @@ msgstr ""
 "Met een gratis Proton-account zie je alleen de gratis servers: de sleutel "
 "opent de andere niet."
 
-#: guide.py:54
+#: guide.py:58
 msgid ""
 "The lists come from the public project gluetun-servers on GitHub and are "
 "updated once a week."
@@ -211,11 +310,11 @@ msgstr ""
 "De lijsten komen van het openbare project gluetun-servers op GitHub en "
 "worden eens per week bijgewerkt."
 
-#: guide.py:56 sites.py:42
+#: guide.py:60 sites.py:42
 msgid "Sites"
 msgstr "Sites"
 
-#: guide.py:57
+#: guide.py:61
 msgid ""
 "You can choose what goes through a VPN: everything, only some sites, or "
 "everything except some sites."
@@ -223,23 +322,24 @@ msgstr ""
 "Je kiest wat door een VPN gaat: alles, alleen bepaalde sites, of alles "
 "behalve bepaalde sites."
 
-#: guide.py:58
+#: guide.py:62
 msgid ""
-"BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the "
-"first row changes the choice."
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds the sites, OK on "
+"the first row changes the choice."
 msgstr ""
-"BLAUW op de VPN, dan Sites die deze VPN gebruiken. GROEN voegt een site toe,"
+"BLAUW op de VPN, dan Sites die deze VPN gebruiken. GROEN voegt de sites toe,"
 " OK op de eerste regel wijzigt de keuze."
 
-#: guide.py:59
+#: guide.py:63
 msgid ""
-"Longer lists: write them in a text file, one site per line, copy it to /tmp "
-"or USB and press YELLOW."
+"Longer lists: write them in a text file, one site per line, and copy it to "
+"/tmp or USB. YELLOW saves your list in the same way, to share it."
 msgstr ""
-"Langere lijsten: schrijf ze in een tekstbestand, één site per regel, kopieer"
-" het naar /tmp of USB en druk op GEEL."
+"Langere lijsten: schrijf ze in een tekstbestand, één site per regel, en "
+"kopieer het naar /tmp of USB. GEEL bewaart jouw lijst op dezelfde manier, om"
+" te delen."
 
-#: guide.py:60
+#: guide.py:65
 msgid ""
 "With only some sites, channels and everything else keep the full speed of "
 "your line. If the VPN drops, those sites stop: they never use your normal "
@@ -249,7 +349,7 @@ msgstr ""
 "snelheid van je lijn. Valt de VPN weg, dan stoppen die sites: ze gebruiken "
 "nooit de gewone lijn."
 
-#: guide.py:62
+#: guide.py:67
 msgid ""
 "BLUE checks which way each site takes. A streaming service often uses "
 "several sites: if a video does not start, one is missing from the list."
@@ -257,15 +357,122 @@ msgstr ""
 "BLAUW controleert welke weg elke site neemt. Een streamingdienst gebruikt "
 "vaak meerdere sites: start een video niet, dan ontbreekt er een in de lijst."
 
-#: guide.py:64
+#: guide.py:69
 msgid "Apps that do not use the DNS of the box ignore the list."
 msgstr "Apps die de DNS van de ontvanger niet gebruiken, negeren de lijst."
 
-#: guide.py:66 plugin.py:117
+#: guide.py:71
+msgid "Find the sites"
+msgstr "Sites vinden"
+
+#: guide.py:72
+#, python-format
+msgid ""
+"A video on the internet uses several sites, and only a part of their names "
+"is known. The plugin finds them for you: for %d minutes it writes down every"
+" site asked by the box."
+msgstr ""
+"Een video op internet gebruikt meerdere sites, en meestal ken je er maar een"
+" deel van. De plugin vindt ze voor je: %d minuten lang noteert hij elke site"
+" die de ontvanger opvraagt."
+
+#: guide.py:74
+msgid ""
+"1. If the video only works with the VPN, connect it first, for all the "
+"traffic."
+msgstr ""
+"1. Werkt de video alleen met de VPN, verbind die dan eerst, voor al het "
+"verkeer."
+
+#: guide.py:75
+msgid ""
+"2. BLUE on the VPN, Sites that use this VPN, GREEN, Find them from a video, "
+"Yes."
+msgstr ""
+"2. BLAUW op de VPN, Sites die deze VPN gebruiken, GROEN, Via een video "
+"vinden, Ja."
+
+#: guide.py:76
+msgid ""
+"3. Close the plugin and start the video now. If it was already open, close "
+"it and open it again: the sites are asked only at the start. Half a minute "
+"is enough."
+msgstr ""
+"3. Sluit de plugin en start nu de video. Was hij al open, sluit en open hem "
+"opnieuw: de sites worden alleen aan het begin opgevraagd. Een halve minuut "
+"is genoeg."
+
+#: guide.py:78
+msgid ""
+"4. Go back to the same window and press GREEN. The last sites asked are on "
+"top: OK marks the right ones, GREEN adds them."
+msgstr ""
+"4. Ga terug naar hetzelfde venster en druk op GROEN. De laatst opgevraagde "
+"sites staan bovenaan: OK vinkt de juiste aan, GROEN voegt ze toe."
+
+#: guide.py:79
+msgid ""
+"Which ones? The name of the service, and those with words like video, cdn, "
+"live or stream. Example, a YouTube video: youtube.com, googlevideo.com and "
+"ytimg.com."
+msgstr ""
+"Welke? De naam van de dienst en die met woorden als video, cdn, live of "
+"stream. Voorbeeld, een YouTube-video: youtube.com, googlevideo.com en "
+"ytimg.com."
+
+#: guide.py:81
+msgid ""
+"Which ones not? Picons, EPG, weather, updates of the box: they were only "
+"asked in the same minutes."
+msgstr ""
+"Welke niet? Picons, EPG, weer, updates van de ontvanger: die zijn alleen in "
+"dezelfde minuten opgevraagd."
+
+#: guide.py:82
+msgid ""
+"5. Leave the window: the VPN connects again with the new list. Try the "
+"video. If it does not start one site is missing: do the search again."
+msgstr ""
+"5. Verlaat het venster: de VPN verbindt opnieuw met de nieuwe lijst. Probeer"
+" de video. Start hij niet, dan ontbreekt een site: zoek opnieuw."
+
+#: guide.py:84
+msgid ""
+"6. When it works, YELLOW saves the list in a text file: share it, so the "
+"others do not have to search."
+msgstr ""
+"6. Als het werkt, bewaart GEEL de lijst in een tekstbestand: deel hem, dan "
+"hoeven anderen niet te zoeken."
+
+#: guide.py:85
+msgid ""
+"It does not work with satellite channels and with films on the disk: they do"
+" not use the internet."
+msgstr ""
+"Het werkt niet met satellietzenders en films op de schijf: die gebruiken "
+"geen internet."
+
+#: guide.py:88
+msgid ""
+"An internet channel can turn a VPN on by itself: open the channel, then BLUE"
+" on the VPN, Channels that turn on this VPN, and GREEN."
+msgstr ""
+"Een internetzender kan zelf een VPN aanzetten: open de zender, dan BLAUW op "
+"de VPN, Zenders die deze VPN aanzetten, en GROEN."
+
+#: guide.py:90
+msgid ""
+"You can choose only that channel or all those of the same server. When you "
+"leave the channel, the VPN goes off or the one you had before comes back."
+msgstr ""
+"Je kunt alleen die zender kiezen of alle zenders van dezelfde server. "
+"Verlaat je hem, dan gaat de VPN uit of komt de vorige terug."
+
+#: guide.py:93 plugin.py:120
 msgid "Settings"
 msgstr "Instellingen"
 
-#: guide.py:67 plugin.py:947
+#: guide.py:94 plugin.py:975
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
@@ -273,7 +480,7 @@ msgstr ""
 "Verbinden bij opstarten: als de box start, verbindt de laatst gebruikte VPN "
 "vanzelf."
 
-#: guide.py:68 plugin.py:949
+#: guide.py:95 plugin.py:977
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -283,7 +490,7 @@ msgstr ""
 "twee adressen die je typt. \"Niet wijzigen\" houdt die van je netwerk, en je"
 " internetprovider kan zien welke sites je opent."
 
-#: guide.py:70 plugin.py:964
+#: guide.py:97 plugin.py:999
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -291,11 +498,11 @@ msgstr ""
 "Openbaar adres tonen: vraagt ipinfo.io (of ip-api.com) welk adres internet "
 "ziet. Zet dit uit als je die aanvraag niet wilt."
 
-#: guide.py:72 plugin.py:953
+#: guide.py:99 plugin.py:981
 msgid "Changes to the DNS apply from the next connection."
 msgstr "DNS-wijzigingen gelden vanaf de volgende verbinding."
 
-#: guide.py:73 plugin.py:956
+#: guide.py:100 plugin.py:984
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -303,7 +510,17 @@ msgstr ""
 "Streaming herstarten: als de VPN verbindt of verbreekt, start de "
 "internetzender die je bekijkt vanzelf opnieuw met het nieuwe adres."
 
-#: guide.py:75 plugin.py:959
+#: guide.py:102
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line "
+"until the VPN comes back. The home network keeps working. To open the "
+"internet again: BLUE, first row, or disconnect the VPN."
+msgstr ""
+"Internet stoppen als de VPN wegvalt: niets gaat via je normale lijn tot de "
+"VPN terug is. Het thuisnetwerk blijft werken. Internet weer openen: BLAUW, "
+"eerste regel, of verbreek de VPN."
+
+#: guide.py:104 plugin.py:994
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
@@ -311,7 +528,7 @@ msgstr ""
 "Meldingen op het scherm: meldt tijdens het tv-kijken of de VPN wegvalt en "
 "wanneer die terug is."
 
-#: guide.py:76 plugin.py:970
+#: guide.py:105 plugin.py:1011
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -320,7 +537,7 @@ msgstr ""
 "om een probleem te zoeken. Gebruikersnamen en wachtwoorden worden nooit "
 "geschreven."
 
-#: guide.py:78 plugin.py:973
+#: guide.py:107 plugin.py:1014
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -328,11 +545,33 @@ msgstr ""
 "Logmap: hier worden logs en rapporten opgeslagen. Ontbreekt de schijf, dan "
 "wordt /tmp gebruikt."
 
-#: guide.py:80
+#: guide.py:109
+msgid "Backup"
+msgstr "Back-up"
+
+#: guide.py:110
+msgid ""
+"Settings, Save everything on USB: VPNs, logins, sites, channels and settings"
+" go in one file. After a new image, install the plugin and choose Put a "
+"backup back."
+msgstr ""
+"Instellingen, Alles op USB bewaren: VPN's, inloggegevens, sites, zenders en "
+"instellingen komen in één bestand. Installeer na een nieuwe image de plugin "
+"en kies Back-up terugzetten."
+
+#: guide.py:112
+msgid ""
+"The file contains your passwords and keys: keep it for yourself and never "
+"publish it."
+msgstr ""
+"Het bestand bevat je wachtwoorden en sleutels: houd het voor jezelf en "
+"publiceer het nooit."
+
+#: guide.py:114
 msgid "Tests and details"
 msgstr "Tests en details"
 
-#: guide.py:81 plugin.py:671
+#: guide.py:115 plugin.py:686
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -340,7 +579,7 @@ msgstr ""
 "Snelheidstest: GROEN meet download, upload en ping. BLAUW vergelijkt de lijn"
 " zonder en met VPN en zet daarna alles terug."
 
-#: guide.py:83 plugin.py:674
+#: guide.py:117 plugin.py:689
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -348,7 +587,7 @@ msgstr ""
 "Verbindingsdetails: openbaar en lokaal adres, tunnel, versleuteling, "
 "certificaten, DNS en verkeer, elke 2 seconden bijgewerkt."
 
-#: guide.py:85 plugin.py:677
+#: guide.py:119 plugin.py:692
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -358,7 +597,7 @@ msgstr ""
 "de DNS-servers en IPv6. Doe hem de eerste keer zonder VPN: zo leert de "
 "plugin je provider herkennen."
 
-#: guide.py:87 plugin.py:680
+#: guide.py:121 plugin.py:695
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -366,11 +605,11 @@ msgstr ""
 "Ping: wordt zo mogelijk gemeten met een echt OpenVPN-pakket. Geen getal "
 "betekent dat de server niet op tests antwoordt, maar hij kan wel werken."
 
-#: guide.py:90
+#: guide.py:124
 msgid "Problems"
 msgstr "Problemen"
 
-#: guide.py:91
+#: guide.py:125
 msgid ""
 "Login rejected: check username and password (BLUE), capital letters "
 "included, and that the subscription is active."
@@ -378,7 +617,7 @@ msgstr ""
 "Inloggen geweigerd: controleer gebruikersnaam en wachtwoord (BLAUW), ook de "
 "hoofdletters, en of het abonnement actief is."
 
-#: guide.py:93
+#: guide.py:127
 msgid ""
 "Server not reachable: try another server, or a TCP configuration instead of "
 "UDP."
@@ -386,7 +625,7 @@ msgstr ""
 "Server onbereikbaar: probeer een andere server, of een TCP-configuratie in "
 "plaats van UDP."
 
-#: guide.py:94
+#: guide.py:128
 msgid ""
 "WireGuard does not answer: the key may have expired or the server may have "
 "changed. Download a new file from your provider. Some networks block it: try"
@@ -396,7 +635,7 @@ msgstr ""
 "veranderd zijn. Download een nieuw bestand van je aanbieder. Sommige "
 "netwerken blokkeren het: probeer OpenVPN met TCP."
 
-#: guide.py:96
+#: guide.py:130
 msgid ""
 "Server name not found: the box has no internet or its DNS does not answer. "
 "Disconnect and check the network."
@@ -404,7 +643,7 @@ msgstr ""
 "Servernaam niet gevonden: de box heeft geen internet of de DNS antwoordt "
 "niet. Verbreek de VPN en controleer het netwerk."
 
-#: guide.py:98
+#: guide.py:132
 msgid ""
 "Certificate not valid: check the date and time of the box, then download the"
 " files again from the provider."
@@ -412,7 +651,7 @@ msgstr ""
 "Certificaat ongeldig: controleer datum en tijd van de box en download de "
 "bestanden opnieuw bij de aanbieder."
 
-#: guide.py:100
+#: guide.py:134
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
@@ -420,7 +659,7 @@ msgstr ""
 "Verbonden maar traag: kies een server dichterbij. Versleuteling is zwaar "
 "voor oudere boxen."
 
-#: guide.py:101
+#: guide.py:135
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
@@ -428,7 +667,7 @@ msgstr ""
 "Zenders of kaarten werken niet met de VPN: de dienst blokkeert mogelijk VPN-"
 "adressen. Verbreek de VPN en probeer opnieuw."
 
-#: guide.py:103
+#: guide.py:137
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
@@ -436,57 +675,167 @@ msgstr ""
 "Tests > Logs en rapport: BLAUW maakt een bestand zonder adressen en namen, "
 "om hulp te vragen op het forum."
 
-#: guide.py:144 plugin.py:189 plugin.py:979
+#: guide.py:178 plugin.py:192 plugin.py:1020
 msgid "Guide"
 msgstr "Handleiding"
 
-#: guide.py:144 plugin.py:540 plugin.py:655 plugin.py:723 plugin.py:774
-#: plugin.py:886 plugin.py:931 plugin.py:1060 plugin.py:1135 sites.py:42
-#: tests.py:223 tests.py:423 tests.py:533
-msgid "Back"
-msgstr "Terug"
-
-#: guide.py:145
+#: guide.py:179
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "OMHOOG / OMLAAG: onderwerp   LINKS / RECHTS: scrollen"
 
-#: plugin.py:65 tests.py:507
+#: phone.py:127 phone.py:141 phone.py:147
+msgid "The file is not valid."
+msgstr "Het bestand is niet geldig."
+
+#: phone.py:131
+msgid "Wrong code: look at the one on TV."
+msgstr "Verkeerde code: kijk naar die op de tv."
+
+#: phone.py:152
+msgid "No VPN found in these files."
+msgstr "Geen VPN gevonden in deze bestanden."
+
+#: phone.py:198
+msgid "Import a VPN"
+msgstr "Een VPN importeren"
+
+#: phone.py:198
+msgid "1. Choose the files"
+msgstr "1. Kies de bestanden"
+
+#: phone.py:199
+msgid ""
+".ovpn with its certificates, WireGuard .conf, or the zip of the provider"
+msgstr ".ovpn met certificaten, WireGuard-.conf of de zip van de aanbieder"
+
+#: phone.py:200
+msgid "2. Username and password"
+msgstr "2. Gebruikersnaam en wachtwoord"
+
+#: phone.py:200
+msgid ""
+"Only for OpenVPN, if your provider asks for them. Often they are not those "
+"of the website."
+msgstr ""
+"Alleen voor OpenVPN, als je aanbieder erom vraagt. Vaak zijn het niet die "
+"van de website."
+
+#: phone.py:202
+msgid "Username"
+msgstr "Gebruikersnaam"
+
+#: phone.py:202
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: phone.py:202
+msgid "Code shown on TV"
+msgstr "Code op de tv"
+
+#: phone.py:202
+msgid "Send to the box"
+msgstr "Naar de box sturen"
+
+#: phone.py:203 plugin.py:360 plugin.py:387 plugin.py:512 plugin.py:564
+#: plugin.py:870 plugin.py:1089 plugin.py:1103 plugin.py:1242 plugin.py:1257
+#: sites.py:127 sites.py:172 sites.py:192 tests.py:313 tests.py:548
+msgid "Please wait..."
+msgstr "Even geduld..."
+
+#: phone.py:203 phone.py:295
+msgid "Imported:"
+msgstr "Geïmporteerd:"
+
+#: phone.py:203
+msgid "Done. Now choose the VPN on TV and press OK."
+msgstr "Klaar. Kies nu de VPN op tv en druk op OK."
+
+#: phone.py:204
+msgid "Username and password are still missing for:"
+msgstr "Gebruikersnaam en wachtwoord ontbreken nog voor:"
+
+#: phone.py:204
+msgid "First choose a file."
+msgstr "Kies eerst een bestand."
+
+#: phone.py:205
+msgid "The box does not answer: open the window on TV again."
+msgstr "De box antwoordt niet: open het venster op tv opnieuw."
+
+#: phone.py:206
+msgid "Use this page only in your home network."
+msgstr "Gebruik deze pagina alleen in je thuisnetwerk."
+
+#: phone.py:255 plugin.py:828
+msgid "From the phone or the PC"
+msgstr "Vanaf de telefoon of pc"
+
+#: phone.py:258
+msgid "Phone: scan the code with the camera."
+msgstr "Telefoon: scan de code met de camera."
+
+#: phone.py:258
+msgid "PC: write in the browser the address below, then the code."
+msgstr "Pc: typ in de browser het adres hieronder, daarna de code."
+
+#: phone.py:259
+msgid "Choose the files, paste username and password, and send."
+msgstr "Kies de bestanden, plak gebruikersnaam en wachtwoord, en verstuur."
+
+#: phone.py:276
+#, python-format
+msgid "Code: %s"
+msgstr "Code: %s"
+
+#: phone.py:289
+msgid "Too many wrong codes: the page is closed."
+msgstr "Te veel verkeerde codes: de pagina is gesloten."
+
+#: phone.py:290
+msgid "The time is over: open this window again."
+msgstr "De tijd is om: open dit venster opnieuw."
+
+#: phone.py:296
+msgid ""
+"The page is open only while you see this window, and only in your home "
+"network."
+msgstr ""
+"De pagina is alleen open zolang je dit venster ziet, en alleen in je "
+"thuisnetwerk."
+
+#: plugin.py:68 tests.py:507
 msgid "Connected"
 msgstr "Verbonden"
 
-#: plugin.py:65
-msgid "Connecting..."
-msgstr "Verbinden..."
-
-#: plugin.py:65
+#: plugin.py:68
 msgid "Trying again..."
 msgstr "Nieuwe poging..."
 
-#: plugin.py:66
+#: plugin.py:69
 msgid "Not connected: error"
 msgstr "Niet verbonden: fout"
 
-#: plugin.py:66
+#: plugin.py:69
 msgid "Not connected"
 msgstr "Niet verbonden"
 
-#: plugin.py:74
+#: plugin.py:77
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr ""
 "Inloggen geweigerd door de server: controleer gebruikersnaam en wachtwoord "
 "(BLAUW)."
 
-#: plugin.py:75
+#: plugin.py:78
 msgid "Server name not found: check the internet connection of the box."
 msgstr ""
 "Servernaam niet gevonden: controleer de internetverbinding van de box."
 
-#: plugin.py:76
+#: plugin.py:79
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr ""
 "De server antwoordt niet. Probeer een andere server of een TCP-configuratie."
 
-#: plugin.py:77
+#: plugin.py:80
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
@@ -494,35 +843,35 @@ msgstr ""
 "Certificaat ongeldig: controleer datum en tijd van de box, of download de "
 "bestanden opnieuw."
 
-#: plugin.py:78
+#: plugin.py:81
 msgid "The password of the private key is wrong."
 msgstr "Het wachtwoord van de privésleutel is onjuist."
 
-#: plugin.py:79
+#: plugin.py:82
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr ""
 "De netwerkdriver \"tun\" ontbreekt: installeer het pakket kernel-module-tun."
 
-#: plugin.py:80
+#: plugin.py:83
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr ""
 "De server gebruikt een versleuteling die deze OpenVPN niet ondersteunt."
 
-#: plugin.py:81
+#: plugin.py:84
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN accepteert een optie van deze configuratie niet:"
 
-#: plugin.py:82 plugin.py:392
+#: plugin.py:85 plugin.py:399
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN is niet op deze box geïnstalleerd."
 
-#: plugin.py:83
+#: plugin.py:86
 msgid "Missing files, put them next to the configuration:"
 msgstr "Ontbrekende bestanden, zet ze naast de configuratie:"
 
-#: plugin.py:84
+#: plugin.py:87
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
@@ -530,31 +879,31 @@ msgstr ""
 "De WireGuard-server antwoordt niet: de sleutel kan verlopen zijn of het "
 "netwerk blokkeert hem."
 
-#: plugin.py:85
+#: plugin.py:88
 msgid "WireGuard cannot start on this box:"
 msgstr "WireGuard kan niet starten op deze ontvanger:"
 
-#: plugin.py:86
+#: plugin.py:89 sites.py:177
 msgid "The list of sites cannot work on this box:"
 msgstr "De lijst met sites kan niet werken op deze ontvanger:"
 
-#: plugin.py:87
+#: plugin.py:90
 msgid "The box is not connected to the network."
 msgstr "De ontvanger is niet verbonden met het netwerk."
 
-#: plugin.py:88
+#: plugin.py:91
 msgid "The configuration is damaged or incomplete:"
 msgstr "De configuratie is beschadigd of onvolledig:"
 
-#: plugin.py:89
+#: plugin.py:92
 msgid "This name already exists:"
 msgstr "Deze naam bestaat al:"
 
-#: plugin.py:92
+#: plugin.py:95
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "De VPN is gestopt: zie het verbindingslogboek (BLAUW)."
 
-#: plugin.py:100 sites.py:93 sites.py:127 ui.py:244
+#: plugin.py:103 sites.py:99 sites.py:178 ui.py:244
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -563,139 +912,145 @@ msgstr ""
 "Onverwachte fout:\n"
 "%s"
 
-#: plugin.py:116
+#: plugin.py:119
 msgid "My VPNs"
 msgstr "Mijn VPN's"
 
-#: plugin.py:116 plugin.py:679
+#: plugin.py:119 plugin.py:694
 #, python-format
 msgid "Ready: %d"
 msgstr "Klaar: %d"
 
-#: plugin.py:116 plugin.py:347 plugin.py:774
+#: plugin.py:119 plugin.py:350 plugin.py:789
 msgid "Import"
 msgstr "Importeren"
 
-#: plugin.py:117
+#: plugin.py:120
 msgid "Tests"
 msgstr "Tests"
 
-#: plugin.py:117 plugin.py:670 tests.py:223
+#: plugin.py:120 plugin.py:685 tests.py:223
 msgid "Speed test"
 msgstr "Snelheidstest"
 
-#: plugin.py:117 plugin.py:968
+#: plugin.py:120 plugin.py:1009
 msgid "LOG"
 msgstr "LOG"
 
-#: plugin.py:126 tests.py:389
+#: plugin.py:129 tests.py:389
 msgid "does not answer"
 msgstr "antwoordt niet"
 
-#: plugin.py:138
+#: plugin.py:141
 msgid "Password of the VPN"
 msgstr "Wachtwoord van de VPN"
 
-#: plugin.py:144
+#: plugin.py:147
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "Gebruikersnaam van de VPN (niet altijd die van de website)"
 
-#: plugin.py:152
+#: plugin.py:155
 msgid "Password of the private key"
 msgstr "Wachtwoord van de privésleutel"
 
-#: plugin.py:185
+#: plugin.py:188
 msgid "Exit"
 msgstr "Sluiten"
 
-#: plugin.py:185
+#: plugin.py:188
 msgid "Edit"
 msgstr "Bewerken"
 
-#: plugin.py:195
+#: plugin.py:198
 msgid "SELECTED VPN"
 msgstr "GEKOZEN VPN"
 
-#: plugin.py:312
+#: plugin.py:315
 msgid "Import your first VPN"
 msgstr "Importeer je eerste VPN"
 
-#: plugin.py:313
-msgid "Copy the .ovpn or .conf files to /tmp or USB, then press OK"
-msgstr "Kopieer de .ovpn- of .conf-bestanden naar /tmp of USB, dan OK"
+#: plugin.py:316
+msgid "From the phone, the PC, /tmp or USB: press OK"
+msgstr "Van telefoon, pc, /tmp of USB: druk op OK"
 
-#: plugin.py:321
+#: plugin.py:324
 msgid "The traffic goes through your normal line"
 msgstr "Het verkeer gaat via je normale lijn"
 
-#: plugin.py:330 plugin.py:673 tests.py:486
+#: plugin.py:333 plugin.py:688 tests.py:486
 msgid "Public address"
 msgstr "Openbaar adres"
 
-#: plugin.py:330 tests.py:232 tests.py:487
+#: plugin.py:333 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "Plaats"
 
-#: plugin.py:331 tests.py:488
+#: plugin.py:334 tests.py:488
 msgid "Provider"
 msgstr "Provider"
 
-#: plugin.py:331 tests.py:490
+#: plugin.py:334 tests.py:490
 msgid "Local address"
 msgstr "Lokaal adres"
 
-#: plugin.py:332
+#: plugin.py:335
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:334 tests.py:475
+#: plugin.py:337 tests.py:475
 msgid "VPN address"
 msgstr "VPN-adres"
 
-#: plugin.py:334 tests.py:472
+#: plugin.py:337 tests.py:472
 msgid "Connected for"
 msgstr "Verbonden sinds"
 
-#: plugin.py:335 tests.py:473
+#: plugin.py:338 tests.py:473
 msgid "Received / sent"
 msgstr "Ontvangen / verzonden"
 
-#: plugin.py:348 plugin.py:979
+#: plugin.py:351 plugin.py:1020
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr ""
 "Druk op elk moment op HELP: de handleiding legt alles stap voor stap uit."
 
-#: plugin.py:350
+#: plugin.py:353
 msgid "not needed"
 msgstr "niet nodig"
 
-#: plugin.py:350
+#: plugin.py:353
 msgid "missing"
 msgstr "ontbreekt"
 
-#: plugin.py:353
+#: plugin.py:356
 msgid "Login"
 msgstr "Inloggegevens"
 
-#: plugin.py:355
+#: plugin.py:358
 msgid "Disconnect"
 msgstr "Verbreken"
 
-#: plugin.py:355
+#: plugin.py:358
 msgid "Connect"
 msgstr "Verbinden"
 
-#: plugin.py:357 plugin.py:380 plugin.py:497 plugin.py:549 plugin.py:842
-#: plugin.py:1151 plugin.py:1166 sites.py:122 sites.py:141 tests.py:313
-#: tests.py:548
-msgid "Please wait..."
-msgstr "Even geduld..."
-
-#: plugin.py:359 plugin.py:608 plugin.py:734
+#: plugin.py:362 plugin.py:623 plugin.py:749
 msgid "Measuring the ping of the servers..."
 msgstr "Ping van de servers meten..."
 
-#: plugin.py:363
+#: plugin.py:364
+msgid ""
+"The internet is stopped until the VPN comes back. To open it again: BLUE, "
+"first row."
+msgstr ""
+"Internet is gestopt tot de VPN terug is. Weer openen: BLAUW, eerste regel."
+
+#: plugin.py:366
+msgid "The VPN has dropped: it connects again by itself in a few seconds."
+msgstr ""
+"De VPN is weggevallen: hij verbindt vanzelf opnieuw binnen enkele seconden."
+
+#: plugin.py:370
 msgid ""
 "Only the sites of its list use this VPN. The address above is that of your "
 "normal line."
@@ -703,19 +1058,19 @@ msgstr ""
 "Alleen de sites van de lijst gebruiken deze VPN. Het adres hierboven is dat "
 "van je gewone lijn."
 
-#: plugin.py:365
+#: plugin.py:372
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: verbreken. Je kunt dit venster sluiten, de VPN blijft aan."
 
-#: plugin.py:367
+#: plugin.py:374
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "Verbinden: dit duurt meestal minder dan 20 seconden."
 
-#: plugin.py:369
+#: plugin.py:376
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: verbinden. Gebruikersnaam en wachtwoord worden gevraagd."
 
-#: plugin.py:371
+#: plugin.py:378
 msgid ""
 "OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
 "the other cards."
@@ -723,11 +1078,11 @@ msgstr ""
 "OK: verbinden. BLAUW: andere servers, sites, inloggegevens, hernoemen, "
 "verwijderen. CH+ / CH-: de andere kaarten."
 
-#: plugin.py:393
+#: plugin.py:400
 msgid "Install it now from the image feed?"
 msgstr "Nu installeren vanaf de feed van het image?"
 
-#: plugin.py:400
+#: plugin.py:407
 msgid ""
 "Another OpenVPN is already running, started by another plugin or by the system.\n"
 "Stop it and remove it from the startup?"
@@ -735,67 +1090,75 @@ msgstr ""
 "Er draait al een andere OpenVPN, gestart door een andere plugin of door het systeem.\n"
 "Stoppen en uit het opstarten verwijderen?"
 
-#: plugin.py:426
+#: plugin.py:433
 msgid "Installing OpenVPN"
 msgstr "OpenVPN installeren"
 
-#: plugin.py:434
+#: plugin.py:441
 msgid "Choose another server"
 msgstr "Andere server kiezen"
 
-#: plugin.py:435
+#: plugin.py:443
+msgid "Disconnect and open the internet again"
+msgstr "Verbreken en internet weer openen"
+
+#: plugin.py:444
 msgid "Sites that use this VPN"
 msgstr "Sites die deze VPN gebruiken"
 
-#: plugin.py:437
+#: plugin.py:444
+msgid "Channels that turn on this VPN"
+msgstr "Zenders die deze VPN aanzetten"
+
+#: plugin.py:446
 msgid "Username and password"
 msgstr "Gebruikersnaam en wachtwoord"
 
-#: plugin.py:438
+#: plugin.py:447
 msgid "Rename"
 msgstr "Hernoemen"
 
-#: plugin.py:438
+#: plugin.py:447
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: plugin.py:438 plugin.py:682 plugin.py:1060
+#: plugin.py:447 plugin.py:697 plugin.py:1151
 msgid "Logs and report"
 msgstr "Logs en rapport"
 
-#: plugin.py:456
+#: plugin.py:469
 msgid "Disconnect this VPN first."
 msgstr "Verbreek eerst deze VPN."
 
-#: plugin.py:458
+#: plugin.py:471
 msgid "New name"
 msgstr "Nieuwe naam"
 
-#: plugin.py:460
+#: plugin.py:473
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "%s met certificaten en inloggegevens verwijderen?"
 
-#: plugin.py:540
+#: plugin.py:555
 msgid "servers"
 msgstr "servers"
 
-#: plugin.py:578
+#: plugin.py:593
 #, python-format
 msgid "servers: %d"
 msgstr "servers: %d"
 
-#: plugin.py:580
+#: plugin.py:595
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr ""
 "Kies een land. De nieuwe VPN gebruikt de inloggegevens of de sleutel van %s."
 
-#: plugin.py:590
+#: plugin.py:605
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: maakt de VPN met deze server. De snelste staat bovenaan."
 
-#: plugin.py:591 plugin.py:743
+#: plugin.py:606 plugin.py:758
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -803,47 +1166,47 @@ msgstr ""
 "Met de VPN aan worden de andere servers via de tunnel gemeten: verbreek voor"
 " de echte waarden."
 
-#: plugin.py:596
+#: plugin.py:611
 msgid "All the servers"
 msgstr "Alle servers"
 
-#: plugin.py:596
+#: plugin.py:611
 msgid "Only the free ones"
 msgstr "Alleen de gratis"
 
-#: plugin.py:598
+#: plugin.py:613
 msgid "No server found."
 msgstr "Geen server gevonden."
 
-#: plugin.py:655
+#: plugin.py:670
 msgid "Open"
 msgstr "Openen"
 
-#: plugin.py:669 tests.py:92 tests.py:175 tests.py:234
+#: plugin.py:684 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "Zonder VPN"
 
-#: plugin.py:669 tests.py:92 tests.py:179 tests.py:235
+#: plugin.py:684 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "Met VPN"
 
-#: plugin.py:673 tests.py:423
+#: plugin.py:688 tests.py:423
 msgid "Connection details"
 msgstr "Verbindingsdetails"
 
-#: plugin.py:673 tests.py:475
+#: plugin.py:688 tests.py:475
 msgid "TUNNEL"
 msgstr "TUNNEL"
 
-#: plugin.py:676 tests.py:423 tests.py:533
+#: plugin.py:691 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "Privacytest"
 
-#: plugin.py:679 plugin.py:723
+#: plugin.py:694 plugin.py:738
 msgid "Ping of the servers"
 msgstr "Ping van de servers"
 
-#: plugin.py:683 plugin.py:975
+#: plugin.py:698 plugin.py:1016
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
@@ -851,27 +1214,27 @@ msgstr ""
 "Toont de logs. BLAUW maakt een rapport zonder adressen en namen, voor op het"
 " forum."
 
-#: plugin.py:723 tests.py:533
+#: plugin.py:738 tests.py:533
 msgid "Repeat"
 msgstr "Herhalen"
 
-#: plugin.py:742
+#: plugin.py:757
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "De snelste server staat bovenaan. OK: naar die VPN."
 
-#: plugin.py:774
+#: plugin.py:789
 msgid "Mark all"
 msgstr "Alles markeren"
 
-#: plugin.py:774 plugin.py:886
+#: plugin.py:789 plugin.py:914
 msgid "Choose folder"
 msgstr "Map kiezen"
 
-#: plugin.py:777
+#: plugin.py:792
 msgid "HOW TO DO IT"
 msgstr "ZO WERKT HET"
 
-#: plugin.py:779
+#: plugin.py:794
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -879,118 +1242,154 @@ msgstr ""
 "1. Kopieer de bestanden van de aanbieder naar /tmp of USB: .ovpn met "
 "certificaten, WireGuard .conf of de zip."
 
-#: plugin.py:780
+#: plugin.py:795
 msgid "2. OK marks the ones you want."
 msgstr "2. OK markeert wat je wilt."
 
-#: plugin.py:780
+#: plugin.py:795
 msgid "3. GREEN imports them."
 msgstr "3. GROEN importeert ze."
 
-#: plugin.py:781
+#: plugin.py:796
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "Daarna kun je de originelen wissen: de kopie blijft in de box."
 
-#: plugin.py:794
+#: plugin.py:809
 msgid "Searching..."
 msgstr "Zoeken..."
 
-#: plugin.py:808
+#: plugin.py:823
 #, python-format
 msgid "Configurations found: %d"
 msgstr "Gevonden configuraties: %d"
 
-#: plugin.py:809
-msgid "Nothing found. BLUE: choose the folder where the files are."
-msgstr "Niets gevonden. BLAUW: kies de map waar de bestanden staan."
+#: plugin.py:824
+msgid ""
+"Nothing found. Send the files from the phone with OK, or BLUE: choose their "
+"folder."
+msgstr ""
+"Niets gevonden. Stuur de bestanden van de telefoon met OK, of BLAUW: kies de"
+" map."
 
-#: plugin.py:819
+#: plugin.py:829
+msgid "Without USB and FTP: send the files and paste username and password"
+msgstr "Zonder USB en FTP: stuur de bestanden en plak de inloggegevens"
+
+#: plugin.py:836
 msgid "already present"
 msgstr "al aanwezig"
 
-#: plugin.py:861
+#: plugin.py:889
 #, python-format
 msgid "Imported: %d"
 msgstr "Geïmporteerd: %d"
 
-#: plugin.py:870
+#: plugin.py:898
 msgid "This VPN needs username and password. Type them now?"
 msgstr "Deze VPN heeft een gebruikersnaam en wachtwoord nodig. Nu typen?"
 
-#: plugin.py:886
+#: plugin.py:914
 msgid "Search here"
 msgstr "Hier zoeken"
 
-#: plugin.py:931
+#: plugin.py:959
 msgid "Change"
 msgstr "Wijzigen"
 
-#: plugin.py:943
+#: plugin.py:971
 msgid "Yes"
 msgstr "Ja"
 
-#: plugin.py:943
+#: plugin.py:971
 msgid "No"
 msgstr "Nee"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "From the VPN"
 msgstr "Van de VPN"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "Custom"
 msgstr "Eigen"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "Do not change"
 msgstr "Niet wijzigen"
 
-#: plugin.py:945
+#: plugin.py:973
 msgid "CONNECTION"
 msgstr "VERBINDING"
 
-#: plugin.py:946
+#: plugin.py:974
 msgid "Connect at startup"
 msgstr "Verbinden bij opstarten"
 
-#: plugin.py:948
+#: plugin.py:976
 msgid "DNS servers"
 msgstr "DNS-servers"
 
-#: plugin.py:954 tests.py:471 tests.py:486
+#: plugin.py:982 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "Naam"
 
-#: plugin.py:955
+#: plugin.py:983
 msgid "Restart the streaming"
 msgstr "Streaming herstarten"
 
-#: plugin.py:958
+#: plugin.py:986
+msgid "Stop the internet if the VPN drops"
+msgstr "Internet stoppen als de VPN wegvalt"
+
+#: plugin.py:987
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n"
+"\n"
+"With \"Only these sites\" it is not needed: those sites already stop by themselves."
+msgstr ""
+"Internet stoppen als de VPN wegvalt: niets gaat via je normale lijn tot de VPN terug is of je hem verbreekt. Het thuisnetwerk blijft werken. IPv6 staat ook uit zolang de VPN aan is.\n"
+"\n"
+"Met \"Alleen deze sites\" is het niet nodig: die sites stoppen al vanzelf."
+
+#: plugin.py:990
+msgid "Reserve server"
+msgstr "Reserveserver"
+
+#: plugin.py:991
+msgid ""
+"Reserve server: if the VPN drops and does not come back within a minute, "
+"another server of the same country is connected. During the change, for a "
+"few seconds, the traffic uses your normal line."
+msgstr ""
+"Reserveserver: valt de VPN weg en komt hij niet binnen een minuut terug, dan"
+" wordt een andere server van hetzelfde land verbonden. Tijdens de wissel "
+"gebruikt het verkeer enkele seconden je gewone lijn."
+
+#: plugin.py:993
 msgid "Notices on screen"
 msgstr "Meldingen op het scherm"
 
-#: plugin.py:960
+#: plugin.py:995
 msgid "OTHER"
 msgstr "OVERIG"
 
-#: plugin.py:961
+#: plugin.py:996
 msgid "Order of the list"
 msgstr "Volgorde van de lijst"
 
-#: plugin.py:962
+#: plugin.py:997
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr ""
 "Volgorde van de lijst: op naam, of op ping met de snelste server eerst."
 
-#: plugin.py:963
+#: plugin.py:998
 msgid "Show public address"
 msgstr "Openbaar adres tonen"
 
-#: plugin.py:966
+#: plugin.py:1001
 msgid "Show in the extensions menu"
 msgstr "Tonen in het extensiemenu"
 
-#: plugin.py:967
+#: plugin.py:1002
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -998,56 +1397,104 @@ msgstr ""
 "Opent OpenVpnManager vanuit het extensiemenu (BLAUW lang indrukken op veel "
 "boxen). Herstart de GUI om toe te passen."
 
-#: plugin.py:969 plugin.py:1060 plugin.py:1071
+#: plugin.py:1003
+msgid "BACKUP"
+msgstr "BACK-UP"
+
+#: plugin.py:1004
+msgid "Save everything on USB"
+msgstr "Alles op USB bewaren"
+
+#: plugin.py:1005
+msgid ""
+"Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n"
+"\n"
+"The file contains your passwords and keys: keep it for yourself and never publish it."
+msgstr ""
+"Bewaart VPN's, inloggegevens, sites, zenders en instellingen in één bestand, voor een nieuwe image of een andere ontvanger.\n"
+"\n"
+"Het bestand bevat je wachtwoorden en sleutels: houd het voor jezelf en publiceer het nooit."
+
+#: plugin.py:1007 plugin.py:1111
+msgid "Put a backup back"
+msgstr "Back-up terugzetten"
+
+#: plugin.py:1008
+msgid ""
+"Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are "
+"replaced, the others stay."
+msgstr ""
+"Zoekt een back-up op USB, harde schijf en /tmp. VPN's met dezelfde naam "
+"worden vervangen, de andere blijven."
+
+#: plugin.py:1010 plugin.py:1151 plugin.py:1162
 msgid "Debug log"
 msgstr "Debuglog"
 
-#: plugin.py:972
+#: plugin.py:1013
 msgid "Log folder"
 msgstr "Logmap"
 
-#: plugin.py:974
+#: plugin.py:1015
 msgid "View logs"
 msgstr "Logs bekijken"
 
-#: plugin.py:976 plugin.py:977 plugin.py:1135
+#: plugin.py:1017 plugin.py:1018 plugin.py:1226
 msgid "Information and updates"
 msgstr "Informatie en updates"
 
-#: plugin.py:1022
+#: plugin.py:1065 plugin.py:1067
 msgid "Use this folder"
 msgstr "Deze map gebruiken"
 
-#: plugin.py:1038
+#: plugin.py:1088 plugin.py:1129
 msgid "This folder is read-only: choose another one."
 msgstr "Deze map is alleen-lezen: kies een andere."
 
-#: plugin.py:1050 sites.py:110
+#: plugin.py:1090
+#, python-format
+msgid ""
+"Backup saved in %s\n"
+"It contains your passwords and keys: keep it for yourself."
+msgstr ""
+"Back-up bewaard in %s\n"
+"Hij bevat je wachtwoorden en sleutels: houd hem voor jezelf."
+
+#: plugin.py:1109
+msgid "No backup found on USB, hard disk or /tmp."
+msgstr "Geen back-up gevonden op USB, harde schijf of /tmp."
+
+#: plugin.py:1123
+#, python-format
+msgid "VPNs put back: %d"
+msgstr "Teruggezette VPN's: %d"
+
+#: plugin.py:1141 sites.py:160
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "Dit is geen geldig adres: %s"
 
-#: plugin.py:1060 tests.py:423
+#: plugin.py:1151 sites.py:215 tests.py:423
 msgid "Refresh"
 msgstr "Vernieuwen"
 
-#: plugin.py:1060
+#: plugin.py:1151
 msgid "Prepare report"
 msgstr "Rapport maken"
 
-#: plugin.py:1071
+#: plugin.py:1162
 msgid "Connection log"
 msgstr "Verbindingslog"
 
-#: plugin.py:1078
+#: plugin.py:1169
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "Het log is leeg. Zet het debuglog aan in de instellingen."
 
-#: plugin.py:1079
+#: plugin.py:1170
 msgid "The log is empty: connect a VPN first."
 msgstr "Het log is leeg: verbind eerst een VPN."
 
-#: plugin.py:1115
+#: plugin.py:1206
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -1056,45 +1503,73 @@ msgstr ""
 "Rapport opgeslagen in %s\n"
 "Adressen, namen en inloggegevens zijn verborgen, maar lees het voordat je het deelt."
 
-#: plugin.py:1135
+#: plugin.py:1226
 msgid "Check for updates"
 msgstr "Zoeken naar updates"
 
-#: plugin.py:1140
+#: plugin.py:1231
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "Onafhankelijke plugin, niet verbonden met OpenVPN Inc."
 
-#: plugin.py:1141
+#: plugin.py:1232
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "Vind je deze plugin leuk? Trakteer me op een koffie!"
 
-#: plugin.py:1143
+#: plugin.py:1234
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "GROEN: zoekt een nieuwe versie op GitHub."
 
-#: plugin.py:1156
+#: plugin.py:1247
 msgid "Install"
 msgstr "Installeren"
 
-#: plugin.py:1157
+#: plugin.py:1248
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "Versie %s is beschikbaar. GEEL installeert deze."
 
-#: plugin.py:1158
+#: plugin.py:1249
 msgid "You have the latest version."
 msgstr "Je hebt de nieuwste versie."
 
-#: plugin.py:1161
+#: plugin.py:1252
 #, python-format
 msgid "Update not possible: %s"
 msgstr "Bijwerken niet mogelijk: %s"
 
-#: plugin.py:1173
+#: plugin.py:1264
 msgid "Update installed. Restart the GUI now?"
 msgstr "Update geïnstalleerd. GUI nu herstarten?"
 
-#: plugin.py:1217
+#: plugin.py:1331
+msgid ""
+"You turned it off by hand: it starts again when you come back to the "
+"channel."
+msgstr ""
+"Je hebt hem met de hand uitgezet: hij start weer als je naar de zender "
+"terugkeert."
+
+#: plugin.py:1357
+msgid "This VPN is no longer here."
+msgstr "Deze VPN bestaat niet meer."
+
+#: plugin.py:1358
+msgid "Username and password are missing: connect it once by hand."
+msgstr ""
+"Gebruikersnaam en wachtwoord ontbreken: verbind hem één keer met de hand."
+
+#: plugin.py:1359
+msgid ""
+"Another OpenVPN is running, started by another plugin or by the system."
+msgstr ""
+"Er draait een andere OpenVPN, gestart door een andere plugin of het systeem."
+
+#: plugin.py:1426
+#, python-format
+msgid "The VPN %s did not come back: now %s is used."
+msgstr "De VPN %s kwam niet terug: nu wordt %s gebruikt."
+
+#: plugin.py:1488
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the sites of its list are stopped until it comes"
@@ -1102,17 +1577,23 @@ msgid ""
 msgstr ""
 "De VPN %s is onderbroken: de sites van de lijst staan stil tot hij terug is."
 
-#: plugin.py:1219
+#: plugin.py:1490
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the internet is stopped until it comes back."
+msgstr "De VPN %s is onderbroken: internet is gestopt tot hij terug is."
+
+#: plugin.py:1491
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "De VPN %s is onderbroken: het verkeer kan onbeschermd zijn."
 
-#: plugin.py:1222
+#: plugin.py:1494
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "De VPN %s is weer verbonden."
 
-#: plugin.py:1268
+#: plugin.py:1540
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN en WireGuard, eenvoudig gemaakt"
 
@@ -1128,13 +1609,13 @@ msgstr "Alleen deze sites"
 msgid "All except these sites"
 msgstr "Alles behalve deze sites"
 
-#: sites.py:42
+#: sites.py:42 sites.py:71 sites.py:111 sites.py:215
 msgid "Add"
 msgstr "Toevoegen"
 
-#: sites.py:42 sites.py:133
-msgid "Load a file"
-msgstr "Bestand laden"
+#: sites.py:42
+msgid "Save the list"
+msgstr "Lijst bewaren"
 
 #: sites.py:42
 msgid "Check"
@@ -1186,41 +1667,104 @@ msgstr ""
 "Een site omvat ook alles eronder: site.com geldt voor www.site.com en "
 "video.site.com."
 
-#: sites.py:71
+#: sites.py:69
 msgid ""
-"GREEN adds a site. YELLOW loads them from a text file, one per line, in /tmp"
-" or USB."
+"You do not know the sites of a video? GREEN, then Find them from a video. "
+"HELP explains every step."
 msgstr ""
-"GROEN voegt een site toe. GEEL laadt ze uit een tekstbestand, één per regel,"
-" in /tmp of USB."
+"Ken je de sites van een video niet? GROEN, dan Via een video vinden. HELP "
+"legt elke stap uit."
 
-#: sites.py:73
+#: sites.py:71 sites.py:215
+msgid "Sites found"
+msgstr "Gevonden sites"
+
+#: sites.py:74
+#, python-format
+msgid ""
+"The search is on: %d names so far. Start the video, then come back here and "
+"press GREEN."
+msgstr ""
+"Het zoeken loopt: tot nu toe %d namen. Start de video, kom hier terug en "
+"druk op GROEN."
+
+#: sites.py:77
+msgid ""
+"GREEN adds the sites: you type them, load them from a file or find them from"
+" a video."
+msgstr ""
+"GROEN voegt sites toe: typen, uit een bestand laden of via een video vinden."
+
+#: sites.py:79
 msgid "The list is not used now: choose the first row and press OK."
 msgstr "De lijst wordt nu niet gebruikt: kies de eerste regel en druk op OK."
 
-#: sites.py:75
+#: sites.py:81
 msgid "OK on a site removes it."
 msgstr "OK op een site verwijdert hem."
 
-#: sites.py:75 sites.py:140
+#: sites.py:81 sites.py:191
 msgid "The changes apply when you leave this window."
 msgstr "De wijzigingen gelden als je dit venster verlaat."
 
-#: sites.py:85
-#, python-format
-msgid "Remove %s from the list?"
-msgstr "%s uit de lijst verwijderen?"
+#: sites.py:112
+msgid "Type a site"
+msgstr "Site typen"
 
-#: sites.py:103
+#: sites.py:112
+msgid "Find them from a video"
+msgstr "Via een video vinden"
+
+#: sites.py:112 sites.py:184
+msgid "Load a file"
+msgstr "Bestand laden"
+
+#: sites.py:120
+#, python-format
+msgid ""
+"For %d minutes the plugin writes down the sites asked by the box.\n"
+"\n"
+"1. Press Yes and close the plugin\n"
+"2. Start the video, half a minute is enough\n"
+"3. Come back to this window and press GREEN\n"
+"\n"
+"If the video only works with the VPN, connect it first for all the traffic.\n"
+"\n"
+"Start now?"
+msgstr ""
+"%d minuten lang noteert de plugin de sites die de ontvanger opvraagt.\n"
+"\n"
+"1. Druk op Ja en sluit de plugin\n"
+"2. Start de video, een halve minuut is genoeg\n"
+"3. Kom terug in dit venster en druk op GROEN\n"
+"\n"
+"Werkt de video alleen met de VPN, verbind die dan eerst voor al het verkeer.\n"
+"\n"
+"Nu beginnen?"
+
+#: sites.py:139
+msgid "The list is empty."
+msgstr "De lijst is leeg."
+
+#: sites.py:140
+msgid "Name of the list, for example the name of the service"
+msgstr "Naam van de lijst, bijvoorbeeld de naam van de dienst"
+
+#: sites.py:150
+#, python-format
+msgid "Saved in %s: you can share it. The others load it with GREEN."
+msgstr "Bewaard in %s: je kunt hem delen. Anderen laden hem met GROEN."
+
+#: sites.py:153
 msgid "Site, for example site.com"
 msgstr "Site, bijvoorbeeld site.com"
 
-#: sites.py:118
+#: sites.py:168
 #, python-format
 msgid "Sites added: %d"
 msgstr "Toegevoegde sites: %d"
 
-#: sites.py:131
+#: sites.py:182
 msgid ""
 "No list found. Write the sites in a text file, one per line, and copy it to "
 "/tmp or USB."
@@ -1228,9 +1772,45 @@ msgstr ""
 "Geen lijst gevonden. Schrijf de sites in een tekstbestand, één per regel, en"
 " kopieer het naar /tmp of USB."
 
-#: sites.py:147
+#: sites.py:198
 msgid "Green: the site takes the right way."
 msgstr "Groen: de site neemt de juiste weg."
+
+#: sites.py:215 tests.py:354
+msgid "Stop"
+msgstr "Stop"
+
+#: sites.py:218
+msgid "OK marks a site, GREEN adds the marked ones to the list."
+msgstr "OK vinkt een site aan, GROEN voegt de aangevinkte toe aan de lijst."
+
+#: sites.py:219
+msgid ""
+"Mark the sites that belong to the video: the name of the service, and those "
+"with words like video, cdn, live or stream. The others are picons, EPG and "
+"updates of the box."
+msgstr ""
+"Vink de sites van de video aan: de naam van de dienst en die met woorden als"
+" video, cdn, live of stream. De andere zijn picons, EPG en updates van de "
+"ontvanger."
+
+#: sites.py:221
+msgid "Example, a YouTube video: youtube.com, googlevideo.com and ytimg.com."
+msgstr ""
+"Voorbeeld, een YouTube-video: youtube.com, googlevideo.com en ytimg.com."
+
+#: sites.py:222
+msgid "HELP explains every step."
+msgstr "HELP legt elke stap uit."
+
+#: sites.py:244
+#, python-format
+msgid "Sites found: %d. The last ones are on top."
+msgstr "Gevonden sites: %d. De laatste staan bovenaan."
+
+#: sites.py:245
+msgid "Nothing yet. Close the plugin, start the video, then come back here."
+msgstr "Nog niets. Sluit de plugin, start de video en kom dan hier terug."
 
 #: tests.py:34
 #, python-format
@@ -1376,10 +1956,6 @@ msgstr "Hoge ping: zappen kan traag zijn."
 #: tests.py:344
 msgid "Stopping..."
 msgstr "Stoppen..."
-
-#: tests.py:354
-msgid "Stop"
-msgstr "Stop"
 
 #: tests.py:370 tests.py:378 tests.py:558
 msgid "Test stopped"

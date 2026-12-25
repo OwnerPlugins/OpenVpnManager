@@ -32,6 +32,8 @@ Kleuren van het schild: groen verbonden, geel bezig met verbinden, rood fout, gr
 
 Er wordt gezocht in /tmp, USB, harde schijf, /media/hdd/vpn en /etc/openvpn. BLAUW: een andere map kiezen.
 
+Vanaf de telefoon of pc: de eerste regel van het tabblad Importeren. Scan met de telefoon de code op de tv, of typ het adres in de browser van de pc. Kies de bestanden, plak gebruikersnaam en wachtwoord en verstuur. De pagina werkt alleen in je thuisnetwerk en alleen zolang het venster op tv open is.
+
 OK markeert een bestand, GEEL alle, GROEN importeert. Zonder markering importeert GROEN het gekozen bestand.
 
 WireGuard heeft alleen het .conf-bestand nodig: geen gebruikersnaam of wachtwoord, de sleutel zit erin.
@@ -60,15 +62,43 @@ De lijsten komen van het openbare project gluetun-servers op GitHub en worden ee
 
 Je kiest wat door een VPN gaat: alles, alleen bepaalde sites, of alles behalve bepaalde sites.
 
-BLAUW op de VPN, dan Sites die deze VPN gebruiken. GROEN voegt een site toe, OK op de eerste regel wijzigt de keuze.
+BLAUW op de VPN, dan Sites die deze VPN gebruiken. GROEN voegt de sites toe, OK op de eerste regel wijzigt de keuze.
 
-Langere lijsten: schrijf ze in een tekstbestand, één site per regel, kopieer het naar /tmp of USB en druk op GEEL.
+Langere lijsten: schrijf ze in een tekstbestand, één site per regel, en kopieer het naar /tmp of USB. GEEL bewaart jouw lijst op dezelfde manier, om te delen.
 
 Met alleen bepaalde sites houden de zenders en al het andere de volle snelheid van je lijn. Valt de VPN weg, dan stoppen die sites: ze gebruiken nooit de gewone lijn.
 
 BLAUW controleert welke weg elke site neemt. Een streamingdienst gebruikt vaak meerdere sites: start een video niet, dan ontbreekt er een in de lijst.
 
 Apps die de DNS van de ontvanger niet gebruiken, negeren de lijst.
+
+## Sites vinden
+
+Een video op internet gebruikt meerdere sites, en meestal ken je er maar een deel van. De plugin vindt ze voor je: 10 minuten lang noteert hij elke site die de ontvanger opvraagt.
+
+1. Werkt de video alleen met de VPN, verbind die dan eerst, voor al het verkeer.
+
+2. BLAUW op de VPN, Sites die deze VPN gebruiken, GROEN, Via een video vinden, Ja.
+
+3. Sluit de plugin en start nu de video. Was hij al open, sluit en open hem opnieuw: de sites worden alleen aan het begin opgevraagd. Een halve minuut is genoeg.
+
+4. Ga terug naar hetzelfde venster en druk op GROEN. De laatst opgevraagde sites staan bovenaan: OK vinkt de juiste aan, GROEN voegt ze toe.
+
+Welke? De naam van de dienst en die met woorden als video, cdn, live of stream. Voorbeeld, een YouTube-video: youtube.com, googlevideo.com en ytimg.com.
+
+Welke niet? Picons, EPG, weer, updates van de ontvanger: die zijn alleen in dezelfde minuten opgevraagd.
+
+5. Verlaat het venster: de VPN verbindt opnieuw met de nieuwe lijst. Probeer de video. Start hij niet, dan ontbreekt een site: zoek opnieuw.
+
+6. Als het werkt, bewaart GEEL de lijst in een tekstbestand: deel hem, dan hoeven anderen niet te zoeken.
+
+Het werkt niet met satellietzenders en films op de schijf: die gebruiken geen internet.
+
+## Zenders
+
+Een internetzender kan zelf een VPN aanzetten: open de zender, dan BLAUW op de VPN, Zenders die deze VPN aanzetten, en GROEN.
+
+Je kunt alleen die zender kiezen of alle zenders van dezelfde server. Verlaat je hem, dan gaat de VPN uit of komt de vorige terug.
 
 ## Instellingen
 
@@ -82,11 +112,19 @@ DNS-wijzigingen gelden vanaf de volgende verbinding.
 
 Streaming herstarten: als de VPN verbindt of verbreekt, start de internetzender die je bekijkt vanzelf opnieuw met het nieuwe adres.
 
+Internet stoppen als de VPN wegvalt: niets gaat via je normale lijn tot de VPN terug is. Het thuisnetwerk blijft werken. Internet weer openen: BLAUW, eerste regel, of verbreek de VPN.
+
 Meldingen op het scherm: meldt tijdens het tv-kijken of de VPN wegvalt en wanneer die terug is.
 
 Debuglog: schrijft alles wat de plugin en OpenVPN doen. Zet dit alleen aan om een probleem te zoeken. Gebruikersnamen en wachtwoorden worden nooit geschreven.
 
 Logmap: hier worden logs en rapporten opgeslagen. Ontbreekt de schijf, dan wordt /tmp gebruikt.
+
+## Back-up
+
+Instellingen, Alles op USB bewaren: VPN's, inloggegevens, sites, zenders en instellingen komen in één bestand. Installeer na een nieuwe image de plugin en kies Back-up terugzetten.
+
+Het bestand bevat je wachtwoorden en sleutels: houd het voor jezelf en publiceer het nooit.
 
 ## Tests en details
 

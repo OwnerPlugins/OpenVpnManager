@@ -32,6 +32,8 @@ Colours of the shield: green connected, yellow connecting, red error, grey off.
 
 The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. BLUE: choose another folder.
 
+From the phone or the PC: the first row of the Import card. Scan the code on TV with the phone, or write the address in the browser of the PC. Choose the files, paste username and password and send. The page works only in your home network and only while its window is open on TV.
+
 OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, GREEN imports the highlighted one.
 
 WireGuard needs only its .conf file: no username and password, the key is inside.
@@ -60,15 +62,43 @@ The lists come from the public project gluetun-servers on GitHub and are updated
 
 You can choose what goes through a VPN: everything, only some sites, or everything except some sites.
 
-BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the first row changes the choice.
+BLUE on the VPN, then Sites that use this VPN. GREEN adds the sites, OK on the first row changes the choice.
 
-Longer lists: write them in a text file, one site per line, copy it to /tmp or USB and press YELLOW.
+Longer lists: write them in a text file, one site per line, and copy it to /tmp or USB. YELLOW saves your list in the same way, to share it.
 
 With only some sites, channels and everything else keep the full speed of your line. If the VPN drops, those sites stop: they never use your normal line.
 
 BLUE checks which way each site takes. A streaming service often uses several sites: if a video does not start, one is missing from the list.
 
 Apps that do not use the DNS of the box ignore the list.
+
+## Find the sites
+
+A video on the internet uses several sites, and only a part of their names is known. The plugin finds them for you: for 10 minutes it writes down every site asked by the box.
+
+1. If the video only works with the VPN, connect it first, for all the traffic.
+
+2. BLUE on the VPN, Sites that use this VPN, GREEN, Find them from a video, Yes.
+
+3. Close the plugin and start the video now. If it was already open, close it and open it again: the sites are asked only at the start. Half a minute is enough.
+
+4. Go back to the same window and press GREEN. The last sites asked are on top: OK marks the right ones, GREEN adds them.
+
+Which ones? The name of the service, and those with words like video, cdn, live or stream. Example, a YouTube video: youtube.com, googlevideo.com and ytimg.com.
+
+Which ones not? Picons, EPG, weather, updates of the box: they were only asked in the same minutes.
+
+5. Leave the window: the VPN connects again with the new list. Try the video. If it does not start one site is missing: do the search again.
+
+6. When it works, YELLOW saves the list in a text file: share it, so the others do not have to search.
+
+It does not work with satellite channels and with films on the disk: they do not use the internet.
+
+## Channels
+
+An internet channel can turn a VPN on by itself: open the channel, then BLUE on the VPN, Channels that turn on this VPN, and GREEN.
+
+You can choose only that channel or all those of the same server. When you leave the channel, the VPN goes off or the one you had before comes back.
 
 ## Settings
 
@@ -82,11 +112,19 @@ Changes to the DNS apply from the next connection.
 
 Restart the streaming: when the VPN connects or disconnects, an internet channel being watched starts again by itself, with the new address.
 
+Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back. The home network keeps working. To open the internet again: BLUE, first row, or disconnect the VPN.
+
 Notices on screen: while you watch TV, tells you if the VPN drops and when it comes back.
 
 Debug log: writes everything the plugin and OpenVPN do. Turn it on only to look for a problem. Usernames and passwords are never written.
 
 Log folder: where logs and reports are saved. If the drive is missing, /tmp is used.
+
+## Backup
+
+Settings, Save everything on USB: VPNs, logins, sites, channels and settings go in one file. After a new image, install the plugin and choose Put a backup back.
+
+The file contains your passwords and keys: keep it for yourself and never publish it.
 
 ## Tests and details
 

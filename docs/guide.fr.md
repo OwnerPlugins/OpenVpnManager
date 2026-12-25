@@ -32,6 +32,8 @@ Couleurs du bouclier : vert connecté, jaune en cours, rouge erreur, gris étein
 
 La recherche couvre /tmp, USB, disque dur, /media/hdd/vpn et /etc/openvpn. BLEU : choisir un autre dossier.
 
+Depuis le téléphone ou le PC : la première ligne de l'onglet Importer. Scannez avec le téléphone le code affiché sur la TV, ou écrivez l'adresse dans le navigateur du PC. Choisissez les fichiers, collez identifiant et mot de passe, puis envoyez. La page ne marche que sur le réseau de la maison et tant que sa fenêtre est ouverte sur la TV.
+
 OK coche un fichier, JAUNE les coche tous, VERT importe. Si rien n'est coché, VERT importe le fichier sélectionné.
 
 WireGuard n'a besoin que de son fichier .conf : pas de nom d'utilisateur ni de mot de passe, la clé est dedans.
@@ -60,15 +62,43 @@ Les listes viennent du projet public gluetun-servers sur GitHub et sont mises à
 
 Vous choisissez ce qui passe par un VPN : tout, seulement certains sites, ou tout sauf certains sites.
 
-BLEU sur le VPN, puis Sites qui utilisent ce VPN. VERT ajoute un site, OK sur la première ligne change le choix.
+BLEU sur le VPN, puis Sites qui utilisent ce VPN. VERT ajoute les sites, OK sur la première ligne change le choix.
 
-Listes plus longues : écrivez-les dans un fichier texte, un site par ligne, copiez-le dans /tmp ou USB et appuyez sur JAUNE.
+Listes plus longues : écrivez-les dans un fichier texte, un site par ligne, et copiez-le dans /tmp ou USB. JAUNE enregistre votre liste de la même façon, pour la partager.
 
 Avec seulement certains sites, les chaînes et tout le reste gardent la pleine vitesse de votre ligne. Si le VPN tombe, ces sites s'arrêtent : ils n'utilisent jamais la ligne normale.
 
 BLEU vérifie le chemin de chaque site. Un service de streaming utilise souvent plusieurs sites : si une vidéo ne démarre pas, il en manque un dans la liste.
 
 Les applications qui n'utilisent pas le DNS du récepteur ignorent la liste.
+
+## Trouver les sites
+
+Une vidéo sur internet utilise plusieurs sites, et on n'en connaît souvent qu'une partie. Le plugin les trouve pour vous : pendant 10 minutes il note chaque site demandé par le récepteur.
+
+1. Si la vidéo ne marche qu'avec le VPN, connectez-le d'abord, pour tout le trafic.
+
+2. BLEU sur le VPN, Sites qui utilisent ce VPN, VERT, Les trouver avec une vidéo, Oui.
+
+3. Fermez le plugin et lancez la vidéo maintenant. Si elle était déjà ouverte, fermez-la et rouvrez-la : les sites ne sont demandés qu'au début. Une demi-minute suffit.
+
+4. Revenez dans la même fenêtre et appuyez sur VERT. Les derniers sites demandés sont en haut : OK coche les bons, VERT les ajoute.
+
+Lesquels ? Le nom du service et ceux avec des mots comme video, cdn, live ou stream. Exemple, une vidéo YouTube : youtube.com, googlevideo.com et ytimg.com.
+
+Lesquels non ? Picons, EPG, météo, mises à jour du récepteur : ils ont seulement été demandés pendant les mêmes minutes.
+
+5. Quittez la fenêtre : le VPN se reconnecte avec la nouvelle liste. Essayez la vidéo. Si elle ne démarre pas, il manque un site : refaites la recherche.
+
+6. Quand ça marche, JAUNE enregistre la liste dans un fichier texte : partagez-la, les autres n'auront pas à chercher.
+
+Cela ne marche pas avec les chaînes satellite ni les films sur le disque : ils n'utilisent pas internet.
+
+## Chaînes
+
+Une chaîne internet peut allumer un VPN toute seule : ouvrez la chaîne, puis BLEU sur le VPN, Chaînes qui allument ce VPN, et VERT.
+
+Vous pouvez choisir seulement cette chaîne ou toutes celles du même serveur. Quand vous la quittez, le VPN s'éteint ou celui d'avant revient.
 
 ## Paramètres
 
@@ -82,11 +112,19 @@ Les changements de DNS s'appliquent à la prochaine connexion.
 
 Relancer le streaming : quand le VPN se connecte ou se déconnecte, la chaîne internet en cours redémarre seule avec la nouvelle adresse.
 
+Arrêter internet si le VPN tombe : rien ne sort par la ligne normale jusqu'au retour du VPN. Le réseau de la maison continue de marcher. Pour rouvrir internet : BLEU, première ligne, ou déconnectez le VPN.
+
 Avis à l'écran : pendant que vous regardez la TV, signale si le VPN tombe et quand il revient.
 
 Journal de débogage : écrit tout ce que font le plugin et OpenVPN. À activer seulement pour chercher un problème. Les identifiants ne sont jamais écrits.
 
 Dossier des journaux : où sont enregistrés journaux et rapports. Si le disque manque, /tmp est utilisé.
+
+## Sauvegarde
+
+Paramètres, Tout enregistrer sur USB : VPN, identifiants, sites, chaînes et réglages vont dans un seul fichier. Après une nouvelle image, installez le plugin et choisissez Remettre une sauvegarde.
+
+Le fichier contient vos mots de passe et vos clés : gardez-le pour vous et ne le publiez jamais.
 
 ## Tests et détails
 

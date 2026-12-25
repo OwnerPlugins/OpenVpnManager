@@ -15,6 +15,7 @@ import re
 import shutil
 import signal
 import subprocess
+import threading
 import time
 import zipfile
 
@@ -88,6 +89,8 @@ def read_text(path, limit=MAX_FILE):
 
 
 def to_text(data):
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):  # saved by a Windows program
+        return data.decode("utf-16", "replace").replace("\r\n", "\n").replace("\r", "\n")
     for enc in ("utf-8-sig", "latin-1"):
         try:
             return data.decode(enc).replace("\r\n", "\n").replace("\r", "\n")
@@ -599,20 +602,44 @@ def valid_ip(text):
     return len(p) == 4 and all(x.isdigit() and int(x) < 256 for x in p) and p[0] != "0"
 
 
-def connect(name, dns="vpn", servers=()):
-    """Starts the VPN of a profile. dns: vpn (from the server), custom (servers) or keep."""
+_LOCK = threading.RLock()
+
+
+def one_at_a_time(fn):
+    """The screens and the watcher may ask for a change of the VPN in the same moment."""
+    def call(*args, **kwargs):
+        with _LOCK:
+            return fn(*args, **kwargs)
+    return call
+
+
+@one_at_a_time
+def connect(name, dns="vpn", servers=(), automatic=False):
+    """Starts the VPN of a profile. dns: vpn (from the server), custom (servers) or keep.
+    automatic: started by the plugin after a drop; if it fails the block stays."""
     profile = Profile(name)
     b = binary()
     if not b and not profile.wireguard:
         raise VpnError("no_openvpn")
-    disconnect(manual=False)
+    # with the block on, nothing goes out also while one VPN takes the place of another
+    disconnect(manual=False, keep_block=True)
     private_dir(RUN_DIR)
+    try:
+        return _connect(profile, b, dns, servers, block.allow([profile.server]) if block.on() else {})
+    except Exception:
+        if not automatic:
+            block.stop()  # chosen by hand and wrong: the box must not stay without internet
+        raise
+
+
+def _connect(profile, b, dns, servers, addresses):
+    name = profile.name
     if profile.wireguard:
         write_private(_run("openvpn.log"), "")
         log("connect %s: WireGuard, dns %s" % (name, dns))
         mode = split.start(profile, dns, servers)
         try:
-            return wireguard.up(name, read_text(os.path.join(profile.dir, profile.conf)), dns, servers, mode)
+            return wireguard.up(name, block.pin(read_text(os.path.join(profile.dir, profile.conf)), addresses), dns, servers, mode)
         except Exception:
             split.stop()
             restore_dns()
@@ -624,7 +651,7 @@ def connect(name, dns="vpn", servers=()):
             pass
     ver = version()
     mode = split.start(profile, dns, servers)
-    text = runtime_config(read_text(os.path.join(profile.dir, CONF)), ver)
+    text = block.pin(runtime_config(read_text(os.path.join(profile.dir, CONF)), ver), addresses)
     if mode == "only":
         text = without_default_route(text)
     write_private(_run("active.ovpn"), text)
@@ -651,7 +678,9 @@ def connect(name, dns="vpn", servers=()):
     return name
 
 
-def disconnect(manual=True):
+@one_at_a_time
+def disconnect(manual=True, keep_block=False):
+    learn.stop(keep=True)
     now = active()
     pid = our_pid()
     try:  # first of all, or for a moment the VPN looks like one that has dropped
@@ -667,6 +696,8 @@ def disconnect(manual=True):
         _stop([pid])
     split.stop()
     restore_dns()
+    if not keep_block:
+        block.stop()
     for n in ("openvpn.pid", "active.json", "active.ovpn"):
         try:
             os.remove(_run(n))
@@ -832,4 +863,4 @@ def autostart(name, dns, servers):
     return False
 
 
-from . import split, wireguard  # noqa: E402  (at the end: these modules use each other)
+from . import block, learn, split, wireguard  # noqa: E402  (at the end: these modules use each other)

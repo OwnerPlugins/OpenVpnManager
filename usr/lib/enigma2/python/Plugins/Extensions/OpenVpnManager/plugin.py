@@ -23,11 +23,12 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from enigma import BT_SCALE
 from twisted.internet.threads import deferToThread
 
-from . import _, __build__, __version__, countries, debug, engine, netinfo, servers, split, wireguard
+from . import _, __build__, __version__, backup, block, channels, countries, debug, engine, learn, netinfo, reserve, servers, split, wireguard
 from .guide import GuideScreen
 from .ui import BaseScreen, Flag, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
     tab_bar, IMG, DOT, LEFT, RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_WHITE, C_YELLOW, C_GREEN, \
     C_ORANGE, C_RED, C_INFO
+from .phone import PhoneScreen
 from .sites import SitesScreen, summary
 from .tests import DetailsScreen, PrivacyScreen, SpeedScreen, amount, duration, speed, speed_running
 
@@ -45,6 +46,8 @@ cfg.ext_menu = ConfigYesNo(default=True)
 cfg.sort = ConfigSelection(default="name", choices=[("name", "name"), ("ping", "ping")])
 cfg.notices = ConfigYesNo(default=True)
 cfg.restart_stream = ConfigYesNo(default=True)
+cfg.reserve = ConfigYesNo(default=False)
+cfg.block = ConfigYesNo(default=False)
 cfg.debug = ConfigYesNo(default=False)
 cfg.log_folder = ConfigText(default="/tmp", fixed_size=False)
 debug.setup(cfg.debug.value, cfg.log_folder.value)
@@ -310,7 +313,7 @@ class VpnHome(LoginMixin, BaseScreen):
                         Flag(114, 32, codes[p.name]))
         if not rows:
             rows = [["#import", P(36, 22, 56, "import"), T(118, 12, 880, 46, _("Import your first VPN")),
-                     T(118, 58, 880, 34, fit(_("Copy the .ovpn or .conf files to /tmp or USB, then press OK"), 880, 22), 1,
+                     T(118, 58, 880, 34, fit(_("From the phone, the PC, /tmp or USB: press OK"), 880, 22), 1,
                        C_MUTED, C_LIGHT)]]
         self["list"].fill(rows)
 
@@ -357,6 +360,10 @@ class VpnHome(LoginMixin, BaseScreen):
             hint = _("Please wait...")
         elif self.pinging:
             hint = _("Measuring the ping of the servers...")
+        elif block.on() and s["state"] in ("failed", "retrying", "off"):
+            hint = _("The internet is stopped until the VPN comes back. To open it again: BLUE, first row.")
+        elif WATCH and WATCH[0].lost and s["state"] in ("failed", "off"):
+            hint = _("The VPN has dropped: it connects again by itself in a few seconds.")
         elif s["name"] and s["state"] in ("failed", "retrying"):
             hint = problem_text(s.get("problem"), s.get("detail"))
         elif active and s["state"] == "connected" and split.mode_of(p) == "only":
@@ -432,7 +439,9 @@ class VpnHome(LoginMixin, BaseScreen):
         if not p:
             return
         rows = [(_("Choose another server"), "server")] if servers.provider_of(p) else []
-        rows.append((_("Sites that use this VPN"), "sites"))
+        if block.on() and self.status["state"] in ("failed", "retrying", "off"):
+            rows.insert(0, (_("Disconnect and open the internet again"), "open"))
+        rows += [(_("Sites that use this VPN"), "sites"), (_("Channels that turn on this VPN"), "channels")]
         if p.uses_login:
             rows.append((_("Username and password"), "login"))
         rows += [(_("Rename"), "rename"), (_("Delete"), "delete"), (_("Logs and report"), "log")]
@@ -447,9 +456,13 @@ class VpnHome(LoginMixin, BaseScreen):
             self.session.open(LogScreen)
         elif key == "server":
             self.openCB(lambda name=None: self.reload(name or p.name), ServersScreen, p, self.status["state"] == "connected")
+        elif key == "open":
+            self.run(engine.disconnect, self.finished, self.failed)
         elif key == "sites":
             self.openCB(lambda changed=False: self.sitesDone(p.name, changed), SitesScreen, p,
                         p.name == self.status["name"] and self.status["state"] == "connected")
+        elif key == "channels":
+            self.openCB(self.reloadSame, channels.ChannelsScreen, p, WATCH[0] if WATCH else None)
         elif key == "login":
             self.askLogin([p.name], self.reloadSame)
         elif p.name == self.status["name"] and self.status["state"] != "failed":
@@ -479,6 +492,7 @@ class VpnHome(LoginMixin, BaseScreen):
             new = p.rename(name)
         except engine.VpnError as e:
             return self.message(error_text(e), MessageBox.TYPE_ERROR)
+        channels.vpn_renamed(p.name, new)
         if cfg.last.value == p.name:
             save(cfg.last, new)
         self.reload(new)
@@ -489,6 +503,7 @@ class VpnHome(LoginMixin, BaseScreen):
             engine.disconnect()  # it had failed: nothing is running, only its state is left
         if yes and p:
             p.delete()
+            channels.vpn_renamed(p.name)
             self.reload()
 
     # ------------------------------------------------------------ tests, also opened by their card
@@ -804,13 +819,15 @@ class ImportScreen(LoginMixin, BaseScreen):
 
     def results(self, found):
         self.found, self.marked = found, set()
-        self.draw(0)
+        self.draw(1 if found else 0)
         self["hint"].setText(_("Configurations found: %d") % len(found) if found else
-                             _("Nothing found. BLUE: choose the folder where the files are."))
+                             _("Nothing found. Send the files from the phone with OK, or BLUE: choose their folder."))
 
     def draw(self, index=None):
         have = set(p.name for p in engine.profiles())
-        rows = []
+        rows = [["#phone", P(18, 16, 50, "import"), T(80, 8, 1030, 40, _("From the phone or the PC")),
+                 T(80, 48, 1030, 28, fit(_("Without USB and FTP: send the files and paste username and password"), 1030, 20), 1,
+                   C_MUTED, C_LIGHT)]]
         for i, f in enumerate(self.found):
             info = ("WireGuard" if f.wireguard else "OpenVPN") + DOT + f.proto + DOT + f.server + DOT + f.place
             rows.append([i, P(30, 29, 26, "check_on" if i in self.marked else "check_off"),
@@ -822,7 +839,9 @@ class ImportScreen(LoginMixin, BaseScreen):
 
     def mark(self):
         i = self["list"].key()
-        if i is not None:
+        if i == "#phone":
+            self.openCB(self.phoned, PhoneScreen, error_text)
+        elif i is not None:
             self.marked ^= {i}
             self.draw()
             self["list"].down()
@@ -835,7 +854,16 @@ class ImportScreen(LoginMixin, BaseScreen):
     def browse(self):
         self.openCB(lambda path=None: path and self.search(path), BrowserScreen)
 
+    def phoned(self, names=None):
+        if names:
+            self.first = names[-1]
+            self.imported((names, []))
+        else:
+            self.draw()
+
     def doImport(self):
+        if self["list"].key() == "#phone" and not self.marked and not self.busy:
+            return self.mark()
         if self.busy or not self.found:
             return
         chosen = sorted(self.marked) or [self["list"].key()]
@@ -955,6 +983,13 @@ class SettingsScreen(BaseScreen):
         out += [("restart_stream", _("Restart the streaming"), yes[cfg.restart_stream.value],
                  _("Restart the streaming: when the VPN connects or disconnects, an internet channel being watched starts "
                    "again by itself, with the new address.")),
+                ("block", _("Stop the internet if the VPN drops"), yes[cfg.block.value],
+                 _("Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect "
+                   "it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n\nWith \"Only these sites\" it is not "
+                   "needed: those sites already stop by themselves.")),
+                ("reserve", _("Reserve server"), yes[cfg.reserve.value],
+                 _("Reserve server: if the VPN drops and does not come back within a minute, another server of the same country is "
+                   "connected. During the change, for a few seconds, the traffic uses your normal line.")),
                 ("notices", _("Notices on screen"), yes[cfg.notices.value],
                  _("Notices on screen: while you watch TV, tells you if the VPN drops and when it comes back.")),
                 ("#o", _("OTHER"), "", ""),
@@ -965,6 +1000,12 @@ class SettingsScreen(BaseScreen):
                    "you do not want this request.")),
                 ("ext_menu", _("Show in the extensions menu"), yes[cfg.ext_menu.value],
                  _("Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes). Restart the GUI to apply.")),
+                ("#b", _("BACKUP"), "", ""),
+                ("backup", _("Save everything on USB"), "",
+                 _("Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n\nThe file "
+                   "contains your passwords and keys: keep it for yourself and never publish it.")),
+                ("restore", _("Put a backup back"), "",
+                 _("Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are replaced, the others stay.")),
                 ("#l", _("LOG"), "", ""),
                 ("debug", _("Debug log"), yes[cfg.debug.value],
                  _("Debug log: writes everything the plugin and OpenVPN do. Turn it on only to look for a problem. Usernames "
@@ -1004,9 +1045,11 @@ class SettingsScreen(BaseScreen):
 
     def change(self, step=1):
         key = self["list"].key()
-        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "debug"):
+        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "reserve", "block", "debug"):
             element = getattr(cfg, key)
             save(element, not element.value)
+            if key == "block" and WATCH:
+                WATCH[0].guardLine(engine.Monitor().poll())
             if key == "show_ip" and self.home:
                 self.home.askIp()
             if key == "debug":
@@ -1020,6 +1063,10 @@ class SettingsScreen(BaseScreen):
             save(cfg.sort, "ping" if cfg.sort.value == "name" else "name")
         elif key == "log_folder":
             return self.openCB(self.folderChosen, BrowserScreen, "/media/", _("Use this folder"))
+        elif key == "backup":
+            return self.openCB(self.saveBackup, BrowserScreen, "/media/", _("Use this folder"))
+        elif key == "restore":
+            return self.findBackup()
         elif key == "viewlog":
             return self.session.open(LogScreen)
         elif key == "about":
@@ -1030,6 +1077,50 @@ class SettingsScreen(BaseScreen):
             return self.openCB(lambda text: self.dnsTyped(key, text), VirtualKeyBoard, title="DNS %s" % key[-1],
                                text=getattr(cfg, key).value)
         self.draw()
+
+    # ------------------------------------------------------------ backup
+    SAVED = ("last", "autostart", "dns", "dns1", "dns2", "show_ip", "ext_menu", "sort", "notices", "restart_stream", "reserve", "block")
+
+    def saveBackup(self, path=None):
+        if not path or not os.path.isdir(path) or self.busy:
+            return
+        if not os.access(path, os.W_OK):
+            return self.message(_("This folder is read-only: choose another one."), MessageBox.TYPE_ERROR, 6)
+        self["help"].setText(_("Please wait..."))
+        self.run(backup.make, lambda p: self.told(_("Backup saved in %s\nIt contains your passwords and keys: keep it for yourself.") % p),
+                 self.backupFailed, path, dict((k, getattr(cfg, k).value) for k in self.SAVED))
+
+    def told(self, text):
+        self.showRowHelp()
+        self.message(text)
+
+    def backupFailed(self, e):
+        self.showRowHelp()
+        self.message(error_text(e), MessageBox.TYPE_ERROR)
+
+    def findBackup(self):
+        if not self.busy:
+            self["help"].setText(_("Please wait..."))
+            self.run(backup.find, self.backupsFound, self.backupFailed, (debug.folder(),))
+
+    def backupsFound(self, found):
+        self.showRowHelp()
+        if not found:
+            return self.message(_("No backup found on USB, hard disk or /tmp."), timeout=8)
+        self.openCB(lambda c=None: c and self.run(backup.restore, self.restored, self.backupFailed, c[1]), ChoiceBox,
+                    title=_("Put a backup back"), list=[(p, p) for p in found[:14]])
+
+    def restored(self, result):
+        count, settings = result
+        for k in self.SAVED:
+            element = getattr(cfg, k)
+            if k in settings and type(settings[k]) is type(element.value) and (k != "dns" or settings[k] in ("vpn", "custom", "keep")) \
+                    and (k != "sort" or settings[k] in ("name", "ping")):
+                element.value = settings[k]
+                element.save()
+        configfile.save()
+        self.draw()
+        self.message(_("VPNs put back: %d") % count)
 
     def folderChosen(self, path=None):
         if not path or not os.path.isdir(path):
@@ -1192,37 +1283,218 @@ class Watcher(object):
     def __init__(self, session):
         self.session, self.monitor = session, engine.Monitor()
         self.state, self.dropped = self.monitor.poll()["state"], False
-        self.fixing = False
+        self.fixing = self.working = False
+        self.bad_since, self.moves = 0, []
+        self.unwanted = 0  # see guardLine
+        self.holding, self.lost, self.tries = "", 0, 0  # see comeBack
+        self.auto, self.tried = {}, None  # VPN turned on by a channel; the last one tried
+        self.why, self.errors, self.retry = "", 0, 0  # why the VPN of a channel is off; attempts gone wrong, time of the next one
+        self.zap = Timer(self.channel)
+        self.leaving = 0
+        try:
+            session.nav.event.append(self.serviceEvent)
+        except AttributeError:
+            pass  # the timer is enough
         self.timer = Timer(self.tick)
         self.timer.start(5000)
 
     def tick(self):
         try:
             self.check()
+            self.channel()
+            if learn.expired():
+                deferToThread(learn.stop, True)
         except Exception:
             debug.error("watcher")
+
+    # ------------------------------------------------------------ channels with their own VPN
+    def serviceEvent(self, _event):
+        self.zap.start(1200, True)
+
+    def channel(self):
+        rules = channels.load()
+        if (not rules and not self.auto) or self.working or speed_running():
+            return
+        ref = self.session.nav.getCurrentlyPlayingServiceReference()
+        if not ref:
+            return
+        want, now = channels.vpn_for(ref, rules), engine.active().get("name") if engine.running() else None
+        if want:
+            self.leaving = 0
+            if now == want:
+                self.tried, self.why, self.errors = want, "", 0
+                return
+            # who turns the VPN off by hand on these channels is right
+            if self.auto.get("vpn") == want and os.path.exists(engine._run("manual_off")):
+                self.tried = want
+            if self.tried == want:
+                self.reason(_("You turned it off by hand: it starts again when you come back to the channel."))
+                return
+            if time.time() < self.retry:
+                return
+            self.startFor(want, now)
+            return
+        self.tried, self.why, self.errors, self.retry = None, "", 0, 0
+        if not self.auto:
+            return
+        by_hand = now is None and os.path.exists(engine._run("manual_off"))
+        if by_hand or now not in (self.auto["vpn"], None):
+            self.auto = {}
+            return
+        self.leaving = self.leaving or time.time()
+        if time.time() - self.leaving < 8:  # only passing by
+            self.zap.start(4000, True)
+            return
+        before, self.auto, self.leaving = self.auto["before"], {}, 0
+        debug.log("channel left: back to %s" % (before or "the normal line"))
+        if before and engine.is_profile(before):
+            self.work(engine.connect, before, cfg.dns.value, dns_servers())
+        else:
+            self.work(engine.disconnect, False)
+
+    def startFor(self, want, now):
+        p = engine.Profile(want) if engine.is_profile(want) else None
+        why = _("This VPN is no longer here.") if p is None else \
+            _("Username and password are missing: connect it once by hand.") if p.needs_login() or p.needs_keypass() else \
+            _("Another OpenVPN is running, started by another plugin or by the system.") if engine.other_pids() else \
+            problem_text("no_openvpn") if not p.wireguard and not engine.binary() else ""
+        self.errors += 1
+        self.retry = time.time() + min(300, 20 * self.errors)  # if it goes wrong, tries again more and more slowly
+        if why:
+            self.reason(why)
+            return
+        self.why = ""
+        self.auto = {"vpn": want, "before": self.auto["before"] if self.auto else now}
+        debug.log("channel: %s on, attempt %d" % (want, self.errors))
+        self.work(engine.connect, want, cfg.dns.value, dns_servers()).addCallback(lambda _r: self.zap.start(2500, True))
+
+    def reason(self, text):
+        if text != self.why:
+            self.why = text
+            debug.log("channel: the VPN is off: %s" % text)
+
+    def again(self):
+        """From the screen of the channels: a new rule works at once."""
+        self.tried, self.errors, self.retry = None, 0, 0
+        self.channel()
+
+    def onAir(self, name):
+        """For the screen of the channels: (key of the rule of the channel on air, state, text) of a VPN."""
+        ref = self.session.nav.getCurrentlyPlayingServiceReference()
+        rules = channels.load()
+        if channels.vpn_for(ref, rules) != name:
+            return None, "off", ""
+        mine = [r["key"] for r in rules if r["vpn"] == name]
+        key = next((k for k in channels.keys(ref) if k in mine), None)
+        s = self.monitor.poll()
+        if s["name"] == name and s["state"] != "off":
+            return key, s["state"], problem_text(s.get("problem"), s.get("detail")) if s["state"] in ("failed", "retrying") else ""
+        return key, "connecting" if self.working else "off", self.why
+
+    def work(self, fn, *args):
+        def end(result):
+            self.working = False
+            if hasattr(result, "value"):
+                self.why = error_text(result.value)
+                debug.error("watcher", repr(result.value))
+                return None
+            return result
+        self.working = True
+        return deferToThread(fn, *args).addBoth(end)
+
+    # ------------------------------------------------------------ another server when a VPN does not come back
+    def rescue(self, s):
+        if s["state"] not in ("retrying", "failed") or not self.dropped or not cfg.reserve.value:
+            self.bad_since = 0
+            return
+        now = time.time()
+        self.bad_since = self.bad_since or now
+        self.moves = [t for t in self.moves if 0 <= now - t < 1800]
+        if now - self.bad_since < 60 or self.working or len(self.moves) > 2 or speed_running() or \
+                s.get("problem") not in (None, "server", "handshake", "resolve", "wgengine"):
+            return
+        self.moves.append(now)
+        self.bad_since = 0
+        old = s["name"]
+
+        def moved(new):
+            if new and new != old:
+                if cfg.last.value == old:
+                    save(cfg.last, new)
+                if self.auto.get("vpn") == old:
+                    self.auto["vpn"] = new
+                self.notice(_("The VPN %s did not come back: now %s is used.") % (old, new))
+        self.work(reserve.move, old, cfg.dns.value, dns_servers()).addCallback(moved)
+
+    def guardLine(self, s):
+        """The block follows the setting and the VPN. A VPN only for some sites does not need it."""
+        now = time.time()
+        if self.working or speed_running():
+            return
+        name = s["name"] or self.holding
+        want = cfg.block.value and name and engine.active().get("split") != "only"
+        if want or not cfg.block.value:
+            self.unwanted = 0
+        if want and s["state"] == "connected" and not block.on() and engine.is_profile(s["name"]):
+            self.work(block.start, engine.Profile(s["name"]).server)
+        elif not want and block.on():
+            # for a moment there is no VPN also while one takes the place of another
+            self.unwanted = self.unwanted or now
+            if not cfg.block.value or s["name"] or not 0 <= now - self.unwanted < 15:
+                self.work(block.stop)
+
+    def comeBack(self, s):
+        """A VPN that has dropped is started again. OpenVPN tries by itself as long as it runs, but when its process or the
+        interface of WireGuard is gone, or everything is stopped and the name of the server cannot be asked, only a new start helps."""
+        if self.working or speed_running():
+            return
+        now, by_hand = time.time(), os.path.exists(engine._run("manual_off"))
+        if s["state"] == "connected" or by_hand or (s["name"] and s["name"] != self.holding):
+            self.holding = ""
+        name = s["name"] or self.holding
+        if s["state"] not in ("retrying", "failed", "off") or not name or by_hand or \
+                not (self.dropped or self.holding or block.on()) or \
+                s.get("problem") in ("auth", "cert", "keypass", "options", "cipher"):
+            self.lost = 0
+            if s["state"] == "connected":
+                self.tries = 0
+            return
+        self.lost = self.lost or now
+        wait = 90 if s["state"] == "retrying" else 10 if not self.tries else 300 if self.tries > 10 else 90 if cfg.reserve.value else 45
+        if 0 <= now - self.lost < wait or not engine.is_profile(name):
+            return
+        self.lost, self.holding = now, name
+        self.tries += 1
+        debug.log("%s has dropped: connecting again, attempt %d" % (name, self.tries))
+        self.work(engine.connect, name, cfg.dns.value, dns_servers(), True)
 
     def check(self):
         if not self.fixing and engine.active().get("split"):
             self.fixing = True
             deferToThread(split.ensure).addBoth(self.fixed)
         s = self.monitor.poll()
+        self.guardLine(s)
+        self.rescue(s)
+        self.comeBack(s)
         old, new = self.state, s["state"]
         if old == new:
             return
         self.state = new
+        if new == "connected" and cfg.reserve.value:
+            deferToThread(reserve.prepare, s["name"]).addErrback(lambda f: debug.log("reserve server: %s" % f.value))
         debug.log("state: %s -> %s %s %s" % (old, new, s["name"] or "", s.get("detail") or s.get("problem") or ""))
         if old == "connected" and new in ("retrying", "failed"):
             self.dropped = True
             self.notice((_("The VPN %s was interrupted: the sites of its list are stopped until it comes back.")
                          if engine.active().get("split") == "only" else
+                         _("The VPN %s was interrupted: the internet is stopped until it comes back.") if block.on() else
                          _("The VPN %s was interrupted: the traffic may go out without protection.")) % s["name"])
         elif new == "connected" and self.dropped:
             self.dropped = False
             self.notice(_("The VPN %s is connected again.") % s["name"])
-        elif new == "off":
+        elif new == "off" and not self.working:
             self.dropped = False
-        if cfg.restart_stream.value and "connected" in (old, new) and new in ("connected", "off"):
+        if (cfg.restart_stream.value or self.auto) and "connected" in (old, new) and new in ("connected", "off"):
             self.restartStream()
 
     def fixed(self, _result):

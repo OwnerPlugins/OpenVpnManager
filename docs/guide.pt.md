@@ -32,6 +32,8 @@ Cores do escudo: verde ligada, amarelo a ligar, vermelho erro, cinzento desligad
 
 A pesquisa inclui /tmp, USB, disco rígido, /media/hdd/vpn e /etc/openvpn. AZUL: escolher outra pasta.
 
+Do telemóvel ou do PC: a primeira linha do separador Importar. Leia com o telemóvel o código da TV, ou escreva o endereço no navegador do PC. Escolha os ficheiros, cole utilizador e palavra-passe e envie. A página só funciona na rede de casa e enquanto a janela está aberta na TV.
+
 OK marca um ficheiro, AMARELO marca todos, VERDE importa. Sem nada marcado, VERDE importa o selecionado.
 
 O WireGuard só precisa do ficheiro .conf: sem utilizador nem palavra-passe, a chave está lá dentro.
@@ -60,15 +62,43 @@ As listas vêm do projeto público gluetun-servers no GitHub e são atualizadas 
 
 Pode escolher o que passa por uma VPN: tudo, só alguns sites ou tudo exceto alguns sites.
 
-AZUL sobre a VPN e depois Sites que usam esta VPN. VERDE acrescenta um site, OK na primeira linha muda a escolha.
+AZUL sobre a VPN e depois Sites que usam esta VPN. VERDE acrescenta os sites, OK na primeira linha muda a escolha.
 
-Listas mais longas: escreva-as num ficheiro de texto, um site por linha, copie-o para /tmp ou USB e prima AMARELO.
+Listas mais longas: escreva-as num ficheiro de texto, um site por linha, e copie-o para /tmp ou USB. AMARELO guarda a sua lista da mesma forma, para a partilhar.
 
 Com só alguns sites, os canais e tudo o resto mantêm a velocidade total da sua linha. Se a VPN cair, esses sites param: nunca usam a linha normal.
 
 AZUL verifica por onde passa cada site. Um serviço de streaming usa muitas vezes vários sites: se um vídeo não começar, falta um na lista.
 
 As aplicações que não usam o DNS do recetor ignoram a lista.
+
+## Encontrar os sites
+
+Um vídeo na internet usa vários sites e normalmente só se conhece uma parte. O plugin encontra-os por si: durante 10 minutos anota cada site pedido pelo recetor.
+
+1. Se o vídeo só funciona com a VPN, ligue-a primeiro, para todo o tráfego.
+
+2. AZUL sobre a VPN, Sites que usam esta VPN, VERDE, Encontrá-los com um vídeo, Sim.
+
+3. Feche o plugin e inicie o vídeo agora. Se já estava aberto, feche-o e abra-o de novo: os sites só são pedidos no início. Basta meio minuto.
+
+4. Volte à mesma janela e prima VERDE. Em cima estão os últimos sites pedidos: OK marca os certos, VERDE acrescenta-os.
+
+Quais? O nome do serviço e os que têm palavras como video, cdn, live ou stream. Exemplo, um vídeo do YouTube: youtube.com, googlevideo.com e ytimg.com.
+
+Quais não? Picons, EPG, meteorologia, atualizações do recetor: só foram pedidos nos mesmos minutos.
+
+5. Saia da janela: a VPN liga-se de novo com a nova lista. Experimente o vídeo. Se não começar falta um site: repita a procura.
+
+6. Quando funcionar, AMARELO guarda a lista num ficheiro de texto: partilhe-a e os outros não terão de procurar.
+
+Não funciona com canais de satélite nem com filmes no disco: não usam a internet.
+
+## Canais
+
+Um canal de internet pode ligar uma VPN sozinho: abra o canal, depois AZUL sobre a VPN, Canais que ligam esta VPN, e VERDE.
+
+Pode escolher só esse canal ou todos os do mesmo servidor. Quando sai do canal, a VPN desliga-se ou volta a que tinha antes.
 
 ## Definições
 
@@ -82,11 +112,19 @@ As alterações de DNS aplicam-se na próxima ligação.
 
 Reiniciar o streaming: quando a VPN se liga ou desliga, o canal de internet que está a ver recomeça sozinho com o novo endereço.
 
+Parar a internet se a VPN cair: nada sai pela linha normal até a VPN voltar. A rede de casa continua a funcionar. Para reabrir a internet: AZUL, primeira linha, ou desligue a VPN.
+
 Avisos no ecrã: enquanto vê TV, avisa se a VPN cair e quando voltar.
 
 Registo de depuração: escreve tudo o que o plugin e o OpenVPN fazem. Ative-o só para procurar um problema. Utilizadores e palavras-passe nunca são escritos.
 
 Pasta dos registos: onde são guardados registos e relatórios. Se faltar o disco, é usado /tmp.
+
+## Cópia de segurança
+
+Definições, Guardar tudo em USB: VPN, acessos, sites, canais e definições vão para um só ficheiro. Depois de uma nova imagem, instale o plugin e escolha Repor uma cópia.
+
+O ficheiro contém as suas palavras-passe e chaves: guarde-o para si e nunca o publique.
 
 ## Testes e detalhes
 

@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.1-blue)
+![Version](https://img.shields.io/badge/version-2.2-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -33,6 +33,10 @@
 | Main screen | Import |
 |:---:|:---:|
 | <img src="screen/main.jpg" width="420"> | <img src="screen/import.jpg" width="420"> |
+| **Import from the phone or the PC** | **Page on the phone** |
+| <img src="screen/phone.jpg" width="420"> | <img src="screen/phone_page.jpg" height="233"> |
+| **Channels that turn on a VPN** | **Sites found from a video** |
+| <img src="screen/channels.jpg" width="420"> | <img src="screen/found.jpg" width="420"> |
 | **Choice of the country** | **Servers with their ping** |
 | <img src="screen/countries.jpg" width="420"> | <img src="screen/servers.jpg" width="420"> |
 | **Sites that use the VPN** | **Speed test, with and without VPN** |
@@ -57,8 +61,13 @@
 - **OpenVPN and WireGuard** in the same list. WireGuard needs no other package: the kernel module is used when the receiver has it, otherwise the official `wireguard-go` program included in the plugin (ARM and MIPS)
 - **Other servers without other files**: with one configuration of CyberGhost, Proton, NordVPN, Surfshark, Mullvad or IVPN, choose country and server from the list; the ping puts the fastest on top
 - **Sites**: a VPN can carry all the traffic, only the sites you choose, or everything except them. Channels and EPG keep the full speed of the line, and if the VPN drops the chosen sites stop instead of using the normal line. It works with the DNS of the receiver: no `iptables` or other packages
+- **Find the sites of a video**: play it for half a minute and the plugin lists the sites it used. The list can be saved in a text file and shared
+- **Channels**: an internet channel, or all the channels of its server, turn on a VPN by themselves; leaving them everything goes back as before
+- **Stop the internet if the VPN drops** (optional), and automatic new connection, with a **reserve server** of the same country (optional)
+- **Backup** of VPNs, logins, sites, channels and settings on USB. The file contains your passwords and keys: never publish it
 - **Four cards** moved with CH+ / CH-: My VPNs, Import, Tests, Settings
 - **Flags** of the countries, also for the place you come out from
+- **Import from the phone or the PC**: scan the QR code on TV, choose the files, paste username and password. The page is open only while its window is on TV, only in the home network and only with the code shown (it uses plain HTTP)
 - **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates and login
 - **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN, on the fastest server nearby
 - **Large network buffers** for OpenVPN: no packets lost on fast lines
@@ -91,7 +100,7 @@ Requires a Python 3 image. OpenVPN configurations also need the `openvpn` packag
 |---|---|
 | OK / GREEN | connect or disconnect the selected VPN |
 | YELLOW | ping of the servers |
-| BLUE / MENU | other servers, sites, login, rename, delete, logs |
+| BLUE / MENU | other servers, sites, channels, login, rename, delete, logs |
 | CH+ / CH- or 1 - 4 | the cards: My VPNs, Import, Tests, Settings |
 | HELP | guide |
 | INFO | version, updates and donations |
@@ -101,6 +110,7 @@ Requires a Python 3 image. OpenVPN configurations also need the `openvpn` packag
 | Path | Content |
 |---|---|
 | `/etc/enigma2/openvpnmanager/` | your VPNs, certificates and logins (root only) |
+| `OpenVpnManager-DATE.backup` | backup, with passwords and keys, on the drive you choose |
 | `/run/openvpnmanager/openvpn.log` | log of the connection |
 | `openvpnmanager_debug.log` | debug log, in the folder chosen in the settings (default `/tmp`) |
 

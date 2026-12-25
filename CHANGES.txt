@@ -1,3 +1,13 @@
+2.2 - Import from the phone and VPN for each channel
+Import from the phone or the PC: scan the QR code on TV, choose the files, paste username and password. No USB stick and no FTP
+Find the sites of a video: play it for half a minute, then choose the sites found. The list can be saved and shared
+Channels: an internet channel, or all the channels of its server, turn on a VPN by themselves and turn it off at the end
+Stop the internet if the VPN drops, also with all the traffic in the VPN (off by default)
+A VPN that has dropped is connected again by itself, also WireGuard
+Reserve server: if the VPN does not come back, another server of the same country is used (off by default)
+Backup of VPNs, logins, sites, channels and settings on USB, for a new image or another box
+Fixed: after an update the old service of the sites could stay on
+
 2.1 - Choose which sites use the VPN
 Sites: for each VPN choose all the traffic, only some sites, or all except some sites (BLUE on the VPN). No iptables needed
 Only some sites: channels and everything else keep the full speed of the line; if the VPN drops, those sites stop instead of using the normal line

@@ -32,6 +32,8 @@ Kalkan renkleri: yeşil bağlı, sarı bağlanıyor, kırmızı hata, gri kapal�
 
 Arama /tmp, USB, sabit disk, /media/hdd/vpn ve /etc/openvpn klasörlerini kapsar. MAVİ: başka klasör seç.
 
+Telefondan veya PC'den: İçe aktar sekmesinin ilk satırı. TV'deki kodu telefonla tarayın veya adresi PC tarayıcısına yazın. Dosyaları seçin, kullanıcı adı ve parolayı yapıştırıp gönderin. Sayfa yalnızca ev ağınızda ve penceresi TV'de açıkken çalışır.
+
 OK bir dosyayı, SARI hepsini işaretler, YEŞİL içe aktarır. İşaret yoksa YEŞİL seçili olanı içe aktarır.
 
 WireGuard yalnızca .conf dosyasını ister: kullanıcı adı ve parola yok, anahtar içindedir.
@@ -60,15 +62,43 @@ Listeler GitHub'daki açık gluetun-servers projesinden gelir ve haftada bir gü
 
 VPN'den neyin geçeceğini seçebilirsiniz: her şey, yalnızca bazı siteler veya bazı siteler dışında her şey.
 
-VPN üzerinde MAVİ, sonra Bu VPN'i kullanan siteler. YEŞİL site ekler, ilk satırda OK seçimi değiştirir.
+VPN üzerinde MAVİ, sonra Bu VPN'i kullanan siteler. YEŞİL siteleri ekler, ilk satırda OK seçimi değiştirir.
 
-Daha uzun listeler: her satıra bir site gelecek şekilde metin dosyasına yazın, /tmp veya USB'ye kopyalayıp SARI tuşa basın.
+Daha uzun listeler: her satıra bir site gelecek şekilde metin dosyasına yazıp /tmp veya USB'ye kopyalayın. SARI, listenizi paylaşmak için aynı biçimde kaydeder.
 
 Yalnızca bazı sitelerle kanallar ve geri kalan her şey hattınızın tam hızını korur. VPN düşerse bu siteler durur: normal hattı asla kullanmaz.
 
 MAVİ her sitenin hangi yoldan gittiğini denetler. Yayın hizmetleri çoğu zaman birkaç site kullanır: video başlamıyorsa listede biri eksiktir.
 
 Cihazın DNS'ini kullanmayan uygulamalar listeyi dikkate almaz.
+
+## Siteleri bul
+
+İnternetteki bir video birkaç site kullanır ve genellikle yalnızca bir kısmı bilinir. Eklenti onları sizin için bulur: 10 dakika boyunca cihazın istediği her siteyi not eder.
+
+1. Video yalnızca VPN ile çalışıyorsa önce tüm trafik için VPN'e bağlanın.
+
+2. VPN üzerinde MAVİ, Bu VPN'i kullanan siteler, YEŞİL, Bir videodan bul, Evet.
+
+3. Eklentiyi kapatın ve videoyu şimdi başlatın. Zaten açıksa kapatıp yeniden açın: siteler yalnızca başta istenir. Yarım dakika yeterlidir.
+
+4. Aynı pencereye dönüp YEŞİL tuşa basın. En son istenen siteler üsttedir: OK doğru olanları işaretler, YEŞİL ekler.
+
+Hangileri? Hizmetin adı ve video, cdn, live veya stream gibi sözcükler içerenler. Örnek, bir YouTube videosu: youtube.com, googlevideo.com ve ytimg.com.
+
+Hangileri değil? Picon, EPG, hava durumu, cihaz güncellemeleri: yalnızca aynı dakikalarda istendiler.
+
+5. Pencereden çıkın: VPN yeni listeyle yeniden bağlanır. Videoyu deneyin. Başlamıyorsa bir site eksiktir: aramayı yineleyin.
+
+6. Çalıştığında SARI listeyi metin dosyasına kaydeder: paylaşın, başkaları aramak zorunda kalmasın.
+
+Uydu kanalları ve diskteki filmlerle çalışmaz: internet kullanmazlar.
+
+## Kanallar
+
+Bir internet kanalı VPN'i kendiliğinden açabilir: kanalı açın, sonra VPN üzerinde MAVİ, Bu VPN'i açan kanallar ve YEŞİL.
+
+Yalnızca o kanalı veya aynı sunucunun tüm kanallarını seçebilirsiniz. Kanaldan çıkınca VPN kapanır veya önceki VPN geri gelir.
 
 ## Ayarlar
 
@@ -82,11 +112,19 @@ DNS değişiklikleri bir sonraki bağlantıda geçerli olur.
 
 Yayını yeniden başlat: VPN bağlandığında veya kesildiğinde izlenen internet kanalı yeni adresle kendiliğinden yeniden başlar.
 
+VPN düşerse interneti durdur: VPN geri gelene kadar normal hattınızdan hiçbir şey çıkmaz. Ev ağı çalışmaya devam eder. İnterneti yeniden açmak için: MAVİ, ilk satır veya VPN bağlantısını kesin.
+
 Ekran bildirimleri: TV izlerken VPN kesilirse ve geri gelirse haber verir.
 
 Hata ayıklama günlüğü: eklentinin ve OpenVPN'in yaptığı her şeyi yazar. Yalnızca sorun ararken açın. Kullanıcı adları ve parolalar asla yazılmaz.
 
 Günlük klasörü: günlüklerin ve raporların kaydedildiği yer. Disk yoksa /tmp kullanılır.
+
+## Yedek
+
+Ayarlar, Her şeyi USB'ye kaydet: VPN'ler, girişler, siteler, kanallar ve ayarlar tek dosyaya yazılır. Yeni imajdan sonra eklentiyi kurup Yedeği geri yükle seçin.
+
+Dosya parolalarınızı ve anahtarlarınızı içerir: kendinize saklayın ve asla yayımlamayın.
 
 ## Testler ve ayrıntılar
 

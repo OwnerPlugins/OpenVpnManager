@@ -32,6 +32,8 @@ Colori dello scudo: verde collegata, giallo in collegamento, rosso errore, grigi
 
 La ricerca comprende /tmp, USB, hard disk, /media/hdd/vpn e /etc/openvpn. BLU: scegli un'altra cartella.
 
+Dal telefono o dal PC: la prima riga della scheda Importa. Inquadra con il telefono il codice sulla TV, o scrivi l'indirizzo nel browser del PC. Scegli i file, incolla utente e password e invia. La pagina funziona solo nella rete di casa e solo mentre la finestra è aperta sulla TV.
+
 OK segna un file, GIALLO li segna tutti, VERDE importa. Se non ne segni nessuno, VERDE importa quello evidenziato.
 
 A WireGuard basta il file .conf: niente nome utente e password, la chiave è già dentro.
@@ -60,15 +62,43 @@ Le liste arrivano dal progetto pubblico gluetun-servers su GitHub e si aggiornan
 
 Puoi scegliere cosa passa da una VPN: tutto, solo alcuni siti, oppure tutto tranne alcuni siti.
 
-BLU sulla VPN, poi Siti che usano questa VPN. VERDE aggiunge un sito, OK sulla prima riga cambia la scelta.
+BLU sulla VPN, poi Siti che usano questa VPN. VERDE aggiunge i siti, OK sulla prima riga cambia la scelta.
 
-Elenchi più lunghi: scrivili in un file di testo, un sito per riga, copialo in /tmp o su USB e premi GIALLO.
+Elenchi più lunghi: scrivili in un file di testo, un sito per riga, e copialo in /tmp o su USB. GIALLO salva il tuo elenco allo stesso modo, per condividerlo.
 
 Con solo alcuni siti, i canali e tutto il resto tengono la piena velocità della tua linea. Se la VPN cade, quei siti si fermano: non usano mai la linea normale.
 
 BLU controlla da dove passa ogni sito. Uno streaming usa spesso più siti: se un video non parte, ne manca uno nell'elenco.
 
 Le app che non usano il DNS del decoder ignorano l'elenco.
+
+## Trova i siti
+
+Un video su internet usa più siti, e di solito se ne conosce solo una parte. Il plugin li trova per te: per 10 minuti si segna ogni sito chiesto dal decoder.
+
+1. Se il video funziona solo con la VPN, prima collegala, per tutto il traffico.
+
+2. BLU sulla VPN, Siti che usano questa VPN, VERDE, Trovali da un video, Sì.
+
+3. Chiudi il plugin e avvia il video adesso. Se era già aperto, chiudilo e riaprilo: i siti vengono chiesti solo all'inizio. Basta mezzo minuto.
+
+4. Torna nella stessa finestra e premi VERDE. In cima ci sono gli ultimi siti chiesti: OK segna quelli giusti, VERDE li aggiunge.
+
+Quali segnare? Il nome del servizio e quelli con parole come video, cdn, live o stream. Esempio, un video di YouTube: youtube.com, googlevideo.com e ytimg.com.
+
+Quali no? Picon, EPG, meteo, aggiornamenti del decoder: sono stati solo chiesti negli stessi minuti.
+
+5. Esci dalla finestra: la VPN si ricollega con il nuovo elenco. Prova il video. Se non parte manca un sito: ripeti la ricerca.
+
+6. Quando funziona, GIALLO salva l'elenco in un file di testo: condividilo, così gli altri non devono cercare.
+
+Non funziona con i canali satellitari e con i film sul disco: non usano internet.
+
+## Canali
+
+Un canale internet può accendere una VPN da solo: apri il canale, poi BLU sulla VPN, Canali che accendono questa VPN, e VERDE.
+
+Puoi scegliere solo quel canale o tutti quelli dello stesso server. Quando lasci il canale la VPN si spegne, oppure torna quella che avevi prima.
 
 ## Impostazioni
 
@@ -82,11 +112,19 @@ Le modifiche ai DNS valgono dalla prossima connessione.
 
 Riavvia lo streaming: quando la VPN si collega o si scollega, il canale internet che stai guardando riparte da solo con il nuovo indirizzo.
 
+Ferma internet se cade la VPN: niente esce sulla linea normale finché la VPN non torna. La rete di casa continua a funzionare. Per riaprire internet: BLU, prima riga, oppure scollega la VPN.
+
 Avvisi sullo schermo: mentre guardi la TV ti avvisa se la VPN cade e quando torna.
 
 Log di debug: scrive tutto quello che fanno il plugin e OpenVPN. Attivalo solo per cercare un problema. Nomi utente e password non vengono mai scritti.
 
 Cartella dei log: dove si salvano log e rapporti. Se il disco non c'è, si usa /tmp.
+
+## Copia di sicurezza
+
+Impostazioni, Salva tutto su USB: VPN, accessi, siti, canali e impostazioni finiscono in un solo file. Dopo una nuova immagine installa il plugin e scegli Rimetti una copia.
+
+Il file contiene le tue password e le tue chiavi: tienilo per te e non pubblicarlo mai.
 
 ## Test e dettagli
 

@@ -1,17 +1,104 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenVpnManager 2.0\n"
+"Project-Id-Version: OpenVpnManager 2.2\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: guide.py:13
+#: channels.py:73 guide.py:87
+msgid "Channels"
+msgstr "القنوات"
+
+#: channels.py:73 guide.py:178 phone.py:255 plugin.py:555 plugin.py:670
+#: plugin.py:738 plugin.py:789 plugin.py:914 plugin.py:959 plugin.py:1151
+#: plugin.py:1226 sites.py:42 sites.py:215 tests.py:223 tests.py:423
+#: tests.py:533
+msgid "Back"
+msgstr "رجوع"
+
+#: channels.py:73 channels.py:127
+msgid "Add the channel"
+msgstr "إضافة القناة"
+
+#: channels.py:75
+msgid ""
+"When you open one of these channels the VPN turns on by itself. When you "
+"leave it, everything goes back as it was."
+msgstr ""
+"عند فتح إحدى هذه القنوات يعمل VPN من تلقاء نفسه. وعند مغادرتها يعود كل شيء "
+"كما كان."
+
+#: channels.py:77
+msgid "If the VPN was already on before the channel, it stays on."
+msgstr "إذا كان VPN يعمل قبل القناة فإنه يبقى يعمل."
+
+#: channels.py:77
+msgid "Only for internet channels: satellite does not need a VPN."
+msgstr "لقنوات الإنترنت فقط: القمر الصناعي لا يحتاج إلى VPN."
+
+#: channels.py:102
+msgid "all its channels"
+msgstr "كل قنواته"
+
+#: channels.py:102 channels.py:136
+msgid "channel"
+msgstr "قناة"
+
+#: channels.py:105
+msgid "VPN on"
+msgstr "VPN يعمل"
+
+#: channels.py:105 plugin.py:68
+msgid "Connecting..."
+msgstr "جار الاتصال..."
+
+#: channels.py:106
+msgid "VPN off"
+msgstr "VPN متوقف"
+
+#: channels.py:112
+msgid "You are watching this channel with the VPN on."
+msgstr "تشاهد هذه القناة و VPN يعمل."
+
+#: channels.py:115
+msgid "OK on a row removes it."
+msgstr "OK على سطر يزيله."
+
+#: channels.py:116
+msgid "Open the internet channel, come back here and press GREEN."
+msgstr "افتح قناة الإنترنت وارجع إلى هنا واضغط الأخضر."
+
+#: channels.py:122
+msgid "The channel you are watching is not an internet channel."
+msgstr "القناة التي تشاهدها ليست قناة إنترنت."
+
+#: channels.py:124
+#, python-format
+msgid "This channel: %s"
+msgstr "هذه القناة: %s"
+
+#: channels.py:126
+#, python-format
+msgid "All the channels of %s"
+msgstr "كل قنوات %s"
+
+#: channels.py:144
+#, python-format
+msgid "Added: %s"
+msgstr "أُضيف: %s"
+
+#: channels.py:156 sites.py:91
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "إزالة %s من القائمة؟"
+
+#: guide.py:14
 msgid "Getting started"
 msgstr "البداية"
 
-#: guide.py:14
+#: guide.py:15
 msgid ""
 "A VPN sends the internet traffic of this box through an encrypted tunnel to "
 "the server you choose. OpenVpnManager works with OpenVPN (.ovpn or .conf) "
@@ -22,7 +109,7 @@ msgstr ""
 "يعمل OpenVpnManager مع إعدادات OpenVPN (.ovpn أو .conf) و WireGuard (.conf)،"
 " وهي الملفات التي يعطيها مزود VPN أو الراوتر."
 
-#: guide.py:17
+#: guide.py:18
 msgid ""
 "1. Copy your files to /tmp or to a USB stick: .ovpn with its certificates, "
 "WireGuard .conf, or the zip of the provider."
@@ -30,7 +117,7 @@ msgstr ""
 "1. انسخ ملفاتك إلى /tmp أو إلى ذاكرة USB: ملف .ovpn مع شهاداته، أو .conf "
 "الخاص بـ WireGuard، أو ملف zip من المزود."
 
-#: guide.py:19
+#: guide.py:20
 msgid ""
 "2. Open the Import card (key 2, or CH+): the files are found by themselves. "
 "Mark the ones you want and press GREEN."
@@ -38,7 +125,7 @@ msgstr ""
 "2. افتح بطاقة استيراد (الزر 2 أو CH+): تظهر الملفات تلقائياً. حدد ما تريد "
 "واضغط الأخضر."
 
-#: guide.py:21
+#: guide.py:22
 msgid ""
 "3. If asked, type the username and password. With many providers they are "
 "NOT those of the website: look for \"OpenVPN\" or \"manual setup\" in your "
@@ -47,16 +134,16 @@ msgstr ""
 "3. عند الطلب اكتب اسم المستخدم وكلمة المرور. لدى كثير من المزودين ليست هي "
 "بيانات الموقع: ابحث في حسابك عن \"OpenVPN\" أو \"الإعداد اليدوي\"."
 
-#: guide.py:23
+#: guide.py:24
 msgid ""
 "4. Choose the VPN and press OK. When the shield is green you are connected."
 msgstr "4. اختر VPN واضغط OK. عندما يكون الدرع أخضر فأنت متصل."
 
-#: guide.py:25
+#: guide.py:26
 msgid "Main screen"
 msgstr "الشاشة الرئيسية"
 
-#: guide.py:26
+#: guide.py:27
 msgid ""
 "Left: your VPNs. Right: the connection, with the address the internet sees "
 "and its country."
@@ -64,7 +151,7 @@ msgstr ""
 "اليسار: اتصالات VPN لديك. اليمين: حالة الاتصال مع العنوان الذي يراه الإنترنت"
 " وبلده."
 
-#: guide.py:27
+#: guide.py:28
 msgid ""
 "OK / GREEN: connect or disconnect the highlighted VPN. If another one is "
 "active it is closed first."
@@ -72,7 +159,7 @@ msgstr ""
 "OK / الأخضر: توصيل أو قطع VPN المحدد. إذا كان هناك اتصال آخر نشط فسيغلق "
 "أولا."
 
-#: guide.py:28
+#: guide.py:29
 msgid ""
 "The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, "
 "Settings."
@@ -80,7 +167,7 @@ msgstr ""
 "البطاقات في الأعلى: CH+ / CH- أو الأزرار 1 - 4. شبكات VPN الخاصة بي، "
 "استيراد، الاختبارات، الإعدادات."
 
-#: guide.py:29
+#: guide.py:30
 msgid ""
 "YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
 "delete the highlighted VPN, logs."
@@ -88,25 +175,25 @@ msgstr ""
 "الأصفر: قياس ping للخوادم. الأزرق: خوادم أخرى، المواقع، الدخول، إعادة تسمية "
 "وحذف VPN المحدد، السجلات."
 
-#: guide.py:30
+#: guide.py:31
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: يغلق هذه النافذة ويبقى VPN متصلا."
 
-#: guide.py:31 plugin.py:978
+#: guide.py:32 plugin.py:1019
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: الإصدار والتحديثات وكيفية دعم المشروع."
 
-#: guide.py:32
+#: guide.py:33
 msgid ""
 "Colours of the shield: green connected, yellow connecting, red error, grey "
 "off."
 msgstr "ألوان الدرع: أخضر متصل، أصفر جار الاتصال، أحمر خطأ، رمادي متوقف."
 
-#: guide.py:34
+#: guide.py:35
 msgid "Importing"
 msgstr "استيراد الملفات"
 
-#: guide.py:35
+#: guide.py:36
 msgid ""
 "The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. "
 "BLUE: choose another folder."
@@ -114,7 +201,19 @@ msgstr ""
 "يشمل البحث /tmp وUSB والقرص الصلب و/media/hdd/vpn و/etc/openvpn. الأزرق: "
 "اختيار مجلد آخر."
 
-#: guide.py:36
+#: guide.py:37
+msgid ""
+"From the phone or the PC: the first row of the Import card. Scan the code on"
+" TV with the phone, or write the address in the browser of the PC. Choose "
+"the files, paste username and password and send. The page works only in your"
+" home network and only while its window is open on TV."
+msgstr ""
+"من الهاتف أو الحاسوب: السطر الأول من تبويب استيراد. امسح بالهاتف الرمز على "
+"التلفاز أو اكتب العنوان في متصفح الحاسوب. اختر الملفات والصق اسم المستخدم "
+"وكلمة المرور ثم أرسل. تعمل الصفحة في شبكة منزلك فقط وما دامت نافذتها مفتوحة "
+"على التلفاز."
+
+#: guide.py:40
 msgid ""
 "OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, "
 "GREEN imports the highlighted one."
@@ -122,7 +221,7 @@ msgstr ""
 "OK يحدد ملفا، الأصفر يحدد الكل، الأخضر يستورد. إذا لم تحدد شيئا فالأخضر "
 "يستورد الملف المظلل."
 
-#: guide.py:38
+#: guide.py:42
 msgid ""
 "WireGuard needs only its .conf file: no username and password, the key is "
 "inside."
@@ -130,14 +229,14 @@ msgstr ""
 "يحتاج WireGuard إلى ملف .conf فقط: بلا اسم مستخدم ولا كلمة مرور، فالمفتاح "
 "بداخله."
 
-#: guide.py:39
+#: guide.py:43
 msgid ""
 "Certificates and keys must be in the same folder as the .ovpn file, or in "
 "the same zip."
 msgstr ""
 "يجب أن تكون الشهادات والمفاتيح في نفس مجلد ملف .ovpn أو في نفس ملف zip."
 
-#: guide.py:40
+#: guide.py:44
 msgid ""
 "To import the login too, add a text file named pass.file: username on the "
 "first line, password on the second."
@@ -145,7 +244,7 @@ msgstr ""
 "لاستيراد بيانات الدخول أيضا أضف ملفا نصيا باسم pass.file: اسم المستخدم في "
 "السطر الأول وكلمة المرور في الثاني."
 
-#: guide.py:42
+#: guide.py:46
 msgid ""
 "Everything is copied inside the box, readable by the system only: then you "
 "can remove the USB stick and delete the originals."
@@ -153,7 +252,7 @@ msgstr ""
 "ينسخ كل شيء داخل الجهاز ولا يقرؤه إلا النظام: بعدها يمكنك إزالة ذاكرة USB "
 "وحذف الملفات الأصلية."
 
-#: guide.py:44
+#: guide.py:48
 msgid ""
 "For your safety, commands inside the configurations are removed: a file from"
 " the internet cannot run programs on the box."
@@ -161,18 +260,18 @@ msgstr ""
 "لأمانك تزال الأوامر الموجودة داخل الإعدادات: لا يمكن لملف من الإنترنت تشغيل "
 "برامج على الجهاز."
 
-#: guide.py:47
+#: guide.py:51
 msgid "Other servers"
 msgstr "خوادم أخرى"
 
-#: guide.py:48
+#: guide.py:52
 msgid ""
 "A file of the provider is good for one server. To have others: BLUE on the "
 "VPN, then Choose another server."
 msgstr ""
 "ملف المزود صالح لخادم واحد. لإضافة غيره: الأزرق على VPN ثم اختيار خادم آخر."
 
-#: guide.py:49
+#: guide.py:53
 msgid ""
 "Choose the country, then the server: the fastest is on top. A new VPN is "
 "added, with the same login or key, and the old one stays."
@@ -180,7 +279,7 @@ msgstr ""
 "اختر البلد ثم الخادم: الأسرع في الأعلى. يُضاف VPN جديد بنفس الدخول أو "
 "المفتاح ويبقى القديم."
 
-#: guide.py:51
+#: guide.py:55
 msgid ""
 "It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For "
 "the others, download another file from the website and import it."
@@ -188,14 +287,14 @@ msgstr ""
 "يعمل مع CyberGhost و Proton و NordVPN و Surfshark و Mullvad و IVPN. لغيرها "
 "نزّل ملفاً آخر من الموقع واستورده."
 
-#: guide.py:53
+#: guide.py:57
 msgid ""
 "With a free Proton account only the free servers are shown: its key does not"
 " open the others."
 msgstr ""
 "مع حساب Proton المجاني تظهر الخوادم المجانية فقط: مفتاحه لا يفتح غيرها."
 
-#: guide.py:54
+#: guide.py:58
 msgid ""
 "The lists come from the public project gluetun-servers on GitHub and are "
 "updated once a week."
@@ -203,11 +302,11 @@ msgstr ""
 "تأتي القوائم من المشروع العام gluetun-servers على GitHub وتُحدّث مرة في "
 "الأسبوع."
 
-#: guide.py:56 sites.py:42
+#: guide.py:60 sites.py:42
 msgid "Sites"
 msgstr "المواقع"
 
-#: guide.py:57
+#: guide.py:61
 msgid ""
 "You can choose what goes through a VPN: everything, only some sites, or "
 "everything except some sites."
@@ -215,23 +314,23 @@ msgstr ""
 "يمكنك اختيار ما يمر عبر VPN: كل شيء، أو بعض المواقع فقط، أو كل شيء ما عدا "
 "بعض المواقع."
 
-#: guide.py:58
+#: guide.py:62
 msgid ""
-"BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the "
-"first row changes the choice."
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds the sites, OK on "
+"the first row changes the choice."
 msgstr ""
-"الأزرق على VPN ثم المواقع التي تستخدم هذا VPN. الأخضر يضيف موقعاً، و OK على "
-"السطر الأول يغيّر الاختيار."
+"الأزرق على VPN ثم المواقع التي تستخدم هذا VPN. الأخضر يضيف المواقع، و OK على"
+" السطر الأول يغيّر الاختيار."
 
-#: guide.py:59
+#: guide.py:63
 msgid ""
-"Longer lists: write them in a text file, one site per line, copy it to /tmp "
-"or USB and press YELLOW."
+"Longer lists: write them in a text file, one site per line, and copy it to "
+"/tmp or USB. YELLOW saves your list in the same way, to share it."
 msgstr ""
-"للقوائم الطويلة: اكتبها في ملف نصي، موقع في كل سطر، وانسخه إلى /tmp أو USB "
-"ثم اضغط الأصفر."
+"للقوائم الطويلة: اكتبها في ملف نصي، موقع في كل سطر، وانسخه إلى /tmp أو USB. "
+"الأصفر يحفظ قائمتك بالطريقة نفسها لمشاركتها."
 
-#: guide.py:60
+#: guide.py:65
 msgid ""
 "With only some sites, channels and everything else keep the full speed of "
 "your line. If the VPN drops, those sites stop: they never use your normal "
@@ -240,7 +339,7 @@ msgstr ""
 "مع بعض المواقع فقط تحتفظ القنوات وكل ما عداها بسرعة الخط الكاملة. إذا انقطع "
 "VPN تتوقف تلك المواقع: لا تستخدم الخط العادي أبداً."
 
-#: guide.py:62
+#: guide.py:67
 msgid ""
 "BLUE checks which way each site takes. A streaming service often uses "
 "several sites: if a video does not start, one is missing from the list."
@@ -248,21 +347,121 @@ msgstr ""
 "الأزرق يفحص طريق كل موقع. خدمات البث تستخدم غالباً عدة مواقع: إذا لم يبدأ "
 "الفيديو فهناك موقع ناقص في القائمة."
 
-#: guide.py:64
+#: guide.py:69
 msgid "Apps that do not use the DNS of the box ignore the list."
 msgstr "التطبيقات التي لا تستخدم DNS الجهاز تتجاهل القائمة."
 
-#: guide.py:66 plugin.py:117
+#: guide.py:71
+msgid "Find the sites"
+msgstr "العثور على المواقع"
+
+#: guide.py:72
+#, python-format
+msgid ""
+"A video on the internet uses several sites, and only a part of their names "
+"is known. The plugin finds them for you: for %d minutes it writes down every"
+" site asked by the box."
+msgstr ""
+"يستخدم الفيديو على الإنترنت عدة مواقع، وعادة لا نعرف إلا بعضها. الإضافة "
+"تجدها لك: لمدة %d دقائق تسجل كل موقع يطلبه الجهاز."
+
+#: guide.py:74
+msgid ""
+"1. If the video only works with the VPN, connect it first, for all the "
+"traffic."
+msgstr "1. إذا كان الفيديو لا يعمل إلا مع VPN فاتصل به أولاً لكل الحركة."
+
+#: guide.py:75
+msgid ""
+"2. BLUE on the VPN, Sites that use this VPN, GREEN, Find them from a video, "
+"Yes."
+msgstr ""
+"2. الأزرق على VPN، المواقع التي تستخدم هذا VPN، الأخضر، العثور عليها من "
+"فيديو، نعم."
+
+#: guide.py:76
+msgid ""
+"3. Close the plugin and start the video now. If it was already open, close "
+"it and open it again: the sites are asked only at the start. Half a minute "
+"is enough."
+msgstr ""
+"3. أغلق الإضافة وشغّل الفيديو الآن. إذا كان مفتوحاً فأغلقه وافتحه من جديد: "
+"تُطلب المواقع في البداية فقط. تكفي نصف دقيقة."
+
+#: guide.py:78
+msgid ""
+"4. Go back to the same window and press GREEN. The last sites asked are on "
+"top: OK marks the right ones, GREEN adds them."
+msgstr ""
+"4. ارجع إلى النافذة نفسها واضغط الأخضر. آخر المواقع في الأعلى: OK يحدد "
+"الصحيحة والأخضر يضيفها."
+
+#: guide.py:79
+msgid ""
+"Which ones? The name of the service, and those with words like video, cdn, "
+"live or stream. Example, a YouTube video: youtube.com, googlevideo.com and "
+"ytimg.com."
+msgstr ""
+"أيها؟ اسم الخدمة وما فيه كلمات مثل video أو cdn أو live أو stream. مثال، "
+"فيديو YouTube: youtube.com و googlevideo.com و ytimg.com."
+
+#: guide.py:81
+msgid ""
+"Which ones not? Picons, EPG, weather, updates of the box: they were only "
+"asked in the same minutes."
+msgstr ""
+"أيها لا؟ الشعارات و EPG والطقس وتحديثات الجهاز: طُلبت في الدقائق نفسها فقط."
+
+#: guide.py:82
+msgid ""
+"5. Leave the window: the VPN connects again with the new list. Try the "
+"video. If it does not start one site is missing: do the search again."
+msgstr ""
+"5. غادر النافذة: يعيد VPN الاتصال بالقائمة الجديدة. جرّب الفيديو. إذا لم "
+"يبدأ فهناك موقع ناقص: أعد البحث."
+
+#: guide.py:84
+msgid ""
+"6. When it works, YELLOW saves the list in a text file: share it, so the "
+"others do not have to search."
+msgstr ""
+"6. عندما ينجح يحفظ الأصفر القائمة في ملف نصي: شاركها حتى لا يضطر الآخرون إلى"
+" البحث."
+
+#: guide.py:85
+msgid ""
+"It does not work with satellite channels and with films on the disk: they do"
+" not use the internet."
+msgstr ""
+"لا يعمل مع القنوات الفضائية والأفلام على القرص: فهي لا تستخدم الإنترنت."
+
+#: guide.py:88
+msgid ""
+"An internet channel can turn a VPN on by itself: open the channel, then BLUE"
+" on the VPN, Channels that turn on this VPN, and GREEN."
+msgstr ""
+"يمكن لقناة إنترنت أن تشغّل VPN وحدها: افتح القناة، ثم الأزرق على VPN، "
+"القنوات التي تشغّل هذا VPN، ثم الأخضر."
+
+#: guide.py:90
+msgid ""
+"You can choose only that channel or all those of the same server. When you "
+"leave the channel, the VPN goes off or the one you had before comes back."
+msgstr ""
+"يمكنك اختيار تلك القناة فقط أو كل قنوات الخادم نفسه. عند المغادرة يتوقف VPN "
+"أو يعود السابق."
+
+#: guide.py:93 plugin.py:120
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: guide.py:67 plugin.py:947
+#: guide.py:94 plugin.py:975
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
 msgstr "الاتصال عند التشغيل: عند تشغيل الجهاز يتصل آخر VPN مستخدم تلقائيا."
 
-#: guide.py:68 plugin.py:949
+#: guide.py:95 plugin.py:977
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -272,7 +471,7 @@ msgstr ""
 " تكتبهما. \"بدون تغيير\" يبقي خوادم شبكتك، ويمكن لمزود الإنترنت رؤية المواقع"
 " التي تفتحها."
 
-#: guide.py:70 plugin.py:964
+#: guide.py:97 plugin.py:999
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -280,11 +479,11 @@ msgstr ""
 "إظهار العنوان العام: يسأل ipinfo.io (أو ip-api.com) عن العنوان الذي يراه "
 "الإنترنت. أوقفه إذا كنت لا تريد هذا الطلب."
 
-#: guide.py:72 plugin.py:953
+#: guide.py:99 plugin.py:981
 msgid "Changes to the DNS apply from the next connection."
 msgstr "تسري تغييرات DNS من الاتصال التالي."
 
-#: guide.py:73 plugin.py:956
+#: guide.py:100 plugin.py:984
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -292,14 +491,23 @@ msgstr ""
 "إعادة تشغيل البث: عند اتصال VPN أو انقطاعه تبدأ قناة الإنترنت التي تشاهدها "
 "من جديد تلقائيا بالعنوان الجديد."
 
-#: guide.py:75 plugin.py:959
+#: guide.py:102
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line "
+"until the VPN comes back. The home network keeps working. To open the "
+"internet again: BLUE, first row, or disconnect the VPN."
+msgstr ""
+"إيقاف الإنترنت إذا انقطع VPN: لا يخرج شيء عبر خطك العادي حتى يعود VPN. تبقى "
+"شبكة المنزل تعمل. لفتح الإنترنت من جديد: الأزرق ثم السطر الأول، أو افصل VPN."
+
+#: guide.py:104 plugin.py:994
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
 msgstr ""
 "تنبيهات على الشاشة: أثناء مشاهدة التلفاز تخبرك إذا انقطع VPN ومتى يعود."
 
-#: guide.py:76 plugin.py:970
+#: guide.py:105 plugin.py:1011
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -307,7 +515,7 @@ msgstr ""
 "سجل التصحيح: يكتب كل ما تفعله الإضافة وOpenVPN. فعله فقط للبحث عن مشكلة. لا "
 "تكتب أسماء المستخدمين وكلمات المرور أبدا."
 
-#: guide.py:78 plugin.py:973
+#: guide.py:107 plugin.py:1014
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -315,11 +523,30 @@ msgstr ""
 "مجلد السجلات: مكان حفظ السجلات والتقارير. إذا كان القرص غير موجود يستخدم "
 "/tmp."
 
-#: guide.py:80
+#: guide.py:109
+msgid "Backup"
+msgstr "نسخة احتياطية"
+
+#: guide.py:110
+msgid ""
+"Settings, Save everything on USB: VPNs, logins, sites, channels and settings"
+" go in one file. After a new image, install the plugin and choose Put a "
+"backup back."
+msgstr ""
+"الإعدادات، حفظ كل شيء على USB: تُحفظ شبكات VPN والدخول والمواقع والقنوات "
+"والإعدادات في ملف واحد. بعد صورة جديدة ثبّت الإضافة واختر استعادة نسخة."
+
+#: guide.py:112
+msgid ""
+"The file contains your passwords and keys: keep it for yourself and never "
+"publish it."
+msgstr "يحتوي الملف على كلمات مرورك ومفاتيحك: احتفظ به لنفسك ولا تنشره أبداً."
+
+#: guide.py:114
 msgid "Tests and details"
 msgstr "الاختبارات والتفاصيل"
 
-#: guide.py:81 plugin.py:671
+#: guide.py:115 plugin.py:686
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -327,7 +554,7 @@ msgstr ""
 "اختبار السرعة: الأخضر يقيس التنزيل والرفع وping. الأزرق يقارن الخط بدون VPN "
 "ومعه ثم يعيد كل شيء كما كان."
 
-#: guide.py:83 plugin.py:674
+#: guide.py:117 plugin.py:689
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -335,7 +562,7 @@ msgstr ""
 "تفاصيل الاتصال: العنوان العام والمحلي والنفق والتشفير والشهادات وDNS وحركة "
 "البيانات، تحدث كل 2 ثانية."
 
-#: guide.py:85 plugin.py:677
+#: guide.py:119 plugin.py:692
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -344,7 +571,7 @@ msgstr ""
 "اختبار الخصوصية: يفحص العنوان الذي تراه المواقع ومسار الحركة وخوادم DNS "
 "وIPv6. نفذه أول مرة بدون VPN: هكذا تتعلم الإضافة التعرف على مزودك."
 
-#: guide.py:87 plugin.py:680
+#: guide.py:121 plugin.py:695
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -352,11 +579,11 @@ msgstr ""
 "Ping: يقاس عند الإمكان بحزمة OpenVPN حقيقية. غياب الرقم يعني أن الخادم لا "
 "يستجيب للاختبارات لكنه قد يعمل."
 
-#: guide.py:90
+#: guide.py:124
 msgid "Problems"
 msgstr "المشاكل"
 
-#: guide.py:91
+#: guide.py:125
 msgid ""
 "Login rejected: check username and password (BLUE), capital letters "
 "included, and that the subscription is active."
@@ -364,13 +591,13 @@ msgstr ""
 "رُفض الدخول: تحقق من اسم المستخدم وكلمة المرور (الأزرق) مع الأحرف الكبيرة، "
 "ومن أن الاشتراك فعّال."
 
-#: guide.py:93
+#: guide.py:127
 msgid ""
 "Server not reachable: try another server, or a TCP configuration instead of "
 "UDP."
 msgstr "الخادم غير متاح: جرب خادما آخر أو إعداد TCP بدلا من UDP."
 
-#: guide.py:94
+#: guide.py:128
 msgid ""
 "WireGuard does not answer: the key may have expired or the server may have "
 "changed. Download a new file from your provider. Some networks block it: try"
@@ -379,7 +606,7 @@ msgstr ""
 "لا يجيب WireGuard: ربما انتهى المفتاح أو تغير الخادم. نزّل ملفاً جديداً من "
 "المزود. بعض الشبكات تحجبه: جرّب OpenVPN مع TCP."
 
-#: guide.py:96
+#: guide.py:130
 msgid ""
 "Server name not found: the box has no internet or its DNS does not answer. "
 "Disconnect and check the network."
@@ -387,7 +614,7 @@ msgstr ""
 "لم يعثر على اسم الخادم: لا يوجد إنترنت في الجهاز أو أن DNS لا يستجيب. اقطع "
 "الاتصال وتحقق من الشبكة."
 
-#: guide.py:98
+#: guide.py:132
 msgid ""
 "Certificate not valid: check the date and time of the box, then download the"
 " files again from the provider."
@@ -395,13 +622,13 @@ msgstr ""
 "الشهادة غير صالحة: تحقق من تاريخ ووقت الجهاز ثم نزل الملفات من المزود مرة "
 "أخرى."
 
-#: guide.py:100
+#: guide.py:134
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
 msgstr "متصل لكنه بطيء: اختر خادما أقرب. التشفير ثقيل على الأجهزة القديمة."
 
-#: guide.py:101
+#: guide.py:135
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
@@ -409,7 +636,7 @@ msgstr ""
 "القنوات أو البطاقات لا تعمل مع VPN: قد يحظر مزود الخدمة عناوين VPN. اقطع "
 "الاتصال وحاول مجددا."
 
-#: guide.py:103
+#: guide.py:137
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
@@ -417,115 +644,221 @@ msgstr ""
 "الاختبارات > السجلات والتقرير: الأزرق يجهّز ملفاً بلا عناوين ولا أسماء لطلب "
 "المساعدة في المنتدى."
 
-#: guide.py:144 plugin.py:189 plugin.py:979
+#: guide.py:178 plugin.py:192 plugin.py:1020
 msgid "Guide"
 msgstr "الدليل"
 
-#: guide.py:144 plugin.py:540 plugin.py:655 plugin.py:723 plugin.py:774
-#: plugin.py:886 plugin.py:931 plugin.py:1060 plugin.py:1135 sites.py:42
-#: tests.py:223 tests.py:423 tests.py:533
-msgid "Back"
-msgstr "رجوع"
-
-#: guide.py:145
+#: guide.py:179
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "أعلى / أسفل: الموضوع   يسار / يمين: تمرير"
 
-#: plugin.py:65 tests.py:507
+#: phone.py:127 phone.py:141 phone.py:147
+msgid "The file is not valid."
+msgstr "الملف غير صالح."
+
+#: phone.py:131
+msgid "Wrong code: look at the one on TV."
+msgstr "رمز خاطئ: انظر إلى الرمز على التلفاز."
+
+#: phone.py:152
+msgid "No VPN found in these files."
+msgstr "لا يوجد VPN في هذه الملفات."
+
+#: phone.py:198
+msgid "Import a VPN"
+msgstr "استيراد VPN"
+
+#: phone.py:198
+msgid "1. Choose the files"
+msgstr "1. اختر الملفات"
+
+#: phone.py:199
+msgid ""
+".ovpn with its certificates, WireGuard .conf, or the zip of the provider"
+msgstr "ملف .ovpn مع شهاداته أو .conf من WireGuard أو ملف zip من المزود"
+
+#: phone.py:200
+msgid "2. Username and password"
+msgstr "2. اسم المستخدم وكلمة المرور"
+
+#: phone.py:200
+msgid ""
+"Only for OpenVPN, if your provider asks for them. Often they are not those "
+"of the website."
+msgstr "لـ OpenVPN فقط إذا طلبها المزود. غالباً ليست بيانات الموقع."
+
+#: phone.py:202
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: phone.py:202
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: phone.py:202
+msgid "Code shown on TV"
+msgstr "الرمز على التلفاز"
+
+#: phone.py:202
+msgid "Send to the box"
+msgstr "إرسال إلى الجهاز"
+
+#: phone.py:203 plugin.py:360 plugin.py:387 plugin.py:512 plugin.py:564
+#: plugin.py:870 plugin.py:1089 plugin.py:1103 plugin.py:1242 plugin.py:1257
+#: sites.py:127 sites.py:172 sites.py:192 tests.py:313 tests.py:548
+msgid "Please wait..."
+msgstr "يرجى الانتظار..."
+
+#: phone.py:203 phone.py:295
+msgid "Imported:"
+msgstr "تم استيراد:"
+
+#: phone.py:203
+msgid "Done. Now choose the VPN on TV and press OK."
+msgstr "تم. اختر الآن VPN على التلفاز واضغط OK."
+
+#: phone.py:204
+msgid "Username and password are still missing for:"
+msgstr "ما زال اسم المستخدم وكلمة المرور ناقصين لـ:"
+
+#: phone.py:204
+msgid "First choose a file."
+msgstr "اختر ملفاً أولاً."
+
+#: phone.py:205
+msgid "The box does not answer: open the window on TV again."
+msgstr "الجهاز لا يجيب: افتح النافذة على التلفاز من جديد."
+
+#: phone.py:206
+msgid "Use this page only in your home network."
+msgstr "استخدم هذه الصفحة في شبكة منزلك فقط."
+
+#: phone.py:255 plugin.py:828
+msgid "From the phone or the PC"
+msgstr "من الهاتف أو الحاسوب"
+
+#: phone.py:258
+msgid "Phone: scan the code with the camera."
+msgstr "الهاتف: امسح الرمز بالكاميرا."
+
+#: phone.py:258
+msgid "PC: write in the browser the address below, then the code."
+msgstr "الحاسوب: اكتب في المتصفح العنوان أدناه ثم الرمز."
+
+#: phone.py:259
+msgid "Choose the files, paste username and password, and send."
+msgstr "اختر الملفات والصق اسم المستخدم وكلمة المرور ثم أرسل."
+
+#: phone.py:276
+#, python-format
+msgid "Code: %s"
+msgstr "الرمز: %s"
+
+#: phone.py:289
+msgid "Too many wrong codes: the page is closed."
+msgstr "رموز خاطئة كثيرة: أُغلقت الصفحة."
+
+#: phone.py:290
+msgid "The time is over: open this window again."
+msgstr "انتهى الوقت: افتح هذه النافذة من جديد."
+
+#: phone.py:296
+msgid ""
+"The page is open only while you see this window, and only in your home "
+"network."
+msgstr "الصفحة مفتوحة فقط ما دمت ترى هذه النافذة، وفي شبكة منزلك فقط."
+
+#: plugin.py:68 tests.py:507
 msgid "Connected"
 msgstr "متصل"
 
-#: plugin.py:65
-msgid "Connecting..."
-msgstr "جار الاتصال..."
-
-#: plugin.py:65
+#: plugin.py:68
 msgid "Trying again..."
 msgstr "محاولة جديدة..."
 
-#: plugin.py:66
+#: plugin.py:69
 msgid "Not connected: error"
 msgstr "غير متصل: خطأ"
 
-#: plugin.py:66
+#: plugin.py:69
 msgid "Not connected"
 msgstr "غير متصل"
 
-#: plugin.py:74
+#: plugin.py:77
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr "رفض الخادم الدخول: تحقق من اسم المستخدم وكلمة المرور (الأزرق)."
 
-#: plugin.py:75
+#: plugin.py:78
 msgid "Server name not found: check the internet connection of the box."
 msgstr "لم يعثر على اسم الخادم: تحقق من اتصال الجهاز بالإنترنت."
 
-#: plugin.py:76
+#: plugin.py:79
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr "الخادم لا يستجيب. جرب خادما آخر أو إعداد TCP."
 
-#: plugin.py:77
+#: plugin.py:80
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
 msgstr "الشهادة غير صالحة: تحقق من تاريخ ووقت الجهاز أو نزل الملفات مرة أخرى."
 
-#: plugin.py:78
+#: plugin.py:81
 msgid "The password of the private key is wrong."
 msgstr "كلمة مرور المفتاح الخاص غير صحيحة."
 
-#: plugin.py:79
+#: plugin.py:82
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr "برنامج تشغيل الشبكة \"tun\" مفقود: ثبت الحزمة kernel-module-tun."
 
-#: plugin.py:80
+#: plugin.py:83
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr "يستخدم الخادم تشفيرا لا يدعمه إصدار OpenVPN هذا."
 
-#: plugin.py:81
+#: plugin.py:84
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "لا يقبل OpenVPN خيارا في هذا الإعداد:"
 
-#: plugin.py:82 plugin.py:392
+#: plugin.py:85 plugin.py:399
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN غير مثبت على هذا الجهاز."
 
-#: plugin.py:83
+#: plugin.py:86
 msgid "Missing files, put them next to the configuration:"
 msgstr "ملفات مفقودة، ضعها بجانب ملف الإعداد:"
 
-#: plugin.py:84
+#: plugin.py:87
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
 msgstr "لا يجيب خادم WireGuard: ربما انتهى المفتاح أو أن الشبكة تحجبه."
 
-#: plugin.py:85
+#: plugin.py:88
 msgid "WireGuard cannot start on this box:"
 msgstr "لا يمكن تشغيل WireGuard على هذا الجهاز:"
 
-#: plugin.py:86
+#: plugin.py:89 sites.py:177
 msgid "The list of sites cannot work on this box:"
 msgstr "لا يمكن لقائمة المواقع أن تعمل على هذا الجهاز:"
 
-#: plugin.py:87
+#: plugin.py:90
 msgid "The box is not connected to the network."
 msgstr "الجهاز غير متصل بالشبكة."
 
-#: plugin.py:88
+#: plugin.py:91
 msgid "The configuration is damaged or incomplete:"
 msgstr "ملف الإعداد تالف أو غير مكتمل:"
 
-#: plugin.py:89
+#: plugin.py:92
 msgid "This name already exists:"
 msgstr "هذا الاسم موجود مسبقا:"
 
-#: plugin.py:92
+#: plugin.py:95
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "توقف VPN: راجع سجل الاتصال (الأزرق)."
 
-#: plugin.py:100 sites.py:93 sites.py:127 ui.py:244
+#: plugin.py:103 sites.py:99 sites.py:178 ui.py:244
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -534,156 +867,160 @@ msgstr ""
 "خطأ غير متوقع:\n"
 "%s"
 
-#: plugin.py:116
+#: plugin.py:119
 msgid "My VPNs"
 msgstr "شبكات VPN الخاصة بي"
 
-#: plugin.py:116 plugin.py:679
+#: plugin.py:119 plugin.py:694
 #, python-format
 msgid "Ready: %d"
 msgstr "جاهز: %d"
 
-#: plugin.py:116 plugin.py:347 plugin.py:774
+#: plugin.py:119 plugin.py:350 plugin.py:789
 msgid "Import"
 msgstr "استيراد"
 
-#: plugin.py:117
+#: plugin.py:120
 msgid "Tests"
 msgstr "الاختبارات"
 
-#: plugin.py:117 plugin.py:670 tests.py:223
+#: plugin.py:120 plugin.py:685 tests.py:223
 msgid "Speed test"
 msgstr "اختبار السرعة"
 
-#: plugin.py:117 plugin.py:968
+#: plugin.py:120 plugin.py:1009
 msgid "LOG"
 msgstr "السجل"
 
-#: plugin.py:126 tests.py:389
+#: plugin.py:129 tests.py:389
 msgid "does not answer"
 msgstr "لا يستجيب"
 
-#: plugin.py:138
+#: plugin.py:141
 msgid "Password of the VPN"
 msgstr "كلمة مرور VPN"
 
-#: plugin.py:144
+#: plugin.py:147
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "اسم مستخدم VPN (ليس دائما اسم الموقع)"
 
-#: plugin.py:152
+#: plugin.py:155
 msgid "Password of the private key"
 msgstr "كلمة مرور المفتاح الخاص"
 
-#: plugin.py:185
+#: plugin.py:188
 msgid "Exit"
 msgstr "خروج"
 
-#: plugin.py:185
+#: plugin.py:188
 msgid "Edit"
 msgstr "تعديل"
 
-#: plugin.py:195
+#: plugin.py:198
 msgid "SELECTED VPN"
 msgstr "VPN المحدد"
 
-#: plugin.py:312
+#: plugin.py:315
 msgid "Import your first VPN"
 msgstr "استورد أول VPN لديك"
 
-#: plugin.py:313
-msgid "Copy the .ovpn or .conf files to /tmp or USB, then press OK"
-msgstr "انسخ ملفات .ovpn أو .conf إلى /tmp أو USB ثم اضغط OK"
+#: plugin.py:316
+msgid "From the phone, the PC, /tmp or USB: press OK"
+msgstr "من الهاتف أو الحاسوب أو /tmp أو USB: اضغط OK"
 
-#: plugin.py:321
+#: plugin.py:324
 msgid "The traffic goes through your normal line"
 msgstr "تمر الحركة عبر خطك العادي"
 
-#: plugin.py:330 plugin.py:673 tests.py:486
+#: plugin.py:333 plugin.py:688 tests.py:486
 msgid "Public address"
 msgstr "العنوان العام"
 
-#: plugin.py:330 tests.py:232 tests.py:487
+#: plugin.py:333 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "المكان"
 
-#: plugin.py:331 tests.py:488
+#: plugin.py:334 tests.py:488
 msgid "Provider"
 msgstr "المزود"
 
-#: plugin.py:331 tests.py:490
+#: plugin.py:334 tests.py:490
 msgid "Local address"
 msgstr "العنوان المحلي"
 
-#: plugin.py:332
+#: plugin.py:335
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:334 tests.py:475
+#: plugin.py:337 tests.py:475
 msgid "VPN address"
 msgstr "عنوان VPN"
 
-#: plugin.py:334 tests.py:472
+#: plugin.py:337 tests.py:472
 msgid "Connected for"
 msgstr "مدة الاتصال"
 
-#: plugin.py:335 tests.py:473
+#: plugin.py:338 tests.py:473
 msgid "Received / sent"
 msgstr "المستلم / المرسل"
 
-#: plugin.py:348 plugin.py:979
+#: plugin.py:351 plugin.py:1020
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr "اضغط HELP في أي وقت: الدليل يشرح كل شيء خطوة بخطوة."
 
-#: plugin.py:350
+#: plugin.py:353
 msgid "not needed"
 msgstr "غير مطلوب"
 
-#: plugin.py:350
+#: plugin.py:353
 msgid "missing"
 msgstr "مفقود"
 
-#: plugin.py:353
+#: plugin.py:356
 msgid "Login"
 msgstr "الدخول"
 
-#: plugin.py:355
+#: plugin.py:358
 msgid "Disconnect"
 msgstr "قطع الاتصال"
 
-#: plugin.py:355
+#: plugin.py:358
 msgid "Connect"
 msgstr "اتصال"
 
-#: plugin.py:357 plugin.py:380 plugin.py:497 plugin.py:549 plugin.py:842
-#: plugin.py:1151 plugin.py:1166 sites.py:122 sites.py:141 tests.py:313
-#: tests.py:548
-msgid "Please wait..."
-msgstr "يرجى الانتظار..."
-
-#: plugin.py:359 plugin.py:608 plugin.py:734
+#: plugin.py:362 plugin.py:623 plugin.py:749
 msgid "Measuring the ping of the servers..."
 msgstr "جار قياس ping الخوادم..."
 
-#: plugin.py:363
+#: plugin.py:364
+msgid ""
+"The internet is stopped until the VPN comes back. To open it again: BLUE, "
+"first row."
+msgstr "الإنترنت متوقف حتى يعود VPN. لفتحه من جديد: الأزرق ثم السطر الأول."
+
+#: plugin.py:366
+msgid "The VPN has dropped: it connects again by itself in a few seconds."
+msgstr "انقطع VPN: سيعيد الاتصال وحده خلال ثوانٍ."
+
+#: plugin.py:370
 msgid ""
 "Only the sites of its list use this VPN. The address above is that of your "
 "normal line."
 msgstr "مواقع القائمة فقط تستخدم هذا VPN. العنوان أعلاه هو عنوان خطك العادي."
 
-#: plugin.py:365
+#: plugin.py:372
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: قطع الاتصال. يمكنك إغلاق هذه النافذة ويبقى VPN يعمل."
 
-#: plugin.py:367
+#: plugin.py:374
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "جار الاتصال: يستغرق عادة أقل من 20 ثانية."
 
-#: plugin.py:369
+#: plugin.py:376
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: اتصال. سيطلب اسم المستخدم وكلمة المرور."
 
-#: plugin.py:371
+#: plugin.py:378
 msgid ""
 "OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
 "the other cards."
@@ -691,11 +1028,11 @@ msgstr ""
 "OK: اتصال. الأزرق: خوادم أخرى، المواقع، الدخول، إعادة تسمية، حذف. CH+ / CH-:"
 " البطاقات الأخرى."
 
-#: plugin.py:393
+#: plugin.py:400
 msgid "Install it now from the image feed?"
 msgstr "هل تريد تثبيته الآن من مستودع الصورة؟"
 
-#: plugin.py:400
+#: plugin.py:407
 msgid ""
 "Another OpenVPN is already running, started by another plugin or by the system.\n"
 "Stop it and remove it from the startup?"
@@ -703,66 +1040,74 @@ msgstr ""
 "يوجد OpenVPN آخر يعمل، شغلته إضافة أخرى أو النظام.\n"
 "هل تريد إيقافه وإزالته من بدء التشغيل؟"
 
-#: plugin.py:426
+#: plugin.py:433
 msgid "Installing OpenVPN"
 msgstr "تثبيت OpenVPN"
 
-#: plugin.py:434
+#: plugin.py:441
 msgid "Choose another server"
 msgstr "اختيار خادم آخر"
 
-#: plugin.py:435
+#: plugin.py:443
+msgid "Disconnect and open the internet again"
+msgstr "قطع الاتصال وفتح الإنترنت من جديد"
+
+#: plugin.py:444
 msgid "Sites that use this VPN"
 msgstr "المواقع التي تستخدم هذا VPN"
 
-#: plugin.py:437
+#: plugin.py:444
+msgid "Channels that turn on this VPN"
+msgstr "القنوات التي تشغّل هذا VPN"
+
+#: plugin.py:446
 msgid "Username and password"
 msgstr "اسم المستخدم وكلمة المرور"
 
-#: plugin.py:438
+#: plugin.py:447
 msgid "Rename"
 msgstr "إعادة تسمية"
 
-#: plugin.py:438
+#: plugin.py:447
 msgid "Delete"
 msgstr "حذف"
 
-#: plugin.py:438 plugin.py:682 plugin.py:1060
+#: plugin.py:447 plugin.py:697 plugin.py:1151
 msgid "Logs and report"
 msgstr "السجلات والتقرير"
 
-#: plugin.py:456
+#: plugin.py:469
 msgid "Disconnect this VPN first."
 msgstr "اقطع اتصال هذا VPN أولا."
 
-#: plugin.py:458
+#: plugin.py:471
 msgid "New name"
 msgstr "اسم جديد"
 
-#: plugin.py:460
+#: plugin.py:473
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "حذف %s مع شهاداته وبيانات دخوله؟"
 
-#: plugin.py:540
+#: plugin.py:555
 msgid "servers"
 msgstr "الخوادم"
 
-#: plugin.py:578
+#: plugin.py:593
 #, python-format
 msgid "servers: %d"
 msgstr "الخوادم: %d"
 
-#: plugin.py:580
+#: plugin.py:595
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "اختر بلداً. يستخدم VPN الجديد دخول أو مفتاح %s."
 
-#: plugin.py:590
+#: plugin.py:605
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: ينشئ VPN بهذا الخادم. الأسرع في الأعلى."
 
-#: plugin.py:591 plugin.py:743
+#: plugin.py:606 plugin.py:758
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -770,73 +1115,73 @@ msgstr ""
 "عند تشغيل VPN تقاس الخوادم الأخرى عبر النفق: اقطع الاتصال للحصول على القيم "
 "الحقيقية."
 
-#: plugin.py:596
+#: plugin.py:611
 msgid "All the servers"
 msgstr "كل الخوادم"
 
-#: plugin.py:596
+#: plugin.py:611
 msgid "Only the free ones"
 msgstr "المجانية فقط"
 
-#: plugin.py:598
+#: plugin.py:613
 msgid "No server found."
 msgstr "لم يُعثر على خادم."
 
-#: plugin.py:655
+#: plugin.py:670
 msgid "Open"
 msgstr "فتح"
 
-#: plugin.py:669 tests.py:92 tests.py:175 tests.py:234
+#: plugin.py:684 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "بدون VPN"
 
-#: plugin.py:669 tests.py:92 tests.py:179 tests.py:235
+#: plugin.py:684 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "مع VPN"
 
-#: plugin.py:673 tests.py:423
+#: plugin.py:688 tests.py:423
 msgid "Connection details"
 msgstr "تفاصيل الاتصال"
 
-#: plugin.py:673 tests.py:475
+#: plugin.py:688 tests.py:475
 msgid "TUNNEL"
 msgstr "النفق"
 
-#: plugin.py:676 tests.py:423 tests.py:533
+#: plugin.py:691 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "اختبار الخصوصية"
 
-#: plugin.py:679 plugin.py:723
+#: plugin.py:694 plugin.py:738
 msgid "Ping of the servers"
 msgstr "ping الخوادم"
 
-#: plugin.py:683 plugin.py:975
+#: plugin.py:698 plugin.py:1016
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
 msgstr "يعرض السجلات. الأزرق يجهز تقريرا بدون عناوين وأسماء لنشره في المنتدى."
 
-#: plugin.py:723 tests.py:533
+#: plugin.py:738 tests.py:533
 msgid "Repeat"
 msgstr "إعادة"
 
-#: plugin.py:742
+#: plugin.py:757
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "الخادم الأسرع في الأعلى. OK: الانتقال إلى ذلك VPN."
 
-#: plugin.py:774
+#: plugin.py:789
 msgid "Mark all"
 msgstr "تحديد الكل"
 
-#: plugin.py:774 plugin.py:886
+#: plugin.py:789 plugin.py:914
 msgid "Choose folder"
 msgstr "اختيار مجلد"
 
-#: plugin.py:777
+#: plugin.py:792
 msgid "HOW TO DO IT"
 msgstr "طريقة العمل"
 
-#: plugin.py:779
+#: plugin.py:794
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -844,117 +1189,151 @@ msgstr ""
 "1. انسخ ملفات المزود إلى /tmp أو USB: ملف .ovpn مع الشهادات، أو .conf الخاص "
 "بـ WireGuard، أو zip."
 
-#: plugin.py:780
+#: plugin.py:795
 msgid "2. OK marks the ones you want."
 msgstr "2. OK يحدد ما تريده."
 
-#: plugin.py:780
+#: plugin.py:795
 msgid "3. GREEN imports them."
 msgstr "3. الأخضر يستوردها."
 
-#: plugin.py:781
+#: plugin.py:796
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "بعدها يمكنك حذف الملفات الأصلية: تبقى النسخة داخل الجهاز."
 
-#: plugin.py:794
+#: plugin.py:809
 msgid "Searching..."
 msgstr "جار البحث..."
 
-#: plugin.py:808
+#: plugin.py:823
 #, python-format
 msgid "Configurations found: %d"
 msgstr "الإعدادات التي عثر عليها: %d"
 
-#: plugin.py:809
-msgid "Nothing found. BLUE: choose the folder where the files are."
-msgstr "لم يعثر على شيء. الأزرق: اختر المجلد الذي توجد فيه الملفات."
+#: plugin.py:824
+msgid ""
+"Nothing found. Send the files from the phone with OK, or BLUE: choose their "
+"folder."
+msgstr ""
+"لم يُعثر على شيء. أرسل الملفات من الهاتف عبر OK، أو الأزرق لاختيار المجلد."
 
-#: plugin.py:819
+#: plugin.py:829
+msgid "Without USB and FTP: send the files and paste username and password"
+msgstr "بدون USB أو FTP: أرسل الملفات والصق اسم المستخدم وكلمة المرور"
+
+#: plugin.py:836
 msgid "already present"
 msgstr "موجود مسبقا"
 
-#: plugin.py:861
+#: plugin.py:889
 #, python-format
 msgid "Imported: %d"
 msgstr "تم استيراد: %d"
 
-#: plugin.py:870
+#: plugin.py:898
 msgid "This VPN needs username and password. Type them now?"
 msgstr "يحتاج هذا VPN إلى اسم مستخدم وكلمة مرور. هل تكتبهما الآن؟"
 
-#: plugin.py:886
+#: plugin.py:914
 msgid "Search here"
 msgstr "ابحث هنا"
 
-#: plugin.py:931
+#: plugin.py:959
 msgid "Change"
 msgstr "تغيير"
 
-#: plugin.py:943
+#: plugin.py:971
 msgid "Yes"
 msgstr "نعم"
 
-#: plugin.py:943
+#: plugin.py:971
 msgid "No"
 msgstr "لا"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "From the VPN"
 msgstr "من VPN"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "Custom"
 msgstr "مخصص"
 
-#: plugin.py:944
+#: plugin.py:972
 msgid "Do not change"
 msgstr "بدون تغيير"
 
-#: plugin.py:945
+#: plugin.py:973
 msgid "CONNECTION"
 msgstr "الاتصال"
 
-#: plugin.py:946
+#: plugin.py:974
 msgid "Connect at startup"
 msgstr "الاتصال عند التشغيل"
 
-#: plugin.py:948
+#: plugin.py:976
 msgid "DNS servers"
 msgstr "خوادم DNS"
 
-#: plugin.py:954 tests.py:471 tests.py:486
+#: plugin.py:982 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "الاسم"
 
-#: plugin.py:955
+#: plugin.py:983
 msgid "Restart the streaming"
 msgstr "إعادة تشغيل البث"
 
-#: plugin.py:958
+#: plugin.py:986
+msgid "Stop the internet if the VPN drops"
+msgstr "إيقاف الإنترنت إذا انقطع VPN"
+
+#: plugin.py:987
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n"
+"\n"
+"With \"Only these sites\" it is not needed: those sites already stop by themselves."
+msgstr ""
+"إيقاف الإنترنت إذا انقطع VPN: لا يخرج شيء عبر خطك العادي حتى يعود VPN أو تفصله. تبقى شبكة المنزل تعمل. ويوقف أيضاً IPv6 ما دام VPN يعمل.\n"
+"\n"
+"مع \"هذه المواقع فقط\" لا حاجة إليه: تلك المواقع تتوقف وحدها."
+
+#: plugin.py:990
+msgid "Reserve server"
+msgstr "خادم احتياطي"
+
+#: plugin.py:991
+msgid ""
+"Reserve server: if the VPN drops and does not come back within a minute, "
+"another server of the same country is connected. During the change, for a "
+"few seconds, the traffic uses your normal line."
+msgstr ""
+"خادم احتياطي: إذا انقطع VPN ولم يعد خلال دقيقة يُوصَل خادم آخر من البلد "
+"نفسه. أثناء التبديل تمر الحركة لبضع ثوانٍ عبر خطك العادي."
+
+#: plugin.py:993
 msgid "Notices on screen"
 msgstr "تنبيهات على الشاشة"
 
-#: plugin.py:960
+#: plugin.py:995
 msgid "OTHER"
 msgstr "أخرى"
 
-#: plugin.py:961
+#: plugin.py:996
 msgid "Order of the list"
 msgstr "ترتيب القائمة"
 
-#: plugin.py:962
+#: plugin.py:997
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr "ترتيب القائمة: حسب الاسم أو حسب ping مع الخادم الأسرع أولا."
 
-#: plugin.py:963
+#: plugin.py:998
 msgid "Show public address"
 msgstr "إظهار العنوان العام"
 
-#: plugin.py:966
+#: plugin.py:1001
 msgid "Show in the extensions menu"
 msgstr "إظهار في قائمة الإضافات"
 
-#: plugin.py:967
+#: plugin.py:1002
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -962,56 +1341,104 @@ msgstr ""
 "يفتح OpenVpnManager من قائمة الإضافات (ضغطة طويلة على الأزرق في كثير من "
 "الأجهزة). أعد تشغيل GUI للتطبيق."
 
-#: plugin.py:969 plugin.py:1060 plugin.py:1071
+#: plugin.py:1003
+msgid "BACKUP"
+msgstr "نسخة احتياطية"
+
+#: plugin.py:1004
+msgid "Save everything on USB"
+msgstr "حفظ كل شيء على USB"
+
+#: plugin.py:1005
+msgid ""
+"Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n"
+"\n"
+"The file contains your passwords and keys: keep it for yourself and never publish it."
+msgstr ""
+"يحفظ شبكات VPN والدخول والمواقع والقنوات والإعدادات في ملف واحد، لصورة جديدة أو جهاز آخر.\n"
+"\n"
+"يحتوي الملف على كلمات مرورك ومفاتيحك: احتفظ به لنفسك ولا تنشره أبداً."
+
+#: plugin.py:1007 plugin.py:1111
+msgid "Put a backup back"
+msgstr "استعادة نسخة"
+
+#: plugin.py:1008
+msgid ""
+"Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are "
+"replaced, the others stay."
+msgstr ""
+"يبحث عن نسخة على USB والقرص و /tmp. تُستبدل شبكات VPN ذات الاسم نفسه وتبقى "
+"الأخرى."
+
+#: plugin.py:1010 plugin.py:1151 plugin.py:1162
 msgid "Debug log"
 msgstr "سجل التصحيح"
 
-#: plugin.py:972
+#: plugin.py:1013
 msgid "Log folder"
 msgstr "مجلد السجلات"
 
-#: plugin.py:974
+#: plugin.py:1015
 msgid "View logs"
 msgstr "عرض السجلات"
 
-#: plugin.py:976 plugin.py:977 plugin.py:1135
+#: plugin.py:1017 plugin.py:1018 plugin.py:1226
 msgid "Information and updates"
 msgstr "معلومات وتحديثات"
 
-#: plugin.py:1022
+#: plugin.py:1065 plugin.py:1067
 msgid "Use this folder"
 msgstr "استخدم هذا المجلد"
 
-#: plugin.py:1038
+#: plugin.py:1088 plugin.py:1129
 msgid "This folder is read-only: choose another one."
 msgstr "هذا المجلد للقراءة فقط: اختر مجلدا آخر."
 
-#: plugin.py:1050 sites.py:110
+#: plugin.py:1090
+#, python-format
+msgid ""
+"Backup saved in %s\n"
+"It contains your passwords and keys: keep it for yourself."
+msgstr ""
+"حُفظت النسخة في %s\n"
+"تحتوي على كلمات مرورك ومفاتيحك: احتفظ بها لنفسك."
+
+#: plugin.py:1109
+msgid "No backup found on USB, hard disk or /tmp."
+msgstr "لم يُعثر على نسخة على USB أو القرص أو /tmp."
+
+#: plugin.py:1123
+#, python-format
+msgid "VPNs put back: %d"
+msgstr "شبكات VPN المستعادة: %d"
+
+#: plugin.py:1141 sites.py:160
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "هذا العنوان غير صالح: %s"
 
-#: plugin.py:1060 tests.py:423
+#: plugin.py:1151 sites.py:215 tests.py:423
 msgid "Refresh"
 msgstr "تحديث"
 
-#: plugin.py:1060
+#: plugin.py:1151
 msgid "Prepare report"
 msgstr "إعداد تقرير"
 
-#: plugin.py:1071
+#: plugin.py:1162
 msgid "Connection log"
 msgstr "سجل الاتصال"
 
-#: plugin.py:1078
+#: plugin.py:1169
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "السجل فارغ. فعل سجل التصحيح في الإعدادات."
 
-#: plugin.py:1079
+#: plugin.py:1170
 msgid "The log is empty: connect a VPN first."
 msgstr "السجل فارغ: اتصل أولا عبر VPN."
 
-#: plugin.py:1115
+#: plugin.py:1206
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -1020,62 +1447,92 @@ msgstr ""
 "حفظ التقرير في %s\n"
 "العناوين والأسماء وبيانات الدخول مخفية، لكن اقرأه قبل نشره."
 
-#: plugin.py:1135
+#: plugin.py:1226
 msgid "Check for updates"
 msgstr "البحث عن تحديثات"
 
-#: plugin.py:1140
+#: plugin.py:1231
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "إضافة مستقلة غير تابعة لشركة OpenVPN Inc."
 
-#: plugin.py:1141
+#: plugin.py:1232
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "هل أعجبتك هذه الإضافة؟ ادعني إلى فنجان قهوة!"
 
-#: plugin.py:1143
+#: plugin.py:1234
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "الأخضر: يبحث عن إصدار جديد على GitHub."
 
-#: plugin.py:1156
+#: plugin.py:1247
 msgid "Install"
 msgstr "تثبيت"
 
-#: plugin.py:1157
+#: plugin.py:1248
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "الإصدار %s متاح. الأصفر يثبته."
 
-#: plugin.py:1158
+#: plugin.py:1249
 msgid "You have the latest version."
 msgstr "لديك أحدث إصدار."
 
-#: plugin.py:1161
+#: plugin.py:1252
 #, python-format
 msgid "Update not possible: %s"
 msgstr "تعذر التحديث: %s"
 
-#: plugin.py:1173
+#: plugin.py:1264
 msgid "Update installed. Restart the GUI now?"
 msgstr "تم تثبيت التحديث. هل تريد إعادة تشغيل GUI الآن؟"
 
-#: plugin.py:1217
+#: plugin.py:1331
+msgid ""
+"You turned it off by hand: it starts again when you come back to the "
+"channel."
+msgstr "أوقفته يدوياً: يعمل من جديد عندما تعود إلى القناة."
+
+#: plugin.py:1357
+msgid "This VPN is no longer here."
+msgstr "هذا VPN لم يعد موجوداً."
+
+#: plugin.py:1358
+msgid "Username and password are missing: connect it once by hand."
+msgstr "اسم المستخدم وكلمة المرور ناقصان: اتصل به مرة يدوياً."
+
+#: plugin.py:1359
+msgid ""
+"Another OpenVPN is running, started by another plugin or by the system."
+msgstr "يعمل OpenVPN آخر شغّلته إضافة أخرى أو النظام."
+
+#: plugin.py:1426
+#, python-format
+msgid "The VPN %s did not come back: now %s is used."
+msgstr "لم يعد VPN %s: يُستخدم الآن %s."
+
+#: plugin.py:1488
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the sites of its list are stopped until it comes"
 " back."
 msgstr "انقطع VPN %s: مواقع قائمته متوقفة حتى يعود."
 
-#: plugin.py:1219
+#: plugin.py:1490
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the internet is stopped until it comes back."
+msgstr "انقطع VPN %s: الإنترنت متوقف حتى يعود."
+
+#: plugin.py:1491
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "انقطع VPN %s: قد تخرج الحركة بدون حماية."
 
-#: plugin.py:1222
+#: plugin.py:1494
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "عاد اتصال VPN %s."
 
-#: plugin.py:1268
+#: plugin.py:1540
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN و WireGuard بكل سهولة"
 
@@ -1091,13 +1548,13 @@ msgstr "هذه المواقع فقط"
 msgid "All except these sites"
 msgstr "الكل ما عدا هذه المواقع"
 
-#: sites.py:42
+#: sites.py:42 sites.py:71 sites.py:111 sites.py:215
 msgid "Add"
 msgstr "إضافة"
 
-#: sites.py:42 sites.py:133
-msgid "Load a file"
-msgstr "تحميل ملف"
+#: sites.py:42
+msgid "Save the list"
+msgstr "حفظ القائمة"
 
 #: sites.py:42
 msgid "Check"
@@ -1144,41 +1601,101 @@ msgid ""
 "and video.site.com."
 msgstr "الموقع يشمل كل ما تحته: site.com يشمل www.site.com و video.site.com."
 
-#: sites.py:71
+#: sites.py:69
 msgid ""
-"GREEN adds a site. YELLOW loads them from a text file, one per line, in /tmp"
-" or USB."
+"You do not know the sites of a video? GREEN, then Find them from a video. "
+"HELP explains every step."
 msgstr ""
-"الأخضر يضيف موقعاً. الأصفر يحمّلها من ملف نصي، موقع في كل سطر، في /tmp أو "
-"USB."
+"لا تعرف مواقع فيديو؟ الأخضر ثم العثور عليها من فيديو. HELP يشرح كل خطوة."
 
-#: sites.py:73
+#: sites.py:71 sites.py:215
+msgid "Sites found"
+msgstr "المواقع التي وُجدت"
+
+#: sites.py:74
+#, python-format
+msgid ""
+"The search is on: %d names so far. Start the video, then come back here and "
+"press GREEN."
+msgstr ""
+"البحث يعمل: %d أسماء حتى الآن. شغّل الفيديو ثم ارجع إلى هنا واضغط الأخضر."
+
+#: sites.py:77
+msgid ""
+"GREEN adds the sites: you type them, load them from a file or find them from"
+" a video."
+msgstr "الأخضر يضيف المواقع: تكتبها أو تحمّلها من ملف أو تجدها من فيديو."
+
+#: sites.py:79
 msgid "The list is not used now: choose the first row and press OK."
 msgstr "القائمة غير مستخدمة الآن: اختر السطر الأول واضغط OK."
 
-#: sites.py:75
+#: sites.py:81
 msgid "OK on a site removes it."
 msgstr "OK على موقع يزيله."
 
-#: sites.py:75 sites.py:140
+#: sites.py:81 sites.py:191
 msgid "The changes apply when you leave this window."
 msgstr "تسري التغييرات عند مغادرة هذه النافذة."
 
-#: sites.py:85
-#, python-format
-msgid "Remove %s from the list?"
-msgstr "إزالة %s من القائمة؟"
+#: sites.py:112
+msgid "Type a site"
+msgstr "كتابة موقع"
 
-#: sites.py:103
+#: sites.py:112
+msgid "Find them from a video"
+msgstr "العثور عليها من فيديو"
+
+#: sites.py:112 sites.py:184
+msgid "Load a file"
+msgstr "تحميل ملف"
+
+#: sites.py:120
+#, python-format
+msgid ""
+"For %d minutes the plugin writes down the sites asked by the box.\n"
+"\n"
+"1. Press Yes and close the plugin\n"
+"2. Start the video, half a minute is enough\n"
+"3. Come back to this window and press GREEN\n"
+"\n"
+"If the video only works with the VPN, connect it first for all the traffic.\n"
+"\n"
+"Start now?"
+msgstr ""
+"لمدة %d دقائق تسجل الإضافة المواقع التي يطلبها الجهاز.\n"
+"\n"
+"1. اضغط نعم وأغلق الإضافة\n"
+"2. شغّل الفيديو، تكفي نصف دقيقة\n"
+"3. ارجع إلى هذه النافذة واضغط الأخضر\n"
+"\n"
+"إذا كان الفيديو لا يعمل إلا مع VPN فاتصل به أولاً لكل الحركة.\n"
+"\n"
+"هل نبدأ الآن؟"
+
+#: sites.py:139
+msgid "The list is empty."
+msgstr "القائمة فارغة."
+
+#: sites.py:140
+msgid "Name of the list, for example the name of the service"
+msgstr "اسم القائمة، مثلاً اسم الخدمة"
+
+#: sites.py:150
+#, python-format
+msgid "Saved in %s: you can share it. The others load it with GREEN."
+msgstr "حُفظت في %s: يمكنك مشاركتها. يحمّلها الآخرون بالأخضر."
+
+#: sites.py:153
 msgid "Site, for example site.com"
 msgstr "موقع، مثلاً site.com"
 
-#: sites.py:118
+#: sites.py:168
 #, python-format
 msgid "Sites added: %d"
 msgstr "المواقع المضافة: %d"
 
-#: sites.py:131
+#: sites.py:182
 msgid ""
 "No list found. Write the sites in a text file, one per line, and copy it to "
 "/tmp or USB."
@@ -1186,9 +1703,43 @@ msgstr ""
 "لم يُعثر على قائمة. اكتب المواقع في ملف نصي، موقع في كل سطر، وانسخه إلى /tmp"
 " أو USB."
 
-#: sites.py:147
+#: sites.py:198
 msgid "Green: the site takes the right way."
 msgstr "أخضر: الموقع يسلك الطريق الصحيح."
+
+#: sites.py:215 tests.py:354
+msgid "Stop"
+msgstr "إيقاف"
+
+#: sites.py:218
+msgid "OK marks a site, GREEN adds the marked ones to the list."
+msgstr "OK يحدد موقعاً، والأخضر يضيف المحددة إلى القائمة."
+
+#: sites.py:219
+msgid ""
+"Mark the sites that belong to the video: the name of the service, and those "
+"with words like video, cdn, live or stream. The others are picons, EPG and "
+"updates of the box."
+msgstr ""
+"حدد مواقع الفيديو: اسم الخدمة وما فيه كلمات مثل video أو cdn أو live أو "
+"stream. البقية شعارات و EPG وتحديثات الجهاز."
+
+#: sites.py:221
+msgid "Example, a YouTube video: youtube.com, googlevideo.com and ytimg.com."
+msgstr "مثال، فيديو YouTube: youtube.com و googlevideo.com و ytimg.com."
+
+#: sites.py:222
+msgid "HELP explains every step."
+msgstr "HELP يشرح كل خطوة."
+
+#: sites.py:244
+#, python-format
+msgid "Sites found: %d. The last ones are on top."
+msgstr "المواقع التي وُجدت: %d. الأخيرة في الأعلى."
+
+#: sites.py:245
+msgid "Nothing yet. Close the plugin, start the video, then come back here."
+msgstr "لا شيء بعد. أغلق الإضافة وشغّل الفيديو ثم ارجع إلى هنا."
 
 #: tests.py:34
 #, python-format
@@ -1330,10 +1881,6 @@ msgstr "ping مرتفع: قد يكون تغيير القناة بطيئا."
 #: tests.py:344
 msgid "Stopping..."
 msgstr "جار الإيقاف..."
-
-#: tests.py:354
-msgid "Stop"
-msgstr "إيقاف"
 
 #: tests.py:370 tests.py:378 tests.py:558
 msgid "Test stopped"
