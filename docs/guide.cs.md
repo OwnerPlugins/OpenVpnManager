@@ -20,7 +20,7 @@ OK / ZELENÉ: připojí nebo odpojí vybranou VPN. Je-li aktivní jiná, nejprve
 
 Karty nahoře: CH+ / CH- nebo tlačítka 1 - 4. Moje VPN, Importovat, Testy, Nastavení.
 
-ŽLUTÉ: ping serverů. MODRÉ: další servery, přihlášení, přejmenování a smazání označené VPN, protokoly.
+ŽLUTÉ: ping serverů. MODRÉ: další servery, weby, přihlášení, přejmenování a smazání označené VPN, protokoly.
 
 EXIT: zavře toto okno, VPN zůstane připojená.
 
@@ -55,6 +55,20 @@ Funguje s CyberGhost, Proton, NordVPN, Surfshark, Mullvad a IVPN. U ostatních s
 S bezplatným účtem Proton se zobrazí jen bezplatné servery: jeho klíč ostatní neotevře.
 
 Seznamy pocházejí z veřejného projektu gluetun-servers na GitHubu a obnovují se jednou týdně.
+
+## Weby
+
+Můžete zvolit, co půjde přes VPN: vše, jen některé weby, nebo vše kromě některých webů.
+
+MODRÉ na VPN, potom Weby používající tuto VPN. ZELENÉ přidá web, OK na prvním řádku změní volbu.
+
+Delší seznamy: napište je do textového souboru, jeden web na řádek, zkopírujte do /tmp nebo na USB a stiskněte ŽLUTÉ.
+
+Jen s některými weby si kanály a vše ostatní zachovají plnou rychlost linky. Když VPN vypadne, tyto weby se zastaví: nikdy nepoužijí běžnou linku.
+
+MODRÉ zjistí, kudy jde každý web. Streamovací služba často používá více webů: když se video nespustí, některý v seznamu chybí.
+
+Aplikace, které nepoužívají DNS přijímače, seznam ignorují.
 
 ## Nastavení
 

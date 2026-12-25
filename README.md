@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.0-blue)
+![Version](https://img.shields.io/badge/version-2.1-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -35,8 +35,8 @@
 | <img src="screen/main.jpg" width="420"> | <img src="screen/import.jpg" width="420"> |
 | **Choice of the country** | **Servers with their ping** |
 | <img src="screen/countries.jpg" width="420"> | <img src="screen/servers.jpg" width="420"> |
-| **Speed test, with and without VPN** | **Tests** |
-| <img src="screen/speedtest.jpg" width="420"> | <img src="screen/tests.jpg" width="420"> |
+| **Sites that use the VPN** | **Speed test, with and without VPN** |
+| <img src="screen/sites.jpg" width="420"> | <img src="screen/speedtest.jpg" width="420"> |
 | **Connection details** | **Privacy test** |
 | <img src="screen/details.jpg" width="420"> | <img src="screen/privacy.jpg" width="420"> |
 | **Ping of the servers** | **Ping before connecting** |
@@ -49,11 +49,14 @@
 | <img src="screen/speedtest-server.jpg" width="420"> | <img src="screen/informazioni.jpg" width="420"> |
 | **Guide** | **Guide: solving problems** |
 | <img src="screen/guide.jpg" width="420"> | <img src="screen/guida.jpg" width="420"> |
+| **Tests** | |
+| <img src="screen/tests.jpg" width="420"> | |
 
 ## ✨ Features
 
 - **OpenVPN and WireGuard** in the same list. WireGuard needs no other package: the kernel module is used when the receiver has it, otherwise the official `wireguard-go` program included in the plugin (ARM and MIPS)
 - **Other servers without other files**: with one configuration of CyberGhost, Proton, NordVPN, Surfshark, Mullvad or IVPN, choose country and server from the list; the ping puts the fastest on top
+- **Sites**: a VPN can carry all the traffic, only the sites you choose, or everything except them. Channels and EPG keep the full speed of the line, and if the VPN drops the chosen sites stop instead of using the normal line. It works with the DNS of the receiver: no `iptables` or other packages
 - **Four cards** moved with CH+ / CH-: My VPNs, Import, Tests, Settings
 - **Flags** of the countries, also for the place you come out from
 - **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates and login
@@ -88,7 +91,7 @@ Requires a Python 3 image. OpenVPN configurations also need the `openvpn` packag
 |---|---|
 | OK / GREEN | connect or disconnect the selected VPN |
 | YELLOW | ping of the servers |
-| BLUE / MENU | other servers, login, rename, delete, logs |
+| BLUE / MENU | other servers, sites, login, rename, delete, logs |
 | CH+ / CH- or 1 - 4 | the cards: My VPNs, Import, Tests, Settings |
 | HELP | guide |
 | INFO | version, updates and donations |

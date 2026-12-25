@@ -9,6 +9,7 @@ RESOLV="/etc/resolv.conf"
 BACKUP="$RESOLV.openvpnmanager"
 CUSTOM="$(dirname "$config")/dns.conf"
 MARK="# OpenVpnManager"
+RUN="$(dirname "$config")"
 
 restore() {
 	[ -f "$BACKUP" ] || return 0
@@ -41,6 +42,15 @@ up)
 			servers=$(env | sed -n 's/^dns_server_[0-9]*_address_[0-9]*=//p')
 		fi
 	fi
+	if [ -f "$RUN/split.json" ]; then
+		# list of sites: the names are asked to the service of the plugin, which receives the DNS of the VPN
+		{
+			echo "dev $dev"
+			for s in $servers; do echo "dns $s"; done
+		} > "$RUN/split.up"
+		servers="127.0.0.77 $(cat "$RUN/split.home")"
+		search=""
+	fi
 	[ -n "$servers" ] || exit 0
 	restore
 	cat "$RESOLV" > "$BACKUP" 2>/dev/null
@@ -51,7 +61,8 @@ up)
 	} > "$RESOLV"
 	;;
 down)
-	restore
+	# with a list of sites the service goes on during a reconnection: the sites must not use the normal line
+	[ -f "$RUN/split.json" ] || restore
 	;;
 esac
 exit 0

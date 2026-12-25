@@ -17,7 +17,7 @@ import struct
 import subprocess
 import time
 
-from . import engine
+from . import engine, split
 from .debug import log
 
 IFACE = "wg-ovm"
@@ -311,20 +311,21 @@ def configure(conf, kernel):
         raise engine.VpnError("wgengine", str(e))
 
 
-def networks(conf):
+def networks(conf, only=False):
     """What goes into the tunnel. The whole internet is written as two halves: they win over the default route of the
-    box without touching it, so no "ip rule" is needed."""
+    box without touching it, so no "ip rule" is needed.
+    only: a list of sites decides what goes in; the private networks behind the server stay reachable."""
     out = []
     for p in conf["peers"]:
         for text in p["AllowedIPs"] or ["0.0.0.0/0"]:
             n = ipaddress.ip_network(text, strict=False)
-            if n.version == 4:
+            if n.version == 4 and not (only and (n.prefixlen < 8 or not n.is_private)):
                 out += ["0.0.0.0/1", "128.0.0.0/1"] if n.prefixlen == 0 else [str(n)]
     return list(dict.fromkeys(out))
 
 
 # ---------------------------------------------------------------- up, down, state
-def up(name, text, dns, servers):
+def up(name, text, dns, servers, split_mode="all"):
     """Called by engine.connect, when everything else is already off."""
     conf = parse(text)
     down({})  # leftovers of a crash
@@ -344,7 +345,7 @@ def up(name, text, dns, servers):
     active = {"name": name, "started": time.time(), "kind": "wireguard", "dev": IFACE, "ends": ends,
               "gateway": gateway, "address": str(ipv4(conf["Address"])[0].ip), "server": "%s:%d" % (
                   ends[0], next(p["port"] for p in conf["peers"] if p.get("ip"))),
-              "dns": [d for d in conf["DNS"] if engine.valid_ip(d)], "mtu": conf.get("MTU") or "1420", "pid": 0}
+              "dns": [d for d in conf["DNS"] if engine.valid_ip(d)], "mtu": conf.get("MTU") or "1420", "pid": 0, "split": split_mode if split_mode != "all" else ""}
 
     def remember():
         engine.write_private(engine._run("active.json"), json.dumps(active))
@@ -366,13 +367,16 @@ def up(name, text, dns, servers):
         for e in ends:
             ip("route", "del", e + "/32", quiet=True)
             ip("route", "add", e + "/32", "via", gateway, "dev", dev)
-        failed = [n for n in networks(conf) if not ip("route", "add", n, "dev", IFACE)]
+        nets = networks(conf, split_mode == "only")
+        failed = [n for n in nets if not ip("route", "add", n, "dev", IFACE)]
         if failed:
             raise engine.VpnError("wgengine", "ip route " + failed[0])
         wanted = [s for s in servers if engine.valid_ip(s)] if dns == "custom" else active["dns"] if dns == "vpn" else []
-        if wanted:
+        if split_mode != "all":
+            split.tunnel_ready(IFACE, wanted)
+        elif wanted:
             engine.write_dns(wanted)
-        note("interface %s, address %s, MTU %s, networks: %s" % (IFACE, active["address"], mtu, ", ".join(networks(conf))))
+        note("interface %s, address %s, MTU %s, networks: %s" % (IFACE, active["address"], mtu, ", ".join(nets) or "only the sites of the list"))
         note("DNS: %s" % (", ".join(wanted) or "not changed"))
         note("waiting for the answer of the server...")
     except Exception:

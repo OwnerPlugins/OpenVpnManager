@@ -10,7 +10,8 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
-from . import _, debug, engine, netinfo, speed_engine
+from . import _, debug, engine, netinfo, speed_engine, split
+from .sites import active_sites
 from .ui import BaseScreen, Rows, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, IMG, DOT, \
     RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_YELLOW, C_GREEN, C_ORANGE
 
@@ -80,7 +81,7 @@ class SpeedJob(object):
     def measure(self, server, start=0, share=100, title=""):
         """One complete test, saved in the column of the connection in use."""
         s = self.live
-        active = engine.active().get("name") if engine.running() else None
+        active = engine.active().get("name") if engine.carries_all() else None
 
         def step(text, p):
             s["status"], s["progress"] = title + text, start + share * p
@@ -110,7 +111,7 @@ class SpeedJob(object):
         seen = netinfo.public_ip()  # the proof of where each test went out
         out["place"], self.seen[bool(active)] = seen.get("place", ""), seen.get("ip")
         out["same"] = bool(active and seen.get("ip") and self.seen.get(False) == seen["ip"])
-        debug.log("speed, vpn %s: interface %s, seen from %s" % (active, netinfo.outgoing(), out["place"]))
+        debug.log("speed, vpn %s: interface %s, seen from %s" % (active, netinfo.outgoing(), seen.get("country", "")))
         data = netinfo.load(netinfo.SPEED_FILE)
         data["vpn" if active else "line"] = out
         netinfo.save(netinfo.SPEED_FILE, data)
@@ -122,7 +123,7 @@ class SpeedJob(object):
             return self.server
         self.live["status"] = _("Looking for the closest server...")
         if not compare:  # the server of the other column, if it was measured today: the two tests can be compared
-            other = netinfo.load(netinfo.SPEED_FILE).get("line" if engine.running() else "vpn") or {}
+            other = netinfo.load(netinfo.SPEED_FILE).get("line" if engine.carries_all() else "vpn") or {}
             if str(other.get("date")).startswith(time.strftime("%d/%m ")):
                 for server in speed_engine.SERVERS:
                     if speed_engine.server_label(server) == other.get("server") and speed_engine.measure_ping(
@@ -347,7 +348,7 @@ class SpeedScreen(BaseScreen):
     def begin(self, compare):
         self.running = True
         self.fresh()
-        self.pending = {"line", "vpn"} if compare else {"vpn" if engine.running() else "line"}
+        self.pending = {"line", "vpn"} if compare else {"vpn" if engine.carries_all() else "line"}
         self.drawTable()
         self["verdict"].setText("")
         for k, t in (("green", _("Stop")), ("yellow", ""), ("blue", "")):
@@ -398,6 +399,9 @@ class SpeedScreen(BaseScreen):
             return
         if not self.vpn:
             return self.message(_("First choose a VPN that is ready to connect."), timeout=6)
+        if split.mode_of(engine.Profile(self.vpn)) == "only":
+            return self.message(_("This VPN carries only the sites of its list: the speed test always measures your normal line."),
+                                timeout=8)
         self.openCB(lambda yes: yes and self.begin(True), MessageBox,
                     _("The speed is measured twice: without VPN and with %s.\n"
                       "During the first test the traffic uses your normal line, outside the VPN. Continue?") % self.vpn,
@@ -532,7 +536,9 @@ class PrivacyScreen(BaseScreen):
         self["result"], self["dns"] = Label(""), Label("")
         self["dnshead"] = Label(_("DNS SERVERS THAT ANSWER FOR YOU"))
         self["hint"] = Label(_("The DNS test uses the public service bash.ws, the address comes from ipinfo.io."))
-        self.actions({"ok": self.start, "green": self.start, "cancel": self.close, "red": self.close})
+        self.actions({"ok": self.start, "green": self.start, "cancel": self.close, "red": self.close,
+                      "up": self["list"].up, "down": self["list"].down,
+                      "left": self["list"].pageUp, "right": self["list"].pageDown})
         self.atStart(self.start)
 
     def start(self):
@@ -541,6 +547,10 @@ class PrivacyScreen(BaseScreen):
         self["list"].selectionEnabled(0)
         self["result"].setText(_("Please wait..."))
         self["icon"].instance.setPixmap(pix("shield_connecting"))
+        if engine.running() and not engine.carries_all():
+            self["dnshead"].setText("")
+            self["hint"].setText(_("Only the sites of the list use this VPN: here you see which way each one takes."))
+            return self.run(split.check, self.showSites, self.failed, active_sites()[1][:60])
         self.run(netinfo.privacy, self.show_result, self.failed)
 
     def failed(self, e):
@@ -565,6 +575,22 @@ class PrivacyScreen(BaseScreen):
             "ipv6": ("IPv6", _("No IPv6 address outside the VPN.") if ok else
                      _("An IPv6 address is active outside the VPN: turn IPv6 off in the network settings.")),
         }[key]
+
+    def showSites(self, found):
+        rows, good = [], True
+        for site, address, dev in found:
+            inside = netinfo.is_tunnel(dev)
+            good &= inside
+            rows.append([site, P(30, 34, 56, "shield_connected" if inside else "shield_failed"),
+                         T(110, 12, 600, 42, fit(site, 600, 28)),
+                         T(720, 12, 350, 42, fit(address, 350, 21), 1, C_MUTED, C_LIGHT, RIGHT),
+                         T(110, 56, 960, 30, _("It goes through the VPN.") if inside else _("no address") if not address else
+                           _("It uses your normal line."), 1, C_MUTED, C_LIGHT)])
+        self["list"].selectionEnabled(1)
+        self["list"].fill(rows, 0)
+        self["icon"].instance.setPixmap(pix("shield_connected" if good else "shield_failed"))
+        self["result"].setText(_("All the sites use the VPN") if good else _("Some sites do not use the VPN"))
+        self["dns"].setText("")
 
     def show_result(self, r):
         rows = []

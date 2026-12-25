@@ -20,7 +20,7 @@ OK / ZIELONY: łączy lub rozłącza zaznaczony VPN. Jeśli inny jest aktywny, n
 
 Karty u góry: CH+ / CH- lub klawisze 1 - 4. Moje VPN, Importuj, Testy, Ustawienia.
 
-ŻÓŁTY: ping serwerów. NIEBIESKI: inne serwery, logowanie, zmiana nazwy i usuwanie zaznaczonej VPN, dzienniki.
+ŻÓŁTY: ping serwerów. NIEBIESKI: inne serwery, strony, logowanie, zmiana nazwy i usuwanie zaznaczonej VPN, dzienniki.
 
 EXIT: zamyka to okno, VPN pozostaje połączony.
 
@@ -55,6 +55,20 @@ Działa z CyberGhost, Proton, NordVPN, Surfshark, Mullvad i IVPN. Dla innych pob
 Przy darmowym koncie Proton widać tylko darmowe serwery: jego klucz nie otwiera pozostałych.
 
 Listy pochodzą z publicznego projektu gluetun-servers na GitHubie i są odświeżane raz w tygodniu.
+
+## Strony
+
+Możesz wybrać, co idzie przez VPN: wszystko, tylko niektóre strony albo wszystko oprócz niektórych stron.
+
+NIEBIESKI na VPN, potem Strony używające tej VPN. ZIELONY dodaje stronę, OK w pierwszym wierszu zmienia wybór.
+
+Dłuższe listy: zapisz je w pliku tekstowym, jedna strona w wierszu, skopiuj do /tmp lub na USB i naciśnij ŻÓŁTY.
+
+Przy wybranych stronach kanały i cała reszta zachowują pełną prędkość łącza. Gdy VPN padnie, te strony się zatrzymają: nigdy nie użyją zwykłego łącza.
+
+NIEBIESKI sprawdza, którędy idzie każda strona. Serwis streamingowy często używa kilku stron: jeśli film nie startuje, którejś brakuje na liście.
+
+Aplikacje, które nie używają DNS dekodera, pomijają listę.
 
 ## Ustawienia
 

@@ -20,7 +20,7 @@ OK / VERDE: liga ou desliga a VPN selecionada. Se houver outra ativa, é fechada
 
 Os cartões em cima: CH+ / CH- ou as teclas 1 - 4. As minhas VPN, Importar, Testes, Definições.
 
-AMARELO: ping dos servidores. AZUL: outros servidores, acesso, mudar o nome e apagar a VPN selecionada, registos.
+AMARELO: ping dos servidores. AZUL: outros servidores, sites, acesso, mudar o nome e apagar a VPN selecionada, registos.
 
 EXIT: fecha esta janela, a VPN continua ligada.
 
@@ -55,6 +55,20 @@ Funciona com CyberGhost, Proton, NordVPN, Surfshark, Mullvad e IVPN. Para os out
 Com uma conta Proton gratuita só aparecem os servidores gratuitos: a chave não abre os outros.
 
 As listas vêm do projeto público gluetun-servers no GitHub e são atualizadas uma vez por semana.
+
+## Sites
+
+Pode escolher o que passa por uma VPN: tudo, só alguns sites ou tudo exceto alguns sites.
+
+AZUL sobre a VPN e depois Sites que usam esta VPN. VERDE acrescenta um site, OK na primeira linha muda a escolha.
+
+Listas mais longas: escreva-as num ficheiro de texto, um site por linha, copie-o para /tmp ou USB e prima AMARELO.
+
+Com só alguns sites, os canais e tudo o resto mantêm a velocidade total da sua linha. Se a VPN cair, esses sites param: nunca usam a linha normal.
+
+AZUL verifica por onde passa cada site. Um serviço de streaming usa muitas vezes vários sites: se um vídeo não começar, falta um na lista.
+
+As aplicações que não usam o DNS do recetor ignoram a lista.
 
 ## Definições
 

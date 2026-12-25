@@ -493,6 +493,12 @@ def runtime_config(text, ver):
     return "\n".join(extra + out)
 
 
+def without_default_route(text):
+    """Only the sites of a list go into the tunnel: the configuration must not send everything there."""
+    return "\n".join(x for x in text.split("\n") if not re.match(
+        r"^\s*(redirect-gateway|redirect-private|route-ipv6|route\s+(0|128)\.0\.0\.0)\b", x))
+
+
 def _run(name):
     return os.path.join(RUN_DIR, name)
 
@@ -524,6 +530,11 @@ def running():
     """Is a VPN of this plugin on, whatever its type? (also while it is still connecting)"""
     a = active()
     return wireguard.alive(a) if a.get("kind") == "wireguard" else bool(our_pid())
+
+
+def carries_all():
+    """Is a VPN on, and does the whole traffic use it? (not only the sites of a list)"""
+    return running() and active().get("split") != "only"
 
 
 def other_pids():
@@ -599,20 +610,34 @@ def connect(name, dns="vpn", servers=()):
     if profile.wireguard:
         write_private(_run("openvpn.log"), "")
         log("connect %s: WireGuard, dns %s" % (name, dns))
-        return wireguard.up(name, read_text(os.path.join(profile.dir, profile.conf)), dns, servers)
+        mode = split.start(profile, dns, servers)
+        try:
+            return wireguard.up(name, read_text(os.path.join(profile.dir, profile.conf)), dns, servers, mode)
+        except Exception:
+            split.stop()
+            restore_dns()
+            raise
     if not os.path.exists("/dev/net/tun"):
         try:
             subprocess.run(["modprobe", "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
         except (OSError, subprocess.SubprocessError):
             pass
     ver = version()
-    write_private(_run("active.ovpn"), runtime_config(read_text(os.path.join(profile.dir, CONF)), ver))
-    write_private(_run("active.json"), json.dumps({"name": name, "started": time.time()}))
+    mode = split.start(profile, dns, servers)
+    text = runtime_config(read_text(os.path.join(profile.dir, CONF)), ver)
+    if mode == "only":
+        text = without_default_route(text)
+    write_private(_run("active.ovpn"), text)
+    write_private(_run("active.json"), json.dumps({"name": name, "started": time.time(),
+                                                   "split": mode if mode != "all" else ""}))
     write_private(_run("dns.conf"), " ".join(s for s in servers if valid_ip(s)) if dns == "custom" else "")
     write_private(_run("openvpn.log"), "")
     cmd = [b, "--cd", profile.dir, "--config", _run("active.ovpn"), "--daemon", "openvpnmanager",
            "--writepid", _run("openvpn.pid"), "--log", _run("openvpn.log"), "--verb", "4" if debug_state["on"] else "3"]
-    if dns != "keep":
+    if mode == "only":
+        for option in ("redirect-gateway", "redirect-private", "route 0.0.0.0", "route 128.0.0.0", "route-ipv6"):
+            cmd += ["--pull-filter", "ignore", option]
+    if dns != "keep" or mode != "all":
         hook = os.path.join(PLUGIN_DIR, "dns.sh")
         cmd += ["--script-security", "2", "--up", "/bin/sh " + hook, "--down", "/bin/sh " + hook]
     if ver >= (2, 7):
@@ -640,6 +665,7 @@ def disconnect(manual=True):
     elif pid:
         log("disconnect, pid %d" % pid)
         _stop([pid])
+    split.stop()
     restore_dns()
     for n in ("openvpn.pid", "active.json", "active.ovpn"):
         try:
@@ -764,6 +790,19 @@ def log_text(limit=60000):
         with open(_run("openvpn.log"), "rb") as f:
             f.seek(0, 2)
             f.seek(max(0, f.tell() - limit))
+            text = f.read().decode("utf-8", "replace").strip()
+    except OSError:
+        return ""
+    sites = tail_of(_run("split.log"), limit // 4) if active().get("split") else ""
+    return text + ("\n" + sites if sites else "")
+
+
+def tail_of(path, limit):
+    """The last lines of a file."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - limit))
             return f.read().decode("utf-8", "replace").strip()
     except OSError:
         return ""
@@ -793,4 +832,4 @@ def autostart(name, dns, servers):
     return False
 
 
-from . import wireguard  # noqa: E402  (at the end: the two modules use each other)
+from . import split, wireguard  # noqa: E402  (at the end: these modules use each other)

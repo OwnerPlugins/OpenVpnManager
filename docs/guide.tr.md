@@ -20,7 +20,7 @@ OK / YEŞİL: seçili VPN'i bağlar veya keser. Başka biri etkinse önce o kapa
 
 Üstteki kartlar: CH+ / CH- veya 1 - 4 tuşları. VPN'lerim, İçe aktar, Testler, Ayarlar.
 
-SARI: sunucuların ping değeri. MAVİ: diğer sunucular, giriş, seçili VPN'i yeniden adlandırma ve silme, günlükler.
+SARI: sunucuların ping değeri. MAVİ: diğer sunucular, siteler, giriş, seçili VPN'i yeniden adlandırma ve silme, günlükler.
 
 EXIT: bu pencereyi kapatır, VPN bağlı kalır.
 
@@ -55,6 +55,20 @@ CyberGhost, Proton, NordVPN, Surfshark, Mullvad ve IVPN ile çalışır. Diğerl
 Ücretsiz Proton hesabında yalnızca ücretsiz sunucular gösterilir: anahtarı diğerlerini açmaz.
 
 Listeler GitHub'daki açık gluetun-servers projesinden gelir ve haftada bir güncellenir.
+
+## Siteler
+
+VPN'den neyin geçeceğini seçebilirsiniz: her şey, yalnızca bazı siteler veya bazı siteler dışında her şey.
+
+VPN üzerinde MAVİ, sonra Bu VPN'i kullanan siteler. YEŞİL site ekler, ilk satırda OK seçimi değiştirir.
+
+Daha uzun listeler: her satıra bir site gelecek şekilde metin dosyasına yazın, /tmp veya USB'ye kopyalayıp SARI tuşa basın.
+
+Yalnızca bazı sitelerle kanallar ve geri kalan her şey hattınızın tam hızını korur. VPN düşerse bu siteler durur: normal hattı asla kullanmaz.
+
+MAVİ her sitenin hangi yoldan gittiğini denetler. Yayın hizmetleri çoğu zaman birkaç site kullanır: video başlamıyorsa listede biri eksiktir.
+
+Cihazın DNS'ini kullanmayan uygulamalar listeyi dikkate almaz.
 
 ## Ayarlar
 

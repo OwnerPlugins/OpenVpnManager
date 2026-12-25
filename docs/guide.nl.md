@@ -20,7 +20,7 @@ OK / GROEN: de gekozen VPN verbinden of verbreken. Is er een andere actief, dan 
 
 De kaarten bovenaan: CH+ / CH- of de toetsen 1 - 4. Mijn VPN's, Importeren, Tests, Instellingen.
 
-GEEL: ping van de servers. BLAUW: andere servers, inloggegevens, gekozen VPN hernoemen en verwijderen, logboeken.
+GEEL: ping van de servers. BLAUW: andere servers, sites, inloggegevens, gekozen VPN hernoemen en verwijderen, logboeken.
 
 EXIT: sluit dit venster, de VPN blijft verbonden.
 
@@ -55,6 +55,20 @@ Het werkt met CyberGhost, Proton, NordVPN, Surfshark, Mullvad en IVPN. Download 
 Met een gratis Proton-account zie je alleen de gratis servers: de sleutel opent de andere niet.
 
 De lijsten komen van het openbare project gluetun-servers op GitHub en worden eens per week bijgewerkt.
+
+## Sites
+
+Je kiest wat door een VPN gaat: alles, alleen bepaalde sites, of alles behalve bepaalde sites.
+
+BLAUW op de VPN, dan Sites die deze VPN gebruiken. GROEN voegt een site toe, OK op de eerste regel wijzigt de keuze.
+
+Langere lijsten: schrijf ze in een tekstbestand, één site per regel, kopieer het naar /tmp of USB en druk op GEEL.
+
+Met alleen bepaalde sites houden de zenders en al het andere de volle snelheid van je lijn. Valt de VPN weg, dan stoppen die sites: ze gebruiken nooit de gewone lijn.
+
+BLAUW controleert welke weg elke site neemt. Een streamingdienst gebruikt vaak meerdere sites: start een video niet, dan ontbreekt er een in de lijst.
+
+Apps die de DNS van de ontvanger niet gebruiken, negeren de lijst.
 
 ## Instellingen
 

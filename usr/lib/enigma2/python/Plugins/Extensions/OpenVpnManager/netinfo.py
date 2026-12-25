@@ -111,11 +111,11 @@ def lan():
     return {}
 
 
-def outgoing():
-    """The interface used right now to reach the internet: asked to the kernel, nothing is sent."""
+def outgoing(address="1.1.1.1"):
+    """The interface used right now to reach the internet, or one address: asked to the kernel, nothing is sent."""
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        s.connect(("1.1.1.1", 53))
+        s.connect((address, 53))
         ip = s.getsockname()[0]
     except OSError:
         return ""

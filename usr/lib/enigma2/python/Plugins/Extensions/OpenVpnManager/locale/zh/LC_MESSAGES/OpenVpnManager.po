@@ -69,15 +69,15 @@ msgstr "顶部卡片：CH+ / CH- 或按键 1 - 4。我的 VPN、导入、测试�
 
 #: guide.py:29
 msgid ""
-"YELLOW: ping of the servers. BLUE: other servers, login, rename and delete "
-"the highlighted VPN, logs."
-msgstr "黄键：服务器 ping。蓝键：其他服务器、登录、重命名和删除所选 VPN、日志。"
+"YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
+"delete the highlighted VPN, logs."
+msgstr "黄键：服务器 ping。蓝键：其他服务器、网站、登录、重命名和删除所选 VPN、日志。"
 
 #: guide.py:30
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT：关闭此窗口，VPN 保持连接。"
 
-#: guide.py:31 plugin.py:964
+#: guide.py:31 plugin.py:978
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO：版本、更新以及如何支持本项目。"
 
@@ -168,103 +168,142 @@ msgid ""
 "updated once a week."
 msgstr "列表来自 GitHub 上的公开项目 gluetun-servers，每周更新一次。"
 
-#: guide.py:56 plugin.py:112
+#: guide.py:56 sites.py:42
+msgid "Sites"
+msgstr "网站"
+
+#: guide.py:57
+msgid ""
+"You can choose what goes through a VPN: everything, only some sites, or "
+"everything except some sites."
+msgstr "你可以选择哪些内容经过 VPN：全部、仅部分网站，或除部分网站外的全部。"
+
+#: guide.py:58
+msgid ""
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the "
+"first row changes the choice."
+msgstr "在 VPN 上按蓝键，然后选“使用此 VPN 的网站”。绿键添加网站，在第一行按 OK 更改选择。"
+
+#: guide.py:59
+msgid ""
+"Longer lists: write them in a text file, one site per line, copy it to /tmp "
+"or USB and press YELLOW."
+msgstr "较长的列表：写进文本文件，每行一个网站，复制到 /tmp 或 U 盘，然后按黄键。"
+
+#: guide.py:60
+msgid ""
+"With only some sites, channels and everything else keep the full speed of "
+"your line. If the VPN drops, those sites stop: they never use your normal "
+"line."
+msgstr "仅选部分网站时，频道和其他一切保持线路全速。如果 VPN 断开，这些网站会停止，绝不会走普通线路。"
+
+#: guide.py:62
+msgid ""
+"BLUE checks which way each site takes. A streaming service often uses "
+"several sites: if a video does not start, one is missing from the list."
+msgstr "蓝键检查每个网站走哪条路。流媒体服务常用多个网站：如果视频无法播放，说明列表里少了一个。"
+
+#: guide.py:64
+msgid "Apps that do not use the DNS of the box ignore the list."
+msgstr "不使用本机 DNS 的应用会忽略此列表。"
+
+#: guide.py:66 plugin.py:117
 msgid "Settings"
 msgstr "设置"
 
-#: guide.py:57 plugin.py:933
+#: guide.py:67 plugin.py:947
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
 msgstr "开机时连接：本机启动后，自动连接上次使用的 VPN。"
 
-#: guide.py:58 plugin.py:935
+#: guide.py:68 plugin.py:949
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
 "internet provider can see which sites you open."
 msgstr "DNS 服务器：\"来自 VPN\"是最安全的选择。\"自定义\"使用您输入的两个地址。\"不更改\"保留您网络的服务器，您的网络运营商可以看到您打开的网站。"
 
-#: guide.py:60 plugin.py:950
+#: guide.py:70 plugin.py:964
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
 msgstr "显示公网地址：向 ipinfo.io（或 ip-api.com）查询互联网看到的地址。如不希望发送此请求，请关闭。"
 
-#: guide.py:62 plugin.py:939
+#: guide.py:72 plugin.py:953
 msgid "Changes to the DNS apply from the next connection."
 msgstr "DNS 更改从下次连接起生效。"
 
-#: guide.py:63 plugin.py:942
+#: guide.py:73 plugin.py:956
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
 msgstr "重新启动流媒体：VPN 连接或断开时，正在观看的网络频道会使用新地址自动重新播放。"
 
-#: guide.py:65 plugin.py:945
+#: guide.py:75 plugin.py:959
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
 msgstr "屏幕通知：看电视时，如果 VPN 中断或恢复，会提示您。"
 
-#: guide.py:66 plugin.py:956
+#: guide.py:76 plugin.py:970
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
 msgstr "调试日志：记录插件和 OpenVPN 的所有操作。仅在查找问题时开启。用户名和密码绝不会被记录。"
 
-#: guide.py:68 plugin.py:959
+#: guide.py:78 plugin.py:973
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
 msgstr "日志文件夹：保存日志和报告的位置。如果磁盘不存在，则使用 /tmp。"
 
-#: guide.py:70
+#: guide.py:80
 msgid "Tests and details"
 msgstr "测试和详情"
 
-#: guide.py:71 plugin.py:657
+#: guide.py:81 plugin.py:671
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
 msgstr "测速：绿色键测量下载、上传和 ping。蓝色键比较不使用 VPN 和使用 VPN 时的线路，然后恢复原状。"
 
-#: guide.py:73 plugin.py:660
+#: guide.py:83 plugin.py:674
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
 msgstr "连接详情：公网和本地地址、隧道、加密、证书、DNS 和流量，每 2 秒更新。"
 
-#: guide.py:75 plugin.py:663
+#: guide.py:85 plugin.py:677
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
 "how the plugin learns to recognize your provider."
 msgstr "隐私测试：检查网站看到的地址、流量路径、DNS 服务器和 IPv6。首次请在不使用 VPN 时运行：插件由此学会识别您的运营商。"
 
-#: guide.py:77 plugin.py:666
+#: guide.py:87 plugin.py:680
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
 msgstr "Ping：尽可能使用真实的 OpenVPN 数据包测量。没有数字表示服务器不响应测试，但仍可能正常工作。"
 
-#: guide.py:80
+#: guide.py:90
 msgid "Problems"
 msgstr "问题"
 
-#: guide.py:81
+#: guide.py:91
 msgid ""
 "Login rejected: check username and password (BLUE), capital letters "
 "included, and that the subscription is active."
 msgstr "登录被拒绝：请检查用户名和密码（蓝键），注意大小写，并确认订阅有效。"
 
-#: guide.py:83
+#: guide.py:93
 msgid ""
 "Server not reachable: try another server, or a TCP configuration instead of "
 "UDP."
 msgstr "无法访问服务器：请尝试其他服务器，或用 TCP 配置代替 UDP。"
 
-#: guide.py:84
+#: guide.py:94
 msgid ""
 "WireGuard does not answer: the key may have expired or the server may have "
 "changed. Download a new file from your provider. Some networks block it: try"
@@ -272,141 +311,145 @@ msgid ""
 msgstr ""
 "WireGuard 没有响应：密钥可能已过期，或服务器已更改。请从服务商下载新文件。有些网络会屏蔽它：请试试 TCP 方式的 OpenVPN。"
 
-#: guide.py:86
+#: guide.py:96
 msgid ""
 "Server name not found: the box has no internet or its DNS does not answer. "
 "Disconnect and check the network."
 msgstr "找不到服务器名称：本机没有联网或 DNS 没有响应。请断开连接并检查网络。"
 
-#: guide.py:88
+#: guide.py:98
 msgid ""
 "Certificate not valid: check the date and time of the box, then download the"
 " files again from the provider."
 msgstr "证书无效：检查本机的日期和时间，然后从服务商重新下载文件。"
 
-#: guide.py:90
+#: guide.py:100
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
 msgstr "已连接但速度慢：选择更近的服务器。加密对旧设备负担较重。"
 
-#: guide.py:91
+#: guide.py:101
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
 msgstr "开启 VPN 后频道或卡无法使用：服务提供商可能屏蔽了 VPN 地址。请断开后重试。"
 
-#: guide.py:93
+#: guide.py:103
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
 msgstr "测试 > 日志和报告：蓝键会生成不含地址和名称的文件，方便在论坛求助。"
 
-#: guide.py:134 plugin.py:184 plugin.py:965
+#: guide.py:144 plugin.py:189 plugin.py:979
 msgid "Guide"
 msgstr "指南"
 
-#: guide.py:134 plugin.py:524 plugin.py:641 plugin.py:709 plugin.py:760
-#: plugin.py:872 plugin.py:917 plugin.py:1046 plugin.py:1117 tests.py:220
-#: tests.py:404 tests.py:514
+#: guide.py:144 plugin.py:540 plugin.py:655 plugin.py:723 plugin.py:774
+#: plugin.py:886 plugin.py:931 plugin.py:1060 plugin.py:1135 sites.py:42
+#: tests.py:223 tests.py:423 tests.py:533
 msgid "Back"
 msgstr "返回"
 
-#: guide.py:135
+#: guide.py:145
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "上 / 下：主题   左 / 右：滚动"
 
-#: plugin.py:61 tests.py:488
+#: plugin.py:65 tests.py:507
 msgid "Connected"
 msgstr "已连接"
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Connecting..."
 msgstr "正在连接..."
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Trying again..."
 msgstr "正在重试..."
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected: error"
 msgstr "未连接：错误"
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected"
 msgstr "未连接"
 
-#: plugin.py:70
+#: plugin.py:74
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr "服务器拒绝登录：请检查用户名和密码（蓝键）。"
 
-#: plugin.py:71
+#: plugin.py:75
 msgid "Server name not found: check the internet connection of the box."
 msgstr "找不到服务器名称：请检查本机的网络连接。"
 
-#: plugin.py:72
+#: plugin.py:76
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr "服务器没有响应。请尝试其他服务器或 TCP 配置。"
 
-#: plugin.py:73
+#: plugin.py:77
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
 msgstr "证书无效：检查本机的日期和时间，或重新下载文件。"
 
-#: plugin.py:74
+#: plugin.py:78
 msgid "The password of the private key is wrong."
 msgstr "私钥密码错误。"
 
-#: plugin.py:75
+#: plugin.py:79
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr "缺少网络驱动 \"tun\"：请安装软件包 kernel-module-tun。"
 
-#: plugin.py:76
+#: plugin.py:80
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr "服务器使用的加密方式不受此 OpenVPN 支持。"
 
-#: plugin.py:77
+#: plugin.py:81
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN 不接受此配置中的一个选项:"
 
-#: plugin.py:78 plugin.py:385
+#: plugin.py:82 plugin.py:392
 msgid "OpenVPN is not installed on this box."
 msgstr "本机未安装 OpenVPN。"
 
-#: plugin.py:79
+#: plugin.py:83
 msgid "Missing files, put them next to the configuration:"
 msgstr "缺少文件，请放在配置文件旁边:"
 
-#: plugin.py:80
+#: plugin.py:84
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
 msgstr "WireGuard 服务器没有响应：密钥可能已过期，或被网络屏蔽。"
 
-#: plugin.py:81
+#: plugin.py:85
 msgid "WireGuard cannot start on this box:"
 msgstr "WireGuard 无法在本机启动："
 
-#: plugin.py:82
+#: plugin.py:86
+msgid "The list of sites cannot work on this box:"
+msgstr "网站列表无法在本机工作："
+
+#: plugin.py:87
 msgid "The box is not connected to the network."
 msgstr "本机未连接网络。"
 
-#: plugin.py:83
+#: plugin.py:88
 msgid "The configuration is damaged or incomplete:"
 msgstr "配置已损坏或不完整:"
 
-#: plugin.py:84
+#: plugin.py:89
 msgid "This name already exists:"
 msgstr "此名称已存在:"
 
-#: plugin.py:87
+#: plugin.py:92
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "VPN 已停止：请查看连接日志（蓝键）。"
 
-#: plugin.py:95 ui.py:244
+#: plugin.py:100 sites.py:93 sites.py:127 ui.py:244
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -415,159 +458,166 @@ msgstr ""
 "意外错误：\n"
 "%s"
 
-#: plugin.py:111
+#: plugin.py:116
 msgid "My VPNs"
 msgstr "我的 VPN"
 
-#: plugin.py:111 plugin.py:665
+#: plugin.py:116 plugin.py:679
 #, python-format
 msgid "Ready: %d"
 msgstr "就绪：%d"
 
-#: plugin.py:111 plugin.py:342 plugin.py:760
+#: plugin.py:116 plugin.py:347 plugin.py:774
 msgid "Import"
 msgstr "导入"
 
-#: plugin.py:112
+#: plugin.py:117
 msgid "Tests"
 msgstr "测试"
 
-#: plugin.py:112 plugin.py:656 tests.py:220
+#: plugin.py:117 plugin.py:670 tests.py:223
 msgid "Speed test"
 msgstr "测速"
 
-#: plugin.py:112 plugin.py:954
+#: plugin.py:117 plugin.py:968
 msgid "LOG"
 msgstr "日志"
 
-#: plugin.py:121 tests.py:373
+#: plugin.py:126 tests.py:389
 msgid "does not answer"
 msgstr "无响应"
 
-#: plugin.py:133
+#: plugin.py:138
 msgid "Password of the VPN"
 msgstr "VPN 密码"
 
-#: plugin.py:139
+#: plugin.py:144
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "VPN 用户名（不一定与网站相同）"
 
-#: plugin.py:147
+#: plugin.py:152
 msgid "Password of the private key"
 msgstr "私钥密码"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Exit"
 msgstr "退出"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Edit"
 msgstr "编辑"
 
-#: plugin.py:190
+#: plugin.py:195
 msgid "SELECTED VPN"
 msgstr "所选 VPN"
 
-#: plugin.py:307
+#: plugin.py:312
 msgid "Import your first VPN"
 msgstr "导入您的第一个 VPN"
 
-#: plugin.py:308
+#: plugin.py:313
 msgid "Copy the .ovpn or .conf files to /tmp or USB, then press OK"
 msgstr "把 .ovpn 或 .conf 文件复制到 /tmp 或 U 盘，然后按 OK"
 
-#: plugin.py:316
+#: plugin.py:321
 msgid "The traffic goes through your normal line"
 msgstr "流量通过您的普通线路"
 
-#: plugin.py:325 plugin.py:659 tests.py:467
+#: plugin.py:330 plugin.py:673 tests.py:486
 msgid "Public address"
 msgstr "公网地址"
 
-#: plugin.py:325 tests.py:229 tests.py:468
+#: plugin.py:330 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "位置"
 
-#: plugin.py:326 tests.py:469
+#: plugin.py:331 tests.py:488
 msgid "Provider"
 msgstr "运营商"
 
-#: plugin.py:326 tests.py:471
+#: plugin.py:331 tests.py:490
 msgid "Local address"
 msgstr "本地地址"
 
-#: plugin.py:327
+#: plugin.py:332
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:329 tests.py:456
+#: plugin.py:334 tests.py:475
 msgid "VPN address"
 msgstr "VPN 地址"
 
-#: plugin.py:329 tests.py:453
+#: plugin.py:334 tests.py:472
 msgid "Connected for"
 msgstr "连接时长"
 
-#: plugin.py:330 tests.py:454
+#: plugin.py:335 tests.py:473
 msgid "Received / sent"
 msgstr "已接收 / 已发送"
 
-#: plugin.py:343 plugin.py:965
+#: plugin.py:348 plugin.py:979
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr "随时按 HELP：指南会逐步说明一切。"
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "not needed"
 msgstr "不需要"
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "missing"
 msgstr "缺少"
 
-#: plugin.py:348
+#: plugin.py:353
 msgid "Login"
 msgstr "登录"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Disconnect"
 msgstr "断开"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Connect"
 msgstr "连接"
 
-#: plugin.py:352 plugin.py:373 plugin.py:481 plugin.py:533 plugin.py:828
-#: plugin.py:1133 plugin.py:1148 tests.py:527
+#: plugin.py:357 plugin.py:380 plugin.py:497 plugin.py:549 plugin.py:842
+#: plugin.py:1151 plugin.py:1166 sites.py:122 sites.py:141 tests.py:313
+#: tests.py:548
 msgid "Please wait..."
 msgstr "请稍候..."
 
-#: plugin.py:354 plugin.py:592 plugin.py:720
+#: plugin.py:359 plugin.py:608 plugin.py:734
 msgid "Measuring the ping of the servers..."
 msgstr "正在测量服务器 ping..."
 
-#: plugin.py:358
+#: plugin.py:363
+msgid ""
+"Only the sites of its list use this VPN. The address above is that of your "
+"normal line."
+msgstr "只有列表中的网站使用此 VPN。上面的地址是普通线路的地址。"
+
+#: plugin.py:365
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK：断开。您可以关闭此窗口，VPN 保持开启。"
 
-#: plugin.py:360
+#: plugin.py:367
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "正在连接：通常不到 20 秒。"
 
-#: plugin.py:362
+#: plugin.py:369
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK：连接。将要求输入用户名和密码。"
 
-#: plugin.py:364
+#: plugin.py:371
 msgid ""
-"OK: connect. BLUE: other servers, login, rename, delete. CH+ / CH-: the "
-"other cards."
-msgstr "OK：连接。蓝键：其他服务器、登录、重命名、删除。CH+ / CH-：其他卡片。"
+"OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
+"the other cards."
+msgstr "OK：连接。蓝键：其他服务器、网站、登录、重命名、删除。CH+ / CH-：其他卡片。"
 
-#: plugin.py:386
+#: plugin.py:393
 msgid "Install it now from the image feed?"
 msgstr "现在从镜像软件源安装吗？"
 
-#: plugin.py:393
+#: plugin.py:400
 msgid ""
 "Another OpenVPN is already running, started by another plugin or by the system.\n"
 "Stop it and remove it from the startup?"
@@ -575,305 +625,309 @@ msgstr ""
 "另一个 OpenVPN 正在运行，由其他插件或系统启动。\n"
 "是否停止它并从开机启动中移除？"
 
-#: plugin.py:419
+#: plugin.py:426
 msgid "Installing OpenVPN"
 msgstr "正在安装 OpenVPN"
 
-#: plugin.py:427
+#: plugin.py:434
 msgid "Choose another server"
 msgstr "选择其他服务器"
 
-#: plugin.py:429
+#: plugin.py:435
+msgid "Sites that use this VPN"
+msgstr "使用此 VPN 的网站"
+
+#: plugin.py:437
 msgid "Username and password"
 msgstr "用户名和密码"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Rename"
 msgstr "重命名"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Delete"
 msgstr "删除"
 
-#: plugin.py:430 plugin.py:668 plugin.py:1046
+#: plugin.py:438 plugin.py:682 plugin.py:1060
 msgid "Logs and report"
 msgstr "日志和报告"
 
-#: plugin.py:445
+#: plugin.py:456
 msgid "Disconnect this VPN first."
 msgstr "请先断开此 VPN。"
 
-#: plugin.py:447
+#: plugin.py:458
 msgid "New name"
 msgstr "新名称"
 
-#: plugin.py:449
+#: plugin.py:460
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "删除 %s 及其证书和登录信息吗？"
 
-#: plugin.py:524
+#: plugin.py:540
 msgid "servers"
 msgstr "服务器"
 
-#: plugin.py:562
+#: plugin.py:578
 #, python-format
 msgid "servers: %d"
 msgstr "服务器：%d"
 
-#: plugin.py:564
+#: plugin.py:580
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "选择国家。新 VPN 使用 %s 的登录或密钥。"
 
-#: plugin.py:574
+#: plugin.py:590
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK：用这台服务器创建 VPN。最快的在最上面。"
 
-#: plugin.py:575 plugin.py:729
+#: plugin.py:591 plugin.py:743
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
 msgstr "VPN 开启时，其他服务器通过隧道测量：如需真实数值，请先断开。"
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "All the servers"
 msgstr "全部服务器"
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "Only the free ones"
 msgstr "仅免费"
 
-#: plugin.py:582
+#: plugin.py:598
 msgid "No server found."
 msgstr "没有找到服务器。"
 
-#: plugin.py:641
+#: plugin.py:655
 msgid "Open"
 msgstr "打开"
 
-#: plugin.py:655 tests.py:90 tests.py:172 tests.py:231
+#: plugin.py:669 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "不使用 VPN"
 
-#: plugin.py:655 tests.py:90 tests.py:176 tests.py:232
+#: plugin.py:669 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "使用 VPN"
 
-#: plugin.py:659 tests.py:404
+#: plugin.py:673 tests.py:423
 msgid "Connection details"
 msgstr "连接详情"
 
-#: plugin.py:659 tests.py:456
+#: plugin.py:673 tests.py:475
 msgid "TUNNEL"
 msgstr "隧道"
 
-#: plugin.py:662 tests.py:404 tests.py:514
+#: plugin.py:676 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "隐私测试"
 
-#: plugin.py:665 plugin.py:709
+#: plugin.py:679 plugin.py:723
 msgid "Ping of the servers"
 msgstr "服务器 ping"
 
-#: plugin.py:669 plugin.py:961
+#: plugin.py:683 plugin.py:975
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
 msgstr "显示日志。蓝色键生成不含地址和名称的报告，可发布到论坛。"
 
-#: plugin.py:709 tests.py:514
+#: plugin.py:723 tests.py:533
 msgid "Repeat"
 msgstr "重复"
 
-#: plugin.py:728
+#: plugin.py:742
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "最快的服务器在最上面。OK：转到该 VPN。"
 
-#: plugin.py:760
+#: plugin.py:774
 msgid "Mark all"
 msgstr "全部标记"
 
-#: plugin.py:760 plugin.py:872
+#: plugin.py:774 plugin.py:886
 msgid "Choose folder"
 msgstr "选择文件夹"
 
-#: plugin.py:763
+#: plugin.py:777
 msgid "HOW TO DO IT"
 msgstr "操作方法"
 
-#: plugin.py:765
+#: plugin.py:779
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
 msgstr "1. 把服务商的文件复制到 /tmp 或 U 盘：带证书的 .ovpn、WireGuard 的 .conf，或 zip。"
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "2. OK marks the ones you want."
 msgstr "2. OK 标记需要的文件。"
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "3. GREEN imports them."
 msgstr "3. 绿色键导入。"
 
-#: plugin.py:767
+#: plugin.py:781
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "之后可以删除原文件：副本保留在本机中。"
 
-#: plugin.py:780
+#: plugin.py:794
 msgid "Searching..."
 msgstr "正在搜索..."
 
-#: plugin.py:794
+#: plugin.py:808
 #, python-format
 msgid "Configurations found: %d"
 msgstr "找到的配置：%d"
 
-#: plugin.py:795
+#: plugin.py:809
 msgid "Nothing found. BLUE: choose the folder where the files are."
 msgstr "未找到任何文件。蓝色键：选择文件所在的文件夹。"
 
-#: plugin.py:805
+#: plugin.py:819
 msgid "already present"
 msgstr "已存在"
 
-#: plugin.py:847
+#: plugin.py:861
 #, python-format
 msgid "Imported: %d"
 msgstr "已导入：%d"
 
-#: plugin.py:856
+#: plugin.py:870
 msgid "This VPN needs username and password. Type them now?"
 msgstr "此 VPN 需要用户名和密码。现在输入吗？"
 
-#: plugin.py:872
+#: plugin.py:886
 msgid "Search here"
 msgstr "在此搜索"
 
-#: plugin.py:917
+#: plugin.py:931
 msgid "Change"
 msgstr "更改"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "Yes"
 msgstr "是"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "No"
 msgstr "否"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "From the VPN"
 msgstr "来自 VPN"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Custom"
 msgstr "自定义"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Do not change"
 msgstr "不更改"
 
-#: plugin.py:931
+#: plugin.py:945
 msgid "CONNECTION"
 msgstr "连接"
 
-#: plugin.py:932
+#: plugin.py:946
 msgid "Connect at startup"
 msgstr "开机时连接"
 
-#: plugin.py:934
+#: plugin.py:948
 msgid "DNS servers"
 msgstr "DNS 服务器"
 
-#: plugin.py:940 tests.py:452 tests.py:467
+#: plugin.py:954 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "名称"
 
-#: plugin.py:941
+#: plugin.py:955
 msgid "Restart the streaming"
 msgstr "重新启动流媒体"
 
-#: plugin.py:944
+#: plugin.py:958
 msgid "Notices on screen"
 msgstr "屏幕通知"
 
-#: plugin.py:946
+#: plugin.py:960
 msgid "OTHER"
 msgstr "其他"
 
-#: plugin.py:947
+#: plugin.py:961
 msgid "Order of the list"
 msgstr "列表顺序"
 
-#: plugin.py:948
+#: plugin.py:962
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr "列表顺序：按名称，或按 ping，最快的服务器在前。"
 
-#: plugin.py:949
+#: plugin.py:963
 msgid "Show public address"
 msgstr "显示公网地址"
 
-#: plugin.py:952
+#: plugin.py:966
 msgid "Show in the extensions menu"
 msgstr "在扩展菜单中显示"
 
-#: plugin.py:953
+#: plugin.py:967
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
 msgstr "从扩展菜单打开 OpenVpnManager（许多设备上长按蓝色键）。重启 GUI 后生效。"
 
-#: plugin.py:955 plugin.py:1046 plugin.py:1057
+#: plugin.py:969 plugin.py:1060 plugin.py:1071
 msgid "Debug log"
 msgstr "调试日志"
 
-#: plugin.py:958
+#: plugin.py:972
 msgid "Log folder"
 msgstr "日志文件夹"
 
-#: plugin.py:960
+#: plugin.py:974
 msgid "View logs"
 msgstr "查看日志"
 
-#: plugin.py:962 plugin.py:963 plugin.py:1117
+#: plugin.py:976 plugin.py:977 plugin.py:1135
 msgid "Information and updates"
 msgstr "信息和更新"
 
-#: plugin.py:1008
+#: plugin.py:1022
 msgid "Use this folder"
 msgstr "使用此文件夹"
 
-#: plugin.py:1024
+#: plugin.py:1038
 msgid "This folder is read-only: choose another one."
 msgstr "此文件夹为只读：请选择其他文件夹。"
 
-#: plugin.py:1036
+#: plugin.py:1050 sites.py:110
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "此地址无效：%s"
 
-#: plugin.py:1046 tests.py:404
+#: plugin.py:1060 tests.py:423
 msgid "Refresh"
 msgstr "刷新"
 
-#: plugin.py:1046
+#: plugin.py:1060
 msgid "Prepare report"
 msgstr "生成报告"
 
-#: plugin.py:1057
+#: plugin.py:1071
 msgid "Connection log"
 msgstr "连接日志"
 
-#: plugin.py:1064
+#: plugin.py:1078
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "日志为空。请在设置中开启调试日志。"
 
-#: plugin.py:1065
+#: plugin.py:1079
 msgid "The log is empty: connect a VPN first."
 msgstr "日志为空：请先连接 VPN。"
 
-#: plugin.py:1097
+#: plugin.py:1115
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -882,218 +936,337 @@ msgstr ""
 "报告已保存到 %s\n"
 "地址、名称和登录信息已隐藏，但发布前请先阅读。"
 
-#: plugin.py:1117
+#: plugin.py:1135
 msgid "Check for updates"
 msgstr "检查更新"
 
-#: plugin.py:1122
+#: plugin.py:1140
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "独立插件，与 OpenVPN Inc. 无关。"
 
-#: plugin.py:1123
+#: plugin.py:1141
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "喜欢这个插件吗？请我喝杯咖啡吧！"
 
-#: plugin.py:1125
+#: plugin.py:1143
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "绿色键：在 GitHub 上查找新版本。"
 
-#: plugin.py:1138
+#: plugin.py:1156
 msgid "Install"
 msgstr "安装"
 
-#: plugin.py:1139
+#: plugin.py:1157
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "版本 %s 可用。按黄色键安装。"
 
-#: plugin.py:1140
+#: plugin.py:1158
 msgid "You have the latest version."
 msgstr "您使用的是最新版本。"
 
-#: plugin.py:1143
+#: plugin.py:1161
 #, python-format
 msgid "Update not possible: %s"
 msgstr "无法更新：%s"
 
-#: plugin.py:1155
+#: plugin.py:1173
 msgid "Update installed. Restart the GUI now?"
 msgstr "更新已安装。现在重启 GUI 吗？"
 
-#: plugin.py:1195
+#: plugin.py:1217
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the sites of its list are stopped until it comes"
+" back."
+msgstr "VPN %s 已中断：其列表中的网站会停止，直到它恢复。"
+
+#: plugin.py:1219
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "VPN %s 已中断：流量可能不受保护。"
 
-#: plugin.py:1198
+#: plugin.py:1222
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "VPN %s 已重新连接。"
 
-#: plugin.py:1239
+#: plugin.py:1268
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN 和 WireGuard，轻松使用"
 
-#: tests.py:33
+#: sites.py:17
+msgid "All the traffic"
+msgstr "全部流量"
+
+#: sites.py:17
+msgid "Only these sites"
+msgstr "仅这些网站"
+
+#: sites.py:17
+msgid "All except these sites"
+msgstr "除这些网站外的全部"
+
+#: sites.py:42
+msgid "Add"
+msgstr "添加"
+
+#: sites.py:42 sites.py:133
+msgid "Load a file"
+msgstr "加载文件"
+
+#: sites.py:42
+msgid "Check"
+msgstr "检查"
+
+#: sites.py:50
+msgid "This VPN is used for"
+msgstr "此 VPN 用于"
+
+#: sites.py:57 tests.py:587
+msgid "no address"
+msgstr "无地址"
+
+#: sites.py:57
+msgid "normal line"
+msgstr "普通线路"
+
+#: sites.py:63
+msgid ""
+"Everything goes through the VPN. Press OK to choose only some sites, or all "
+"except some."
+msgstr "一切都经过 VPN。按 OK 可只选部分网站，或除部分网站外的全部。"
+
+#: sites.py:64
+msgid ""
+"Only the sites of the list go through the VPN: channels, EPG and everything else use your normal line, at full speed.\n"
+"\n"
+"If the VPN drops, these sites stop and do not use your normal line."
+msgstr ""
+"只有列表中的网站经过 VPN：频道、EPG 和其他一切使用普通线路，全速运行。\n"
+"\n"
+"如果 VPN 断开，这些网站会停止，不会使用普通线路。"
+
+#: sites.py:66
+msgid ""
+"Everything goes through the VPN, except the sites of the list, which use "
+"your normal line."
+msgstr "除列表中的网站使用普通线路外，一切都经过 VPN。"
+
+#: sites.py:67
+msgid ""
+"A site also includes everything under it: site.com is good for www.site.com "
+"and video.site.com."
+msgstr "一个网站也包括它下面的所有内容：site.com 对 www.site.com 和 video.site.com 都有效。"
+
+#: sites.py:71
+msgid ""
+"GREEN adds a site. YELLOW loads them from a text file, one per line, in /tmp"
+" or USB."
+msgstr "绿键添加网站。黄键从 /tmp 或 U 盘的文本文件加载，每行一个。"
+
+#: sites.py:73
+msgid "The list is not used now: choose the first row and press OK."
+msgstr "列表现在未使用：选择第一行并按 OK。"
+
+#: sites.py:75
+msgid "OK on a site removes it."
+msgstr "在网站上按 OK 可将其移除。"
+
+#: sites.py:75 sites.py:140
+msgid "The changes apply when you leave this window."
+msgstr "离开此窗口后更改生效。"
+
+#: sites.py:85
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "从列表中移除 %s？"
+
+#: sites.py:103
+msgid "Site, for example site.com"
+msgstr "网站，例如 site.com"
+
+#: sites.py:118
+#, python-format
+msgid "Sites added: %d"
+msgstr "已添加网站：%d"
+
+#: sites.py:131
+msgid ""
+"No list found. Write the sites in a text file, one per line, and copy it to "
+"/tmp or USB."
+msgstr "未找到列表。把网站写进文本文件，每行一个，然后复制到 /tmp 或 U 盘。"
+
+#: sites.py:147
+msgid "Green: the site takes the right way."
+msgstr "绿色：网站走的路线正确。"
+
+#: tests.py:34
 #, python-format
 msgid "%d d"
 msgstr "%d 天"
 
-#: tests.py:91
+#: tests.py:93
 msgid "Measuring the ping..."
 msgstr "正在测量 ping..."
 
-#: tests.py:95
+#: tests.py:97
 msgid "Testing the download..."
 msgstr "正在测试下载..."
 
-#: tests.py:96
+#: tests.py:98
 msgid "Testing the upload..."
 msgstr "正在测试上传..."
 
-#: tests.py:121
+#: tests.py:124
 msgid "Looking for the closest server..."
 msgstr "正在查找最近的服务器..."
 
-#: tests.py:131
+#: tests.py:134
 msgid "No test server answers: check the internet connection."
 msgstr "没有测试服务器响应：请检查网络连接。"
 
-#: tests.py:141
+#: tests.py:144
 msgid "Disconnecting the VPN..."
 msgstr "正在断开 VPN..."
 
-#: tests.py:148
+#: tests.py:151
 msgid "Connecting the VPN..."
 msgstr "正在连接 VPN..."
 
-#: tests.py:160
+#: tests.py:163
 msgid "The VPN did not connect: the comparison was not completed."
 msgstr "VPN 未能连接：比较未完成。"
 
-#: tests.py:170
+#: tests.py:173
 #, python-format
 msgid ""
 "The traffic still goes through a VPN (%s): the line cannot be measured."
 msgstr "流量仍在经过 VPN（%s）：无法测量线路。"
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Start"
 msgstr "开始"
 
-#: tests.py:220 tests.py:229 tests.py:349 tests.py:452
+#: tests.py:223 tests.py:232 tests.py:365 tests.py:471
 msgid "Server"
 msgstr "服务器"
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Compare"
 msgstr "比较"
 
-#: tests.py:222
+#: tests.py:225
 msgid "DOWNLOAD"
 msgstr "下载"
 
-#: tests.py:222
+#: tests.py:225
 msgid "UPLOAD"
 msgstr "上传"
 
-#: tests.py:228
+#: tests.py:231
 msgid "COMPARISON"
 msgstr "比较"
 
-#: tests.py:230
+#: tests.py:233
 msgid "Date"
 msgstr "日期"
 
-#: tests.py:255
+#: tests.py:259
 msgid "Press GREEN to start the test"
 msgstr "按绿色键开始测试"
 
-#: tests.py:256 tests.py:283 tests.py:378
+#: tests.py:260 tests.py:290 tests.py:394
 #, python-format
 msgid "Server: %s"
 msgstr "服务器：%s"
 
-#: tests.py:256 tests.py:369
+#: tests.py:260 tests.py:385
 msgid "automatic, the closest one"
 msgstr "自动，最近的"
 
-#: tests.py:302
+#: tests.py:315
 msgid ""
 "The two tests used different servers, so they cannot be compared. BLUE "
 "repeats both on the same server."
 msgstr "两次测试使用了不同的服务器，无法比较。蓝色键会在同一服务器上重复两次测试。"
 
-#: tests.py:304
+#: tests.py:317
 msgid ""
 "Both tests came out from the same public address: the traffic does not go "
 "through this VPN."
 msgstr "两次测试的公网地址相同：流量没有经过这个 VPN。"
 
-#: tests.py:306
+#: tests.py:319
 #, python-format
 msgid "With the VPN you keep %d%% of the download speed of your line."
 msgstr "使用 VPN 时，您保留了线路下载速度的 %d%%。"
 
-#: tests.py:311
+#: tests.py:324
 msgid ""
 "BLUE: measures the line without VPN and then with the VPN, and shows the "
 "difference."
 msgstr "蓝色键：先测量不使用 VPN 的线路，再测量使用 VPN 的线路，并显示差异。"
 
-#: tests.py:317
+#: tests.py:330
 msgid "The test did not work: try another server (YELLOW)."
 msgstr "测试失败：请尝试其他服务器（黄色键）。"
 
-#: tests.py:318
+#: tests.py:331
 msgid "Excellent: enough for 4K streaming."
 msgstr "优秀：足以播放 4K。"
 
-#: tests.py:319
+#: tests.py:332
 msgid "Good: enough for Full HD, 4K may stop."
 msgstr "良好：足以播放 Full HD，4K 可能卡顿。"
 
-#: tests.py:320
+#: tests.py:333
 msgid "Enough for HD, Full HD may stop."
 msgstr "足以播放 HD，Full HD 可能卡顿。"
 
-#: tests.py:320
+#: tests.py:333
 msgid "Slow: only SD streaming."
 msgstr "较慢：仅适合 SD。"
 
-#: tests.py:322
+#: tests.py:335
 msgid "The delay changes a lot: live channels may freeze."
 msgstr "延迟变化很大：直播频道可能卡住。"
 
-#: tests.py:324
+#: tests.py:337
 msgid "High ping: changing channel may be slow."
 msgstr "ping 较高：换台可能较慢。"
 
-#: tests.py:331
+#: tests.py:344
 msgid "Stopping..."
 msgstr "正在停止..."
 
-#: tests.py:339
+#: tests.py:354
 msgid "Stop"
 msgstr "停止"
 
-#: tests.py:354 tests.py:362 tests.py:533
+#: tests.py:370 tests.py:378 tests.py:558
 msgid "Test stopped"
 msgstr "测试已停止"
 
-#: tests.py:354
+#: tests.py:370
 msgid "Test completed"
 msgstr "测试完成"
 
-#: tests.py:379
+#: tests.py:395
 msgid "Server of the speed test"
 msgstr "测速服务器"
 
-#: tests.py:385
+#: tests.py:401
 msgid "First choose a VPN that is ready to connect."
 msgstr "请先选择可以连接的 VPN。"
 
-#: tests.py:387
+#: tests.py:403
+msgid ""
+"This VPN carries only the sites of its list: the speed test always measures "
+"your normal line."
+msgstr "此 VPN 只传输列表中的网站：测速始终测量普通线路。"
+
+#: tests.py:406
 #, python-format
 msgid ""
 "The speed is measured twice: without VPN and with %s.\n"
@@ -1102,115 +1275,115 @@ msgstr ""
 "速度将测量两次：不使用 VPN 和使用 %s。\n"
 "第一次测试时，流量走您的普通线路，不经过 VPN。是否继续？"
 
-#: tests.py:404
+#: tests.py:423
 msgid "Save to file"
 msgstr "保存到文件"
 
-#: tests.py:444
+#: tests.py:463
 msgid "VPN CONNECTION"
 msgstr "VPN 连接"
 
-#: tests.py:444
+#: tests.py:463
 msgid "State"
 msgstr "状态"
 
-#: tests.py:451 tests.py:488
+#: tests.py:470 tests.py:507
 msgid "through the VPN"
 msgstr "经过 VPN"
 
-#: tests.py:451 tests.py:487
+#: tests.py:470 tests.py:506
 msgid "outside the VPN"
 msgstr "未经过 VPN"
 
-#: tests.py:452
+#: tests.py:471
 msgid "Server address"
 msgstr "服务器地址"
 
-#: tests.py:453
+#: tests.py:472
 msgid "Protocol"
 msgstr "协议"
 
-#: tests.py:455
+#: tests.py:474
 msgid "Speed now"
 msgstr "当前速度"
 
-#: tests.py:456
+#: tests.py:475
 msgid "Internet traffic"
 msgstr "互联网流量"
 
-#: tests.py:457 tests.py:471
+#: tests.py:476 tests.py:490
 msgid "Subnet mask"
 msgstr "子网掩码"
 
-#: tests.py:457 tests.py:472
+#: tests.py:476 tests.py:491
 msgid "Gateway"
 msgstr "网关"
 
-#: tests.py:458 tests.py:472
+#: tests.py:477 tests.py:491
 msgid "Interface"
 msgstr "接口"
 
-#: tests.py:458
+#: tests.py:477
 msgid "Encryption"
 msgstr "加密"
 
-#: tests.py:459
+#: tests.py:478
 msgid "Program"
 msgstr "程序"
 
-#: tests.py:460
+#: tests.py:479
 msgid "Server certificate"
 msgstr "服务器证书"
 
-#: tests.py:461
+#: tests.py:480
 msgid "DNS of the VPN"
 msgstr "VPN 的 DNS"
 
-#: tests.py:467
+#: tests.py:486
 msgid "SEEN FROM THE INTERNET"
 msgstr "从互联网看到的"
 
-#: tests.py:468
+#: tests.py:487
 msgid "Region"
 msgstr "地区"
 
-#: tests.py:470
+#: tests.py:489
 msgid "Time zone"
 msgstr "时区"
 
-#: tests.py:471
+#: tests.py:490
 msgid "HOME NETWORK"
 msgstr "家庭网络"
 
-#: tests.py:473
+#: tests.py:492
 msgid "Link"
 msgstr "链路"
 
-#: tests.py:473
+#: tests.py:492
 msgid "DNS in use"
 msgstr "正在使用的 DNS"
 
-#: tests.py:474 tests.py:487
+#: tests.py:493 tests.py:506
 msgid "active outside the VPN"
 msgstr "在 VPN 之外启用"
 
-#: tests.py:474
+#: tests.py:493
 msgid "not active"
 msgstr "未启用"
 
-#: tests.py:475
+#: tests.py:494
 msgid "BOX"
 msgstr "设备"
 
-#: tests.py:475
+#: tests.py:494
 msgid "Image"
 msgstr "镜像"
 
-#: tests.py:476
+#: tests.py:495
 msgid "not installed"
 msgstr "未安装"
 
-#: tests.py:499
+#: tests.py:518
 #, python-format
 msgid ""
 "Saved in %s\n"
@@ -1219,94 +1392,116 @@ msgstr ""
 "已保存到 %s\n"
 "其中包含您的真实地址：请勿发布。"
 
-#: tests.py:518
+#: tests.py:537
 msgid "DNS SERVERS THAT ANSWER FOR YOU"
 msgstr "为您应答的 DNS 服务器"
 
-#: tests.py:519
+#: tests.py:538
 msgid ""
 "The DNS test uses the public service bash.ws, the address comes from "
 "ipinfo.io."
 msgstr "DNS 测试使用公共服务 bash.ws，地址来自 ipinfo.io。"
 
-#: tests.py:539
+#: tests.py:552
+msgid ""
+"Only the sites of the list use this VPN: here you see which way each one "
+"takes."
+msgstr "只有列表中的网站使用此 VPN：这里可以看到每个网站走哪条路。"
+
+#: tests.py:564
 msgid ""
 "Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
 " again."
 msgstr "无法判断：请断开一次 VPN 并重复测试，然后连接并再次测试。"
 
-#: tests.py:541
+#: tests.py:566
 msgid "VPN connected"
 msgstr "VPN 已连接"
 
-#: tests.py:541
+#: tests.py:566
 msgid "The tunnel is active."
 msgstr "隧道已启用。"
 
-#: tests.py:542
+#: tests.py:567
 msgid "The VPN is off: sites and provider see your normal line."
 msgstr "VPN 已关闭：网站和运营商看到的是您的普通线路。"
 
-#: tests.py:543
+#: tests.py:568
 msgid "Hidden address"
 msgstr "隐藏地址"
 
-#: tests.py:543
+#: tests.py:568
 msgid "Sites see the address of the VPN and not yours."
 msgstr "网站看到的是 VPN 的地址，而不是您的地址。"
 
-#: tests.py:544
+#: tests.py:569
 msgid "Sites see the address of your line."
 msgstr "网站看到的是您线路的地址。"
 
-#: tests.py:545
+#: tests.py:570
 msgid "Traffic in the tunnel"
 msgstr "隧道内流量"
 
-#: tests.py:545
+#: tests.py:570
 msgid "All the internet traffic goes through the VPN."
 msgstr "所有互联网流量都经过 VPN。"
 
-#: tests.py:546
+#: tests.py:571
 msgid "The internet traffic does not go through the VPN."
 msgstr "互联网流量未经过 VPN。"
 
-#: tests.py:547
+#: tests.py:572
 msgid "Protected DNS"
 msgstr "受保护的 DNS"
 
-#: tests.py:547
+#: tests.py:572
 msgid "Your internet provider does not see the names of the sites you open."
 msgstr "您的运营商看不到您打开的网站名称。"
 
-#: tests.py:549
+#: tests.py:574
 msgid ""
 "Your internet provider can see the names of the sites you open. Settings > "
 "DNS servers."
 msgstr "您的运营商可以看到您打开的网站名称。设置 > DNS 服务器。"
 
-#: tests.py:550
+#: tests.py:575
 msgid "No IPv6 address outside the VPN."
 msgstr "VPN 之外没有 IPv6 地址。"
 
-#: tests.py:551
+#: tests.py:576
 msgid ""
 "An IPv6 address is active outside the VPN: turn IPv6 off in the network "
 "settings."
 msgstr "VPN 之外有启用的 IPv6 地址：请在网络设置中关闭 IPv6。"
 
-#: tests.py:570
+#: tests.py:587
+msgid "It goes through the VPN."
+msgstr "经过 VPN。"
+
+#: tests.py:588
+msgid "It uses your normal line."
+msgstr "使用普通线路。"
+
+#: tests.py:592
+msgid "All the sites use the VPN"
+msgstr "所有网站都使用 VPN"
+
+#: tests.py:592
+msgid "Some sites do not use the VPN"
+msgstr "部分网站未使用 VPN"
+
+#: tests.py:611
 msgid "Everything is protected"
 msgstr "全部受到保护"
 
-#: tests.py:570
+#: tests.py:611
 msgid "Some data is visible"
 msgstr "部分数据可见"
 
-#: tests.py:571
+#: tests.py:612
 msgid "No problem found, but a check is missing"
 msgstr "未发现问题，但缺少一项检查"
 
-#: tests.py:574
+#: tests.py:615
 msgid "The DNS test did not answer."
 msgstr "DNS 测试没有响应。"

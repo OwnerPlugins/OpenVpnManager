@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.0'
-changelog='WireGuard, cards, choice of the server with flags, new colours'
+version='2.1'
+changelog='Choose which sites use the VPN, no town in the report'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 

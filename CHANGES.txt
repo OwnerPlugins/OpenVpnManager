@@ -1,3 +1,9 @@
+2.1 - Choose which sites use the VPN
+Sites: for each VPN choose all the traffic, only some sites, or all except some sites (BLUE on the VPN). No iptables needed
+Only some sites: channels and everything else keep the full speed of the line; if the VPN drops, those sites stop instead of using the normal line
+The list is typed or loaded from a text file, one site per line, and the plugin checks which way each site takes
+Fixed: the report for the forum could show the town of the line without VPN
+
 2.0 - WireGuard and choice of the server
 WireGuard: import a .conf file and press OK. It uses the kernel module when the box has it, otherwise the wireguard-go program included in the plugin
 Other servers: choose country and server of CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN with the login or key you already have

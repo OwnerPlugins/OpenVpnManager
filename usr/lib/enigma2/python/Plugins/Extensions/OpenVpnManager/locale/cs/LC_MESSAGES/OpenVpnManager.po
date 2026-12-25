@@ -83,17 +83,17 @@ msgstr ""
 
 #: guide.py:29
 msgid ""
-"YELLOW: ping of the servers. BLUE: other servers, login, rename and delete "
-"the highlighted VPN, logs."
+"YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
+"delete the highlighted VPN, logs."
 msgstr ""
-"ŽLUTÉ: ping serverů. MODRÉ: další servery, přihlášení, přejmenování a "
+"ŽLUTÉ: ping serverů. MODRÉ: další servery, weby, přihlášení, přejmenování a "
 "smazání označené VPN, protokoly."
 
 #: guide.py:30
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: zavře toto okno, VPN zůstane připojená."
 
-#: guide.py:31 plugin.py:964
+#: guide.py:31 plugin.py:978
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: verze, aktualizace a jak podpořit projekt."
 
@@ -209,11 +209,60 @@ msgstr ""
 "Seznamy pocházejí z veřejného projektu gluetun-servers na GitHubu a obnovují"
 " se jednou týdně."
 
-#: guide.py:56 plugin.py:112
+#: guide.py:56 sites.py:42
+msgid "Sites"
+msgstr "Weby"
+
+#: guide.py:57
+msgid ""
+"You can choose what goes through a VPN: everything, only some sites, or "
+"everything except some sites."
+msgstr ""
+"Můžete zvolit, co půjde přes VPN: vše, jen některé weby, nebo vše kromě "
+"některých webů."
+
+#: guide.py:58
+msgid ""
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the "
+"first row changes the choice."
+msgstr ""
+"MODRÉ na VPN, potom Weby používající tuto VPN. ZELENÉ přidá web, OK na "
+"prvním řádku změní volbu."
+
+#: guide.py:59
+msgid ""
+"Longer lists: write them in a text file, one site per line, copy it to /tmp "
+"or USB and press YELLOW."
+msgstr ""
+"Delší seznamy: napište je do textového souboru, jeden web na řádek, "
+"zkopírujte do /tmp nebo na USB a stiskněte ŽLUTÉ."
+
+#: guide.py:60
+msgid ""
+"With only some sites, channels and everything else keep the full speed of "
+"your line. If the VPN drops, those sites stop: they never use your normal "
+"line."
+msgstr ""
+"Jen s některými weby si kanály a vše ostatní zachovají plnou rychlost linky."
+" Když VPN vypadne, tyto weby se zastaví: nikdy nepoužijí běžnou linku."
+
+#: guide.py:62
+msgid ""
+"BLUE checks which way each site takes. A streaming service often uses "
+"several sites: if a video does not start, one is missing from the list."
+msgstr ""
+"MODRÉ zjistí, kudy jde každý web. Streamovací služba často používá více "
+"webů: když se video nespustí, některý v seznamu chybí."
+
+#: guide.py:64
+msgid "Apps that do not use the DNS of the box ignore the list."
+msgstr "Aplikace, které nepoužívají DNS přijímače, seznam ignorují."
+
+#: guide.py:66 plugin.py:117
 msgid "Settings"
 msgstr "Nastavení"
 
-#: guide.py:57 plugin.py:933
+#: guide.py:67 plugin.py:947
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
@@ -221,7 +270,7 @@ msgstr ""
 "Připojit při startu: po zapnutí přijímače se naposledy použitá VPN připojí "
 "sama."
 
-#: guide.py:58 plugin.py:935
+#: guide.py:68 plugin.py:949
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -231,7 +280,7 @@ msgstr ""
 "zadané adresy. \"Neměnit\" ponechá servery vaší sítě a poskytovatel "
 "internetu uvidí, které stránky otevíráte."
 
-#: guide.py:60 plugin.py:950
+#: guide.py:70 plugin.py:964
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -239,11 +288,11 @@ msgstr ""
 "Zobrazit veřejnou adresu: zeptá se ipinfo.io (nebo ip-api.com), jakou adresu"
 " vidí internet. Vypněte, pokud tento dotaz nechcete."
 
-#: guide.py:62 plugin.py:939
+#: guide.py:72 plugin.py:953
 msgid "Changes to the DNS apply from the next connection."
 msgstr "Změny DNS platí od příštího připojení."
 
-#: guide.py:63 plugin.py:942
+#: guide.py:73 plugin.py:956
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -251,7 +300,7 @@ msgstr ""
 "Restartovat streaming: když se VPN připojí nebo odpojí, sledovaný "
 "internetový kanál se sám spustí znovu s novou adresou."
 
-#: guide.py:65 plugin.py:945
+#: guide.py:75 plugin.py:959
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
@@ -259,7 +308,7 @@ msgstr ""
 "Upozornění na obrazovce: při sledování TV oznámí, když VPN vypadne a když se"
 " vrátí."
 
-#: guide.py:66 plugin.py:956
+#: guide.py:76 plugin.py:970
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -267,7 +316,7 @@ msgstr ""
 "Ladicí protokol: zapisuje vše, co plugin a OpenVPN dělají. Zapněte jen při "
 "hledání potíží. Jména a hesla se nikdy nezapisují."
 
-#: guide.py:68 plugin.py:959
+#: guide.py:78 plugin.py:973
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -275,11 +324,11 @@ msgstr ""
 "Složka protokolů: kam se ukládají protokoly a zprávy. Chybí-li disk, použije"
 " se /tmp."
 
-#: guide.py:70
+#: guide.py:80
 msgid "Tests and details"
 msgstr "Testy a podrobnosti"
 
-#: guide.py:71 plugin.py:657
+#: guide.py:81 plugin.py:671
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -287,7 +336,7 @@ msgstr ""
 "Test rychlosti: ZELENÉ měří stahování, odesílání a ping. MODRÉ porovná linku"
 " bez VPN a s VPN a pak vše vrátí zpět."
 
-#: guide.py:73 plugin.py:660
+#: guide.py:83 plugin.py:674
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -295,7 +344,7 @@ msgstr ""
 "Podrobnosti připojení: veřejná a místní adresa, tunel, šifrování, "
 "certifikáty, DNS a provoz, obnovované každé 2 sekundy."
 
-#: guide.py:75 plugin.py:663
+#: guide.py:85 plugin.py:677
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -305,7 +354,7 @@ msgstr ""
 "a IPv6. Poprvé jej udělejte bez VPN: plugin se tak naučí poznat vašeho "
 "poskytovatele."
 
-#: guide.py:77 plugin.py:666
+#: guide.py:87 plugin.py:680
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -313,11 +362,11 @@ msgstr ""
 "Ping: pokud to jde, měří se skutečným paketem OpenVPN. Chybí-li číslo, "
 "server na testy neodpovídá, ale může fungovat."
 
-#: guide.py:80
+#: guide.py:90
 msgid "Problems"
 msgstr "Potíže"
 
-#: guide.py:81
+#: guide.py:91
 msgid ""
 "Login rejected: check username and password (BLUE), capital letters "
 "included, and that the subscription is active."
@@ -325,14 +374,14 @@ msgstr ""
 "Přihlášení odmítnuto: zkontrolujte jméno a heslo (MODRÉ), i velká písmena, a"
 " zda je předplatné aktivní."
 
-#: guide.py:83
+#: guide.py:93
 msgid ""
 "Server not reachable: try another server, or a TCP configuration instead of "
 "UDP."
 msgstr ""
 "Server není dostupný: zkuste jiný server nebo konfiguraci TCP místo UDP."
 
-#: guide.py:84
+#: guide.py:94
 msgid ""
 "WireGuard does not answer: the key may have expired or the server may have "
 "changed. Download a new file from your provider. Some networks block it: try"
@@ -341,7 +390,7 @@ msgstr ""
 "WireGuard neodpovídá: klíč mohl vypršet nebo se změnil server. Stáhněte nový"
 " soubor od poskytovatele. Některé sítě ho blokují: zkuste OpenVPN s TCP."
 
-#: guide.py:86
+#: guide.py:96
 msgid ""
 "Server name not found: the box has no internet or its DNS does not answer. "
 "Disconnect and check the network."
@@ -349,7 +398,7 @@ msgstr ""
 "Název serveru nenalezen: přijímač nemá internet nebo jeho DNS neodpovídá. "
 "Odpojte VPN a zkontrolujte síť."
 
-#: guide.py:88
+#: guide.py:98
 msgid ""
 "Certificate not valid: check the date and time of the box, then download the"
 " files again from the provider."
@@ -357,7 +406,7 @@ msgstr ""
 "Neplatný certifikát: zkontrolujte datum a čas přijímače a stáhněte soubory "
 "od poskytovatele znovu."
 
-#: guide.py:90
+#: guide.py:100
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
@@ -365,7 +414,7 @@ msgstr ""
 "Připojeno, ale pomalé: vyberte bližší server. Šifrování je pro starší "
 "přijímače náročné."
 
-#: guide.py:91
+#: guide.py:101
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
@@ -373,7 +422,7 @@ msgstr ""
 "Kanály nebo karty s VPN nefungují: poskytovatel služby může adresy VPN "
 "blokovat. Odpojte VPN a zkuste to znovu."
 
-#: guide.py:93
+#: guide.py:103
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
@@ -381,54 +430,54 @@ msgstr ""
 "Testy > Protokoly a zpráva: MODRÉ připraví soubor bez adres a jmen pro dotaz"
 " na fóru."
 
-#: guide.py:134 plugin.py:184 plugin.py:965
+#: guide.py:144 plugin.py:189 plugin.py:979
 msgid "Guide"
 msgstr "Průvodce"
 
-#: guide.py:134 plugin.py:524 plugin.py:641 plugin.py:709 plugin.py:760
-#: plugin.py:872 plugin.py:917 plugin.py:1046 plugin.py:1117 tests.py:220
-#: tests.py:404 tests.py:514
+#: guide.py:144 plugin.py:540 plugin.py:655 plugin.py:723 plugin.py:774
+#: plugin.py:886 plugin.py:931 plugin.py:1060 plugin.py:1135 sites.py:42
+#: tests.py:223 tests.py:423 tests.py:533
 msgid "Back"
 msgstr "Zpět"
 
-#: guide.py:135
+#: guide.py:145
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "NAHORU / DOLŮ: téma   VLEVO / VPRAVO: posun"
 
-#: plugin.py:61 tests.py:488
+#: plugin.py:65 tests.py:507
 msgid "Connected"
 msgstr "Připojeno"
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Connecting..."
 msgstr "Připojování..."
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Trying again..."
 msgstr "Nový pokus..."
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected: error"
 msgstr "Nepřipojeno: chyba"
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected"
 msgstr "Nepřipojeno"
 
-#: plugin.py:70
+#: plugin.py:74
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr "Server odmítl přihlášení: zkontrolujte jméno a heslo (MODRÉ)."
 
-#: plugin.py:71
+#: plugin.py:75
 msgid "Server name not found: check the internet connection of the box."
 msgstr ""
 "Název serveru nenalezen: zkontrolujte připojení přijímače k internetu."
 
-#: plugin.py:72
+#: plugin.py:76
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr "Server neodpovídá. Zkuste jiný server nebo konfiguraci TCP."
 
-#: plugin.py:73
+#: plugin.py:77
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
@@ -436,59 +485,63 @@ msgstr ""
 "Neplatný certifikát: zkontrolujte datum a čas přijímače nebo stáhněte "
 "soubory znovu."
 
-#: plugin.py:74
+#: plugin.py:78
 msgid "The password of the private key is wrong."
 msgstr "Heslo soukromého klíče je nesprávné."
 
-#: plugin.py:75
+#: plugin.py:79
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr "Chybí síťový ovladač \"tun\": nainstalujte balíček kernel-module-tun."
 
-#: plugin.py:76
+#: plugin.py:80
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr "Server používá šifrování, které tento OpenVPN nepodporuje."
 
-#: plugin.py:77
+#: plugin.py:81
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN nepřijal volbu této konfigurace:"
 
-#: plugin.py:78 plugin.py:385
+#: plugin.py:82 plugin.py:392
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN není v tomto přijímači nainstalován."
 
-#: plugin.py:79
+#: plugin.py:83
 msgid "Missing files, put them next to the configuration:"
 msgstr "Chybějící soubory, vložte je vedle konfigurace:"
 
-#: plugin.py:80
+#: plugin.py:84
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
 msgstr "Server WireGuard neodpovídá: klíč mohl vypršet nebo ho síť blokuje."
 
-#: plugin.py:81
+#: plugin.py:85
 msgid "WireGuard cannot start on this box:"
 msgstr "WireGuard se na tomto přijímači nemůže spustit:"
 
-#: plugin.py:82
+#: plugin.py:86
+msgid "The list of sites cannot work on this box:"
+msgstr "Seznam webů nemůže na tomto přijímači fungovat:"
+
+#: plugin.py:87
 msgid "The box is not connected to the network."
 msgstr "Přijímač není připojen k síti."
 
-#: plugin.py:83
+#: plugin.py:88
 msgid "The configuration is damaged or incomplete:"
 msgstr "Konfigurace je poškozená nebo neúplná:"
 
-#: plugin.py:84
+#: plugin.py:89
 msgid "This name already exists:"
 msgstr "Tento název už existuje:"
 
-#: plugin.py:87
+#: plugin.py:92
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "VPN se zastavila: viz protokol připojení (MODRÉ)."
 
-#: plugin.py:95 ui.py:244
+#: plugin.py:100 sites.py:93 sites.py:127 ui.py:244
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -497,161 +550,170 @@ msgstr ""
 "Neočekávaná chyba:\n"
 "%s"
 
-#: plugin.py:111
+#: plugin.py:116
 msgid "My VPNs"
 msgstr "Moje VPN"
 
-#: plugin.py:111 plugin.py:665
+#: plugin.py:116 plugin.py:679
 #, python-format
 msgid "Ready: %d"
 msgstr "Připraveno: %d"
 
-#: plugin.py:111 plugin.py:342 plugin.py:760
+#: plugin.py:116 plugin.py:347 plugin.py:774
 msgid "Import"
 msgstr "Importovat"
 
-#: plugin.py:112
+#: plugin.py:117
 msgid "Tests"
 msgstr "Testy"
 
-#: plugin.py:112 plugin.py:656 tests.py:220
+#: plugin.py:117 plugin.py:670 tests.py:223
 msgid "Speed test"
 msgstr "Test rychlosti"
 
-#: plugin.py:112 plugin.py:954
+#: plugin.py:117 plugin.py:968
 msgid "LOG"
 msgstr "PROTOKOL"
 
-#: plugin.py:121 tests.py:373
+#: plugin.py:126 tests.py:389
 msgid "does not answer"
 msgstr "neodpovídá"
 
-#: plugin.py:133
+#: plugin.py:138
 msgid "Password of the VPN"
 msgstr "Heslo VPN"
 
-#: plugin.py:139
+#: plugin.py:144
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "Uživatelské jméno VPN (ne vždy to z webu)"
 
-#: plugin.py:147
+#: plugin.py:152
 msgid "Password of the private key"
 msgstr "Heslo soukromého klíče"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Exit"
 msgstr "Konec"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Edit"
 msgstr "Upravit"
 
-#: plugin.py:190
+#: plugin.py:195
 msgid "SELECTED VPN"
 msgstr "VYBRANÁ VPN"
 
-#: plugin.py:307
+#: plugin.py:312
 msgid "Import your first VPN"
 msgstr "Importujte svou první VPN"
 
-#: plugin.py:308
+#: plugin.py:313
 msgid "Copy the .ovpn or .conf files to /tmp or USB, then press OK"
 msgstr "Zkopírujte soubory .ovpn nebo .conf do /tmp či na USB a stiskněte OK"
 
-#: plugin.py:316
+#: plugin.py:321
 msgid "The traffic goes through your normal line"
 msgstr "Provoz jde přes vaši běžnou linku"
 
-#: plugin.py:325 plugin.py:659 tests.py:467
+#: plugin.py:330 plugin.py:673 tests.py:486
 msgid "Public address"
 msgstr "Veřejná adresa"
 
-#: plugin.py:325 tests.py:229 tests.py:468
+#: plugin.py:330 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "Místo"
 
-#: plugin.py:326 tests.py:469
+#: plugin.py:331 tests.py:488
 msgid "Provider"
 msgstr "Poskytovatel"
 
-#: plugin.py:326 tests.py:471
+#: plugin.py:331 tests.py:490
 msgid "Local address"
 msgstr "Místní adresa"
 
-#: plugin.py:327
+#: plugin.py:332
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:329 tests.py:456
+#: plugin.py:334 tests.py:475
 msgid "VPN address"
 msgstr "Adresa VPN"
 
-#: plugin.py:329 tests.py:453
+#: plugin.py:334 tests.py:472
 msgid "Connected for"
 msgstr "Doba připojení"
 
-#: plugin.py:330 tests.py:454
+#: plugin.py:335 tests.py:473
 msgid "Received / sent"
 msgstr "Přijato / odesláno"
 
-#: plugin.py:343 plugin.py:965
+#: plugin.py:348 plugin.py:979
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr "Kdykoli stiskněte HELP: průvodce vše vysvětlí krok za krokem."
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "not needed"
 msgstr "není potřeba"
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "missing"
 msgstr "chybí"
 
-#: plugin.py:348
+#: plugin.py:353
 msgid "Login"
 msgstr "Přihlášení"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Disconnect"
 msgstr "Odpojit"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Connect"
 msgstr "Připojit"
 
-#: plugin.py:352 plugin.py:373 plugin.py:481 plugin.py:533 plugin.py:828
-#: plugin.py:1133 plugin.py:1148 tests.py:527
+#: plugin.py:357 plugin.py:380 plugin.py:497 plugin.py:549 plugin.py:842
+#: plugin.py:1151 plugin.py:1166 sites.py:122 sites.py:141 tests.py:313
+#: tests.py:548
 msgid "Please wait..."
 msgstr "Čekejte..."
 
-#: plugin.py:354 plugin.py:592 plugin.py:720
+#: plugin.py:359 plugin.py:608 plugin.py:734
 msgid "Measuring the ping of the servers..."
 msgstr "Měření pingu serverů..."
 
-#: plugin.py:358
+#: plugin.py:363
+msgid ""
+"Only the sites of its list use this VPN. The address above is that of your "
+"normal line."
+msgstr ""
+"Tuto VPN používají jen weby ze seznamu. Adresa nahoře patří vaší běžné "
+"lince."
+
+#: plugin.py:365
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: odpojit. Toto okno můžete zavřít, VPN zůstane zapnutá."
 
-#: plugin.py:360
+#: plugin.py:367
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "Připojování: obvykle trvá méně než 20 sekund."
 
-#: plugin.py:362
+#: plugin.py:369
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: připojit. Budete vyzváni k zadání jména a hesla."
 
-#: plugin.py:364
+#: plugin.py:371
 msgid ""
-"OK: connect. BLUE: other servers, login, rename, delete. CH+ / CH-: the "
-"other cards."
+"OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
+"the other cards."
 msgstr ""
-"OK: připojit. MODRÉ: další servery, přihlášení, přejmenovat, smazat. CH+ / "
-"CH-: ostatní karty."
+"OK: připojit. MODRÉ: další servery, weby, přihlášení, přejmenovat, smazat. "
+"CH+ / CH-: ostatní karty."
 
-#: plugin.py:386
+#: plugin.py:393
 msgid "Install it now from the image feed?"
 msgstr "Nainstalovat nyní z feedu image?"
 
-#: plugin.py:393
+#: plugin.py:400
 msgid ""
 "Another OpenVPN is already running, started by another plugin or by the system.\n"
 "Stop it and remove it from the startup?"
@@ -659,62 +721,66 @@ msgstr ""
 "Už běží jiný OpenVPN, spuštěný jiným pluginem nebo systémem.\n"
 "Zastavit jej a odebrat ze spouštění?"
 
-#: plugin.py:419
+#: plugin.py:426
 msgid "Installing OpenVPN"
 msgstr "Instalace OpenVPN"
 
-#: plugin.py:427
+#: plugin.py:434
 msgid "Choose another server"
 msgstr "Zvolit jiný server"
 
-#: plugin.py:429
+#: plugin.py:435
+msgid "Sites that use this VPN"
+msgstr "Weby používající tuto VPN"
+
+#: plugin.py:437
 msgid "Username and password"
 msgstr "Jméno a heslo"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Rename"
 msgstr "Přejmenovat"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Delete"
 msgstr "Smazat"
 
-#: plugin.py:430 plugin.py:668 plugin.py:1046
+#: plugin.py:438 plugin.py:682 plugin.py:1060
 msgid "Logs and report"
 msgstr "Protokoly a zpráva"
 
-#: plugin.py:445
+#: plugin.py:456
 msgid "Disconnect this VPN first."
 msgstr "Nejprve tuto VPN odpojte."
 
-#: plugin.py:447
+#: plugin.py:458
 msgid "New name"
 msgstr "Nový název"
 
-#: plugin.py:449
+#: plugin.py:460
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "Smazat %s včetně certifikátů a přihlášení?"
 
-#: plugin.py:524
+#: plugin.py:540
 msgid "servers"
 msgstr "servery"
 
-#: plugin.py:562
+#: plugin.py:578
 #, python-format
 msgid "servers: %d"
 msgstr "servery: %d"
 
-#: plugin.py:564
+#: plugin.py:580
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "Zvolte zemi. Nová VPN použije přihlášení nebo klíč z %s."
 
-#: plugin.py:574
+#: plugin.py:590
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: vytvoří VPN s tímto serverem. Nejrychlejší je nahoře."
 
-#: plugin.py:575 plugin.py:729
+#: plugin.py:591 plugin.py:743
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -722,47 +788,47 @@ msgstr ""
 "Při zapnuté VPN se ostatní servery měří přes tunel: pro skutečné hodnoty VPN"
 " odpojte."
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "All the servers"
 msgstr "Všechny servery"
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "Only the free ones"
 msgstr "Jen bezplatné"
 
-#: plugin.py:582
+#: plugin.py:598
 msgid "No server found."
 msgstr "Žádný server nenalezen."
 
-#: plugin.py:641
+#: plugin.py:655
 msgid "Open"
 msgstr "Otevřít"
 
-#: plugin.py:655 tests.py:90 tests.py:172 tests.py:231
+#: plugin.py:669 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "Bez VPN"
 
-#: plugin.py:655 tests.py:90 tests.py:176 tests.py:232
+#: plugin.py:669 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "S VPN"
 
-#: plugin.py:659 tests.py:404
+#: plugin.py:673 tests.py:423
 msgid "Connection details"
 msgstr "Podrobnosti připojení"
 
-#: plugin.py:659 tests.py:456
+#: plugin.py:673 tests.py:475
 msgid "TUNNEL"
 msgstr "TUNEL"
 
-#: plugin.py:662 tests.py:404 tests.py:514
+#: plugin.py:676 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "Test soukromí"
 
-#: plugin.py:665 plugin.py:709
+#: plugin.py:679 plugin.py:723
 msgid "Ping of the servers"
 msgstr "Ping serverů"
 
-#: plugin.py:669 plugin.py:961
+#: plugin.py:683 plugin.py:975
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
@@ -770,27 +836,27 @@ msgstr ""
 "Zobrazí protokoly. MODRÉ připraví zprávu bez adres a jmen ke zveřejnění na "
 "fóru."
 
-#: plugin.py:709 tests.py:514
+#: plugin.py:723 tests.py:533
 msgid "Repeat"
 msgstr "Opakovat"
 
-#: plugin.py:728
+#: plugin.py:742
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "Nejrychlejší server je nahoře. OK: přejít na tuto VPN."
 
-#: plugin.py:760
+#: plugin.py:774
 msgid "Mark all"
 msgstr "Označit vše"
 
-#: plugin.py:760 plugin.py:872
+#: plugin.py:774 plugin.py:886
 msgid "Choose folder"
 msgstr "Vybrat složku"
 
-#: plugin.py:763
+#: plugin.py:777
 msgid "HOW TO DO IT"
 msgstr "JAK NA TO"
 
-#: plugin.py:765
+#: plugin.py:779
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -798,119 +864,119 @@ msgstr ""
 "1. Zkopírujte soubory poskytovatele do /tmp nebo na USB: .ovpn s "
 "certifikáty, .conf pro WireGuard nebo zip."
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "2. OK marks the ones you want."
 msgstr "2. OK označí ty, které chcete."
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "3. GREEN imports them."
 msgstr "3. ZELENÉ je importuje."
 
-#: plugin.py:767
+#: plugin.py:781
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "Potom můžete originály smazat: kopie zůstane v přijímači."
 
-#: plugin.py:780
+#: plugin.py:794
 msgid "Searching..."
 msgstr "Hledání..."
 
-#: plugin.py:794
+#: plugin.py:808
 #, python-format
 msgid "Configurations found: %d"
 msgstr "Nalezené konfigurace: %d"
 
-#: plugin.py:795
+#: plugin.py:809
 msgid "Nothing found. BLUE: choose the folder where the files are."
 msgstr "Nic nenalezeno. MODRÉ: vyberte složku se soubory."
 
-#: plugin.py:805
+#: plugin.py:819
 msgid "already present"
 msgstr "již existuje"
 
-#: plugin.py:847
+#: plugin.py:861
 #, python-format
 msgid "Imported: %d"
 msgstr "Importováno: %d"
 
-#: plugin.py:856
+#: plugin.py:870
 msgid "This VPN needs username and password. Type them now?"
 msgstr "Tato VPN vyžaduje jméno a heslo. Zadat nyní?"
 
-#: plugin.py:872
+#: plugin.py:886
 msgid "Search here"
 msgstr "Hledat zde"
 
-#: plugin.py:917
+#: plugin.py:931
 msgid "Change"
 msgstr "Změnit"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "Yes"
 msgstr "Ano"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "No"
 msgstr "Ne"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "From the VPN"
 msgstr "Z VPN"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Custom"
 msgstr "Vlastní"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Do not change"
 msgstr "Neměnit"
 
-#: plugin.py:931
+#: plugin.py:945
 msgid "CONNECTION"
 msgstr "PŘIPOJENÍ"
 
-#: plugin.py:932
+#: plugin.py:946
 msgid "Connect at startup"
 msgstr "Připojit při startu"
 
-#: plugin.py:934
+#: plugin.py:948
 msgid "DNS servers"
 msgstr "Servery DNS"
 
-#: plugin.py:940 tests.py:452 tests.py:467
+#: plugin.py:954 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "Název"
 
-#: plugin.py:941
+#: plugin.py:955
 msgid "Restart the streaming"
 msgstr "Restartovat streaming"
 
-#: plugin.py:944
+#: plugin.py:958
 msgid "Notices on screen"
 msgstr "Upozornění na obrazovce"
 
-#: plugin.py:946
+#: plugin.py:960
 msgid "OTHER"
 msgstr "OSTATNÍ"
 
-#: plugin.py:947
+#: plugin.py:961
 msgid "Order of the list"
 msgstr "Pořadí seznamu"
 
-#: plugin.py:948
+#: plugin.py:962
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr ""
 "Pořadí seznamu: podle názvu, nebo podle pingu s nejrychlejším serverem "
 "nahoře."
 
-#: plugin.py:949
+#: plugin.py:963
 msgid "Show public address"
 msgstr "Zobrazit veřejnou adresu"
 
-#: plugin.py:952
+#: plugin.py:966
 msgid "Show in the extensions menu"
 msgstr "Zobrazit v nabídce rozšíření"
 
-#: plugin.py:953
+#: plugin.py:967
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -918,56 +984,56 @@ msgstr ""
 "Otevírá OpenVpnManager z nabídky rozšíření (na mnoha přijímačích dlouhé "
 "MODRÉ). Pro použití restartujte GUI."
 
-#: plugin.py:955 plugin.py:1046 plugin.py:1057
+#: plugin.py:969 plugin.py:1060 plugin.py:1071
 msgid "Debug log"
 msgstr "Ladicí protokol"
 
-#: plugin.py:958
+#: plugin.py:972
 msgid "Log folder"
 msgstr "Složka protokolů"
 
-#: plugin.py:960
+#: plugin.py:974
 msgid "View logs"
 msgstr "Zobrazit protokoly"
 
-#: plugin.py:962 plugin.py:963 plugin.py:1117
+#: plugin.py:976 plugin.py:977 plugin.py:1135
 msgid "Information and updates"
 msgstr "Informace a aktualizace"
 
-#: plugin.py:1008
+#: plugin.py:1022
 msgid "Use this folder"
 msgstr "Použít tuto složku"
 
-#: plugin.py:1024
+#: plugin.py:1038
 msgid "This folder is read-only: choose another one."
 msgstr "Tato složka je jen pro čtení: vyberte jinou."
 
-#: plugin.py:1036
+#: plugin.py:1050 sites.py:110
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "Toto není platná adresa: %s"
 
-#: plugin.py:1046 tests.py:404
+#: plugin.py:1060 tests.py:423
 msgid "Refresh"
 msgstr "Obnovit"
 
-#: plugin.py:1046
+#: plugin.py:1060
 msgid "Prepare report"
 msgstr "Připravit zprávu"
 
-#: plugin.py:1057
+#: plugin.py:1071
 msgid "Connection log"
 msgstr "Protokol připojení"
 
-#: plugin.py:1064
+#: plugin.py:1078
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "Protokol je prázdný. Zapněte ladicí protokol v nastavení."
 
-#: plugin.py:1065
+#: plugin.py:1079
 msgid "The log is empty: connect a VPN first."
 msgstr "Protokol je prázdný: nejprve připojte VPN."
 
-#: plugin.py:1097
+#: plugin.py:1115
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -976,144 +1042,264 @@ msgstr ""
 "Zpráva uložena v %s\n"
 "Adresy, jména a přihlášení jsou skryté, ale před zveřejněním ji přečtěte."
 
-#: plugin.py:1117
+#: plugin.py:1135
 msgid "Check for updates"
 msgstr "Zkontrolovat aktualizace"
 
-#: plugin.py:1122
+#: plugin.py:1140
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "Nezávislý plugin, není spojen s OpenVPN Inc."
 
-#: plugin.py:1123
+#: plugin.py:1141
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "Líbí se vám tento plugin? Pozvěte mě na kávu!"
 
-#: plugin.py:1125
+#: plugin.py:1143
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "ZELENÉ: hledá novou verzi na GitHubu."
 
-#: plugin.py:1138
+#: plugin.py:1156
 msgid "Install"
 msgstr "Instalovat"
 
-#: plugin.py:1139
+#: plugin.py:1157
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "Je dostupná verze %s. ŽLUTÉ ji nainstaluje."
 
-#: plugin.py:1140
+#: plugin.py:1158
 msgid "You have the latest version."
 msgstr "Máte nejnovější verzi."
 
-#: plugin.py:1143
+#: plugin.py:1161
 #, python-format
 msgid "Update not possible: %s"
 msgstr "Aktualizace se nezdařila: %s"
 
-#: plugin.py:1155
+#: plugin.py:1173
 msgid "Update installed. Restart the GUI now?"
 msgstr "Aktualizace nainstalována. Restartovat GUI nyní?"
 
-#: plugin.py:1195
+#: plugin.py:1217
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the sites of its list are stopped until it comes"
+" back."
+msgstr "VPN %s byla přerušena: weby z jejího seznamu stojí, dokud se nevrátí."
+
+#: plugin.py:1219
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "VPN %s byla přerušena: provoz může jít bez ochrany."
 
-#: plugin.py:1198
+#: plugin.py:1222
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "VPN %s je znovu připojena."
 
-#: plugin.py:1239
+#: plugin.py:1268
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN a WireGuard jednoduše"
 
-#: tests.py:33
+#: sites.py:17
+msgid "All the traffic"
+msgstr "Veškerý provoz"
+
+#: sites.py:17
+msgid "Only these sites"
+msgstr "Jen tyto weby"
+
+#: sites.py:17
+msgid "All except these sites"
+msgstr "Vše kromě těchto webů"
+
+#: sites.py:42
+msgid "Add"
+msgstr "Přidat"
+
+#: sites.py:42 sites.py:133
+msgid "Load a file"
+msgstr "Načíst soubor"
+
+#: sites.py:42
+msgid "Check"
+msgstr "Zkontrolovat"
+
+#: sites.py:50
+msgid "This VPN is used for"
+msgstr "Tato VPN slouží pro"
+
+#: sites.py:57 tests.py:587
+msgid "no address"
+msgstr "žádná adresa"
+
+#: sites.py:57
+msgid "normal line"
+msgstr "běžná linka"
+
+#: sites.py:63
+msgid ""
+"Everything goes through the VPN. Press OK to choose only some sites, or all "
+"except some."
+msgstr ""
+"Vše jde přes VPN. Stiskněte OK a zvolte jen některé weby, nebo vše kromě "
+"některých."
+
+#: sites.py:64
+msgid ""
+"Only the sites of the list go through the VPN: channels, EPG and everything else use your normal line, at full speed.\n"
+"\n"
+"If the VPN drops, these sites stop and do not use your normal line."
+msgstr ""
+"Přes VPN jdou jen weby ze seznamu: kanály, EPG a vše ostatní používají běžnou linku plnou rychlostí.\n"
+"\n"
+"Když VPN vypadne, tyto weby se zastaví a běžnou linku nepoužijí."
+
+#: sites.py:66
+msgid ""
+"Everything goes through the VPN, except the sites of the list, which use "
+"your normal line."
+msgstr "Vše jde přes VPN kromě webů ze seznamu, které používají běžnou linku."
+
+#: sites.py:67
+msgid ""
+"A site also includes everything under it: site.com is good for www.site.com "
+"and video.site.com."
+msgstr ""
+"Web zahrnuje i vše pod ním: web.com platí pro www.web.com i video.web.com."
+
+#: sites.py:71
+msgid ""
+"GREEN adds a site. YELLOW loads them from a text file, one per line, in /tmp"
+" or USB."
+msgstr ""
+"ZELENÉ přidá web. ŽLUTÉ je načte z textového souboru, jeden na řádek, z /tmp"
+" nebo USB."
+
+#: sites.py:73
+msgid "The list is not used now: choose the first row and press OK."
+msgstr "Seznam se teď nepoužívá: zvolte první řádek a stiskněte OK."
+
+#: sites.py:75
+msgid "OK on a site removes it."
+msgstr "OK na webu ho odebere."
+
+#: sites.py:75 sites.py:140
+msgid "The changes apply when you leave this window."
+msgstr "Změny začnou platit po opuštění tohoto okna."
+
+#: sites.py:85
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "Odebrat %s ze seznamu?"
+
+#: sites.py:103
+msgid "Site, for example site.com"
+msgstr "Web, například web.com"
+
+#: sites.py:118
+#, python-format
+msgid "Sites added: %d"
+msgstr "Přidané weby: %d"
+
+#: sites.py:131
+msgid ""
+"No list found. Write the sites in a text file, one per line, and copy it to "
+"/tmp or USB."
+msgstr ""
+"Žádný seznam nenalezen. Napište weby do textového souboru, jeden na řádek, a"
+" zkopírujte ho do /tmp nebo na USB."
+
+#: sites.py:147
+msgid "Green: the site takes the right way."
+msgstr "Zelená: web jde správnou cestou."
+
+#: tests.py:34
 #, python-format
 msgid "%d d"
 msgstr "%d d"
 
-#: tests.py:91
+#: tests.py:93
 msgid "Measuring the ping..."
 msgstr "Měření pingu..."
 
-#: tests.py:95
+#: tests.py:97
 msgid "Testing the download..."
 msgstr "Test stahování..."
 
-#: tests.py:96
+#: tests.py:98
 msgid "Testing the upload..."
 msgstr "Test odesílání..."
 
-#: tests.py:121
+#: tests.py:124
 msgid "Looking for the closest server..."
 msgstr "Hledání nejbližšího serveru..."
 
-#: tests.py:131
+#: tests.py:134
 msgid "No test server answers: check the internet connection."
 msgstr ""
 "Žádný testovací server neodpovídá: zkontrolujte připojení k internetu."
 
-#: tests.py:141
+#: tests.py:144
 msgid "Disconnecting the VPN..."
 msgstr "Odpojování VPN..."
 
-#: tests.py:148
+#: tests.py:151
 msgid "Connecting the VPN..."
 msgstr "Připojování VPN..."
 
-#: tests.py:160
+#: tests.py:163
 msgid "The VPN did not connect: the comparison was not completed."
 msgstr "VPN se nepřipojila: porovnání není úplné."
 
-#: tests.py:170
+#: tests.py:173
 #, python-format
 msgid ""
 "The traffic still goes through a VPN (%s): the line cannot be measured."
 msgstr "Provoz stále jde přes VPN (%s): linku nelze změřit."
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Start"
 msgstr "Spustit"
 
-#: tests.py:220 tests.py:229 tests.py:349 tests.py:452
+#: tests.py:223 tests.py:232 tests.py:365 tests.py:471
 msgid "Server"
 msgstr "Server"
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Compare"
 msgstr "Porovnat"
 
-#: tests.py:222
+#: tests.py:225
 msgid "DOWNLOAD"
 msgstr "STAHOVÁNÍ"
 
-#: tests.py:222
+#: tests.py:225
 msgid "UPLOAD"
 msgstr "ODESÍLÁNÍ"
 
-#: tests.py:228
+#: tests.py:231
 msgid "COMPARISON"
 msgstr "POROVNÁNÍ"
 
-#: tests.py:230
+#: tests.py:233
 msgid "Date"
 msgstr "Datum"
 
-#: tests.py:255
+#: tests.py:259
 msgid "Press GREEN to start the test"
 msgstr "Stiskněte ZELENÉ pro spuštění testu"
 
-#: tests.py:256 tests.py:283 tests.py:378
+#: tests.py:260 tests.py:290 tests.py:394
 #, python-format
 msgid "Server: %s"
 msgstr "Server: %s"
 
-#: tests.py:256 tests.py:369
+#: tests.py:260 tests.py:385
 msgid "automatic, the closest one"
 msgstr "automaticky, nejbližší"
 
-#: tests.py:302
+#: tests.py:315
 msgid ""
 "The two tests used different servers, so they cannot be compared. BLUE "
 "repeats both on the same server."
@@ -1121,76 +1307,83 @@ msgstr ""
 "Oba testy použily různé servery, proto je nelze porovnat. MODRÉ zopakuje oba"
 " na stejném serveru."
 
-#: tests.py:304
+#: tests.py:317
 msgid ""
 "Both tests came out from the same public address: the traffic does not go "
 "through this VPN."
 msgstr "Oba testy vyšly ze stejné veřejné adresy: provoz nejde přes tuto VPN."
 
-#: tests.py:306
+#: tests.py:319
 #, python-format
 msgid "With the VPN you keep %d%% of the download speed of your line."
 msgstr "S VPN si zachováte %d%% rychlosti stahování své linky."
 
-#: tests.py:311
+#: tests.py:324
 msgid ""
 "BLUE: measures the line without VPN and then with the VPN, and shows the "
 "difference."
 msgstr "MODRÉ: změří linku bez VPN a pak s VPN a ukáže rozdíl."
 
-#: tests.py:317
+#: tests.py:330
 msgid "The test did not work: try another server (YELLOW)."
 msgstr "Test se nezdařil: zkuste jiný server (ŽLUTÉ)."
 
-#: tests.py:318
+#: tests.py:331
 msgid "Excellent: enough for 4K streaming."
 msgstr "Výborné: stačí pro streaming 4K."
 
-#: tests.py:319
+#: tests.py:332
 msgid "Good: enough for Full HD, 4K may stop."
 msgstr "Dobré: stačí pro Full HD, 4K se může zastavovat."
 
-#: tests.py:320
+#: tests.py:333
 msgid "Enough for HD, Full HD may stop."
 msgstr "Stačí pro HD, Full HD se může zastavovat."
 
-#: tests.py:320
+#: tests.py:333
 msgid "Slow: only SD streaming."
 msgstr "Pomalé: jen streaming SD."
 
-#: tests.py:322
+#: tests.py:335
 msgid "The delay changes a lot: live channels may freeze."
 msgstr "Zpoždění hodně kolísá: živé kanály mohou zamrzat."
 
-#: tests.py:324
+#: tests.py:337
 msgid "High ping: changing channel may be slow."
 msgstr "Vysoký ping: přepínání kanálů může být pomalé."
 
-#: tests.py:331
+#: tests.py:344
 msgid "Stopping..."
 msgstr "Zastavování..."
 
-#: tests.py:339
+#: tests.py:354
 msgid "Stop"
 msgstr "Zastavit"
 
-#: tests.py:354 tests.py:362 tests.py:533
+#: tests.py:370 tests.py:378 tests.py:558
 msgid "Test stopped"
 msgstr "Test přerušen"
 
-#: tests.py:354
+#: tests.py:370
 msgid "Test completed"
 msgstr "Test dokončen"
 
-#: tests.py:379
+#: tests.py:395
 msgid "Server of the speed test"
 msgstr "Server testu rychlosti"
 
-#: tests.py:385
+#: tests.py:401
 msgid "First choose a VPN that is ready to connect."
 msgstr "Nejprve vyberte VPN připravenou k připojení."
 
-#: tests.py:387
+#: tests.py:403
+msgid ""
+"This VPN carries only the sites of its list: the speed test always measures "
+"your normal line."
+msgstr ""
+"Tato VPN přenáší jen weby ze seznamu: test rychlosti vždy měří běžnou linku."
+
+#: tests.py:406
 #, python-format
 msgid ""
 "The speed is measured twice: without VPN and with %s.\n"
@@ -1199,115 +1392,115 @@ msgstr ""
 "Rychlost se měří dvakrát: bez VPN a s %s.\n"
 "Při prvním testu jde provoz vaší běžnou linkou, mimo VPN. Pokračovat?"
 
-#: tests.py:404
+#: tests.py:423
 msgid "Save to file"
 msgstr "Uložit do souboru"
 
-#: tests.py:444
+#: tests.py:463
 msgid "VPN CONNECTION"
 msgstr "PŘIPOJENÍ VPN"
 
-#: tests.py:444
+#: tests.py:463
 msgid "State"
 msgstr "Stav"
 
-#: tests.py:451 tests.py:488
+#: tests.py:470 tests.py:507
 msgid "through the VPN"
 msgstr "přes VPN"
 
-#: tests.py:451 tests.py:487
+#: tests.py:470 tests.py:506
 msgid "outside the VPN"
 msgstr "mimo VPN"
 
-#: tests.py:452
+#: tests.py:471
 msgid "Server address"
 msgstr "Adresa serveru"
 
-#: tests.py:453
+#: tests.py:472
 msgid "Protocol"
 msgstr "Protokol"
 
-#: tests.py:455
+#: tests.py:474
 msgid "Speed now"
 msgstr "Aktuální rychlost"
 
-#: tests.py:456
+#: tests.py:475
 msgid "Internet traffic"
 msgstr "Internetový provoz"
 
-#: tests.py:457 tests.py:471
+#: tests.py:476 tests.py:490
 msgid "Subnet mask"
 msgstr "Maska sítě"
 
-#: tests.py:457 tests.py:472
+#: tests.py:476 tests.py:491
 msgid "Gateway"
 msgstr "Brána"
 
-#: tests.py:458 tests.py:472
+#: tests.py:477 tests.py:491
 msgid "Interface"
 msgstr "Rozhraní"
 
-#: tests.py:458
+#: tests.py:477
 msgid "Encryption"
 msgstr "Šifrování"
 
-#: tests.py:459
+#: tests.py:478
 msgid "Program"
 msgstr "Program"
 
-#: tests.py:460
+#: tests.py:479
 msgid "Server certificate"
 msgstr "Certifikát serveru"
 
-#: tests.py:461
+#: tests.py:480
 msgid "DNS of the VPN"
 msgstr "DNS z VPN"
 
-#: tests.py:467
+#: tests.py:486
 msgid "SEEN FROM THE INTERNET"
 msgstr "VIDĚNO Z INTERNETU"
 
-#: tests.py:468
+#: tests.py:487
 msgid "Region"
 msgstr "Region"
 
-#: tests.py:470
+#: tests.py:489
 msgid "Time zone"
 msgstr "Časové pásmo"
 
-#: tests.py:471
+#: tests.py:490
 msgid "HOME NETWORK"
 msgstr "DOMÁCÍ SÍŤ"
 
-#: tests.py:473
+#: tests.py:492
 msgid "Link"
 msgstr "Linka"
 
-#: tests.py:473
+#: tests.py:492
 msgid "DNS in use"
 msgstr "Používané DNS"
 
-#: tests.py:474 tests.py:487
+#: tests.py:493 tests.py:506
 msgid "active outside the VPN"
 msgstr "aktivní mimo VPN"
 
-#: tests.py:474
+#: tests.py:493
 msgid "not active"
 msgstr "neaktivní"
 
-#: tests.py:475
+#: tests.py:494
 msgid "BOX"
 msgstr "PŘIJÍMAČ"
 
-#: tests.py:475
+#: tests.py:494
 msgid "Image"
 msgstr "Image"
 
-#: tests.py:476
+#: tests.py:495
 msgid "not installed"
 msgstr "není nainstalován"
 
-#: tests.py:499
+#: tests.py:518
 #, python-format
 msgid ""
 "Saved in %s\n"
@@ -1316,17 +1509,23 @@ msgstr ""
 "Uloženo v %s\n"
 "Soubor obsahuje vaše skutečné adresy: nezveřejňujte jej."
 
-#: tests.py:518
+#: tests.py:537
 msgid "DNS SERVERS THAT ANSWER FOR YOU"
 msgstr "SERVERY DNS, KTERÉ ODPOVÍDAJÍ ZA VÁS"
 
-#: tests.py:519
+#: tests.py:538
 msgid ""
 "The DNS test uses the public service bash.ws, the address comes from "
 "ipinfo.io."
 msgstr "Test DNS používá veřejnou službu bash.ws, adresa pochází z ipinfo.io."
 
-#: tests.py:539
+#: tests.py:552
+msgid ""
+"Only the sites of the list use this VPN: here you see which way each one "
+"takes."
+msgstr "Tuto VPN používají jen weby ze seznamu: zde vidíte, kudy každý jde."
+
+#: tests.py:564
 msgid ""
 "Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
 " again."
@@ -1334,51 +1533,51 @@ msgstr ""
 "Nelze určit: jednou odpojte VPN, zopakujte test, pak ji připojte a zkuste to"
 " znovu."
 
-#: tests.py:541
+#: tests.py:566
 msgid "VPN connected"
 msgstr "VPN připojena"
 
-#: tests.py:541
+#: tests.py:566
 msgid "The tunnel is active."
 msgstr "Tunel je aktivní."
 
-#: tests.py:542
+#: tests.py:567
 msgid "The VPN is off: sites and provider see your normal line."
 msgstr "VPN je vypnutá: weby i poskytovatel vidí vaši běžnou linku."
 
-#: tests.py:543
+#: tests.py:568
 msgid "Hidden address"
 msgstr "Skrytá adresa"
 
-#: tests.py:543
+#: tests.py:568
 msgid "Sites see the address of the VPN and not yours."
 msgstr "Weby vidí adresu VPN, ne vaši."
 
-#: tests.py:544
+#: tests.py:569
 msgid "Sites see the address of your line."
 msgstr "Weby vidí adresu vaší linky."
 
-#: tests.py:545
+#: tests.py:570
 msgid "Traffic in the tunnel"
 msgstr "Provoz v tunelu"
 
-#: tests.py:545
+#: tests.py:570
 msgid "All the internet traffic goes through the VPN."
 msgstr "Veškerý internetový provoz jde přes VPN."
 
-#: tests.py:546
+#: tests.py:571
 msgid "The internet traffic does not go through the VPN."
 msgstr "Internetový provoz nejde přes VPN."
 
-#: tests.py:547
+#: tests.py:572
 msgid "Protected DNS"
 msgstr "Chráněné DNS"
 
-#: tests.py:547
+#: tests.py:572
 msgid "Your internet provider does not see the names of the sites you open."
 msgstr "Poskytovatel internetu nevidí názvy webů, které otevíráte."
 
-#: tests.py:549
+#: tests.py:574
 msgid ""
 "Your internet provider can see the names of the sites you open. Settings > "
 "DNS servers."
@@ -1386,28 +1585,44 @@ msgstr ""
 "Poskytovatel internetu může vidět názvy webů, které otevíráte. Nastavení > "
 "Servery DNS."
 
-#: tests.py:550
+#: tests.py:575
 msgid "No IPv6 address outside the VPN."
 msgstr "Žádná adresa IPv6 mimo VPN."
 
-#: tests.py:551
+#: tests.py:576
 msgid ""
 "An IPv6 address is active outside the VPN: turn IPv6 off in the network "
 "settings."
 msgstr "Adresa IPv6 je aktivní mimo VPN: vypněte IPv6 v nastavení sítě."
 
-#: tests.py:570
+#: tests.py:587
+msgid "It goes through the VPN."
+msgstr "Jde přes VPN."
+
+#: tests.py:588
+msgid "It uses your normal line."
+msgstr "Používá běžnou linku."
+
+#: tests.py:592
+msgid "All the sites use the VPN"
+msgstr "Všechny weby používají VPN"
+
+#: tests.py:592
+msgid "Some sites do not use the VPN"
+msgstr "Některé weby nepoužívají VPN"
+
+#: tests.py:611
 msgid "Everything is protected"
 msgstr "Vše je chráněno"
 
-#: tests.py:570
+#: tests.py:611
 msgid "Some data is visible"
 msgstr "Některé údaje jsou vidět"
 
-#: tests.py:571
+#: tests.py:612
 msgid "No problem found, but a check is missing"
 msgstr "Žádný problém nenalezen, ale jedna kontrola chybí"
 
-#: tests.py:574
+#: tests.py:615
 msgid "The DNS test did not answer."
 msgstr "Test DNS neodpověděl."

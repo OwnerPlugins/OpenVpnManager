@@ -23,11 +23,12 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from enigma import BT_SCALE
 from twisted.internet.threads import deferToThread
 
-from . import _, __build__, __version__, countries, debug, engine, netinfo, servers, wireguard
+from . import _, __build__, __version__, countries, debug, engine, netinfo, servers, split, wireguard
 from .guide import GuideScreen
 from .ui import BaseScreen, Flag, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
     tab_bar, IMG, DOT, LEFT, RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_WHITE, C_YELLOW, C_GREEN, \
     C_ORANGE, C_RED, C_INFO
+from .sites import SitesScreen, summary
 from .tests import DetailsScreen, PrivacyScreen, SpeedScreen, amount, duration, speed, speed_running
 
 PLUGIN_NAME = "OpenVpnManager"
@@ -82,6 +83,7 @@ def problem_text(code, detail=""):
         "missing": _("Missing files, put them next to the configuration:"),
         "handshake": _("The WireGuard server does not answer: the key may have expired, or the network blocks it."),
         "wgengine": _("WireGuard cannot start on this box:"),
+        "split": _("The list of sites cannot work on this box:"),
         "network": _("The box is not connected to the network."),
         "broken": _("The configuration is damaged or incomplete:"),
         "exists": _("This name already exists:"),
@@ -270,7 +272,7 @@ class VpnHome(LoginMixin, BaseScreen):
                 self.ip = info
                 self.drawStatus()
                 p = next((x for x in self.profiles if x.name == self.status["name"]), None)
-                if p and self.status["state"] == "connected" and countries.remember(p, info.get("country")):
+                if p and self.status["state"] == "connected" and engine.carries_all() and countries.remember(p, info.get("country")):
                     now = self.current()
                     self.reload(now.name if now else None)
         deferToThread(netinfo.public_ip).addCallbacks(got, lambda f: None)
@@ -348,7 +350,7 @@ class VpnHome(LoginMixin, BaseScreen):
         login = _("not needed") if not p.uses_login else _("missing") if p.needs_login() else p.username()
         self["selname"].setText(fit(p.name, 632, 30))
         self["selinfo"].setText("%s\n%s" % (fit(label_of(p) + DOT + p.server, 632, 21),
-                                            fit("%s: %s" % (_("Login"), login), 632, 21)))
+                                            fit(summary(p) or "%s: %s" % (_("Login"), login), 632, 21)))
         active = p.name == s["name"] and s["state"] != "failed"
         self["key_green"].setText(_("Disconnect") if active else _("Connect"))
         if self.busy:
@@ -357,6 +359,8 @@ class VpnHome(LoginMixin, BaseScreen):
             hint = _("Measuring the ping of the servers...")
         elif s["name"] and s["state"] in ("failed", "retrying"):
             hint = problem_text(s.get("problem"), s.get("detail"))
+        elif active and s["state"] == "connected" and split.mode_of(p) == "only":
+            hint = _("Only the sites of its list use this VPN. The address above is that of your normal line.")
         elif active and s["state"] == "connected":
             hint = _("OK: disconnect. You can close this window, the VPN stays on.")
         elif active:
@@ -364,7 +368,7 @@ class VpnHome(LoginMixin, BaseScreen):
         elif p.needs_login():
             hint = _("OK: connect. Username and password will be asked.")
         else:
-            hint = _("OK: connect. BLUE: other servers, login, rename, delete. CH+ / CH-: the other cards.")
+            hint = _("OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: the other cards.")
         self["hint"].setText(hint)
 
     # ------------------------------------------------------------ connect / disconnect
@@ -428,6 +432,7 @@ class VpnHome(LoginMixin, BaseScreen):
         if not p:
             return
         rows = [(_("Choose another server"), "server")] if servers.provider_of(p) else []
+        rows.append((_("Sites that use this VPN"), "sites"))
         if p.uses_login:
             rows.append((_("Username and password"), "login"))
         rows += [(_("Rename"), "rename"), (_("Delete"), "delete"), (_("Logs and report"), "log")]
@@ -442,6 +447,9 @@ class VpnHome(LoginMixin, BaseScreen):
             self.session.open(LogScreen)
         elif key == "server":
             self.openCB(lambda name=None: self.reload(name or p.name), ServersScreen, p, self.status["state"] == "connected")
+        elif key == "sites":
+            self.openCB(lambda changed=False: self.sitesDone(p.name, changed), SitesScreen, p,
+                        p.name == self.status["name"] and self.status["state"] == "connected")
         elif key == "login":
             self.askLogin([p.name], self.reloadSame)
         elif p.name == self.status["name"] and self.status["state"] != "failed":
@@ -451,6 +459,11 @@ class VpnHome(LoginMixin, BaseScreen):
         elif key == "delete":
             self.openCB(self.deleted, MessageBox, _("Delete %s with its certificates and login?") % p.name,
                         MessageBox.TYPE_YESNO, default=False)
+
+    def sitesDone(self, name, changed):
+        self.reload(name)
+        if changed and name == self.status["name"] and self.status["state"] != "failed" and not self.busy:
+            self.connect(name)  # the new list needs a new connection
 
     def reloadSame(self):
         p = self.current()
@@ -1078,7 +1091,7 @@ class LogScreen(BaseScreen):
     def report(self):
         words, confs = [], []
         for p in engine.profiles():
-            words += [p.name, p.server, p.username()]
+            words += [p.name, p.server, p.username()] + split.load(p)[1]
             skip = False
             for line in engine.read_text(os.path.join(p.dir, p.conf)).split("\n"):
                 line = re.sub(r"^(\w*(?:Key|Address|DNS|Endpoint))\s*=.*", r"\1 = ...", line)
@@ -1179,6 +1192,7 @@ class Watcher(object):
     def __init__(self, session):
         self.session, self.monitor = session, engine.Monitor()
         self.state, self.dropped = self.monitor.poll()["state"], False
+        self.fixing = False
         self.timer = Timer(self.tick)
         self.timer.start(5000)
 
@@ -1189,6 +1203,9 @@ class Watcher(object):
             debug.error("watcher")
 
     def check(self):
+        if not self.fixing and engine.active().get("split"):
+            self.fixing = True
+            deferToThread(split.ensure).addBoth(self.fixed)
         s = self.monitor.poll()
         old, new = self.state, s["state"]
         if old == new:
@@ -1197,7 +1214,9 @@ class Watcher(object):
         debug.log("state: %s -> %s %s %s" % (old, new, s["name"] or "", s.get("detail") or s.get("problem") or ""))
         if old == "connected" and new in ("retrying", "failed"):
             self.dropped = True
-            self.notice(_("The VPN %s was interrupted: the traffic may go out without protection.") % s["name"])
+            self.notice((_("The VPN %s was interrupted: the sites of its list are stopped until it comes back.")
+                         if engine.active().get("split") == "only" else
+                         _("The VPN %s was interrupted: the traffic may go out without protection.")) % s["name"])
         elif new == "connected" and self.dropped:
             self.dropped = False
             self.notice(_("The VPN %s is connected again.") % s["name"])
@@ -1205,6 +1224,9 @@ class Watcher(object):
             self.dropped = False
         if cfg.restart_stream.value and "connected" in (old, new) and new in ("connected", "off"):
             self.restartStream()
+
+    def fixed(self, _result):
+        self.fixing = False
 
     def notice(self, text):
         if cfg.notices.value:

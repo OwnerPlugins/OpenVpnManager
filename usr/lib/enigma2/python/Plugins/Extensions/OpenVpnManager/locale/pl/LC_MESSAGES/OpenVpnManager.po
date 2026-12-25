@@ -84,17 +84,17 @@ msgstr ""
 
 #: guide.py:29
 msgid ""
-"YELLOW: ping of the servers. BLUE: other servers, login, rename and delete "
-"the highlighted VPN, logs."
+"YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
+"delete the highlighted VPN, logs."
 msgstr ""
-"ŻÓŁTY: ping serwerów. NIEBIESKI: inne serwery, logowanie, zmiana nazwy i "
-"usuwanie zaznaczonej VPN, dzienniki."
+"ŻÓŁTY: ping serwerów. NIEBIESKI: inne serwery, strony, logowanie, zmiana "
+"nazwy i usuwanie zaznaczonej VPN, dzienniki."
 
 #: guide.py:30
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: zamyka to okno, VPN pozostaje połączony."
 
-#: guide.py:31 plugin.py:964
+#: guide.py:31 plugin.py:978
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: wersja, aktualizacje i jak wesprzeć projekt."
 
@@ -210,11 +210,60 @@ msgstr ""
 "Listy pochodzą z publicznego projektu gluetun-servers na GitHubie i są "
 "odświeżane raz w tygodniu."
 
-#: guide.py:56 plugin.py:112
+#: guide.py:56 sites.py:42
+msgid "Sites"
+msgstr "Strony"
+
+#: guide.py:57
+msgid ""
+"You can choose what goes through a VPN: everything, only some sites, or "
+"everything except some sites."
+msgstr ""
+"Możesz wybrać, co idzie przez VPN: wszystko, tylko niektóre strony albo "
+"wszystko oprócz niektórych stron."
+
+#: guide.py:58
+msgid ""
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the "
+"first row changes the choice."
+msgstr ""
+"NIEBIESKI na VPN, potem Strony używające tej VPN. ZIELONY dodaje stronę, OK "
+"w pierwszym wierszu zmienia wybór."
+
+#: guide.py:59
+msgid ""
+"Longer lists: write them in a text file, one site per line, copy it to /tmp "
+"or USB and press YELLOW."
+msgstr ""
+"Dłuższe listy: zapisz je w pliku tekstowym, jedna strona w wierszu, skopiuj "
+"do /tmp lub na USB i naciśnij ŻÓŁTY."
+
+#: guide.py:60
+msgid ""
+"With only some sites, channels and everything else keep the full speed of "
+"your line. If the VPN drops, those sites stop: they never use your normal "
+"line."
+msgstr ""
+"Przy wybranych stronach kanały i cała reszta zachowują pełną prędkość łącza."
+" Gdy VPN padnie, te strony się zatrzymają: nigdy nie użyją zwykłego łącza."
+
+#: guide.py:62
+msgid ""
+"BLUE checks which way each site takes. A streaming service often uses "
+"several sites: if a video does not start, one is missing from the list."
+msgstr ""
+"NIEBIESKI sprawdza, którędy idzie każda strona. Serwis streamingowy często "
+"używa kilku stron: jeśli film nie startuje, którejś brakuje na liście."
+
+#: guide.py:64
+msgid "Apps that do not use the DNS of the box ignore the list."
+msgstr "Aplikacje, które nie używają DNS dekodera, pomijają listę."
+
+#: guide.py:66 plugin.py:117
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: guide.py:57 plugin.py:933
+#: guide.py:67 plugin.py:947
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
@@ -222,7 +271,7 @@ msgstr ""
 "Łącz przy starcie: po uruchomieniu dekodera ostatnio używany VPN połączy się"
 " sam."
 
-#: guide.py:58 plugin.py:935
+#: guide.py:68 plugin.py:949
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -232,7 +281,7 @@ msgstr ""
 "wpisanych adresów. \"Nie zmieniaj\" zostawia serwery twojej sieci, a "
 "dostawca internetu widzi, jakie strony otwierasz."
 
-#: guide.py:60 plugin.py:950
+#: guide.py:70 plugin.py:964
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -240,11 +289,11 @@ msgstr ""
 "Pokaż adres publiczny: pyta ipinfo.io (lub ip-api.com), jaki adres widzi "
 "internet. Wyłącz, jeśli nie chcesz tego zapytania."
 
-#: guide.py:62 plugin.py:939
+#: guide.py:72 plugin.py:953
 msgid "Changes to the DNS apply from the next connection."
 msgstr "Zmiany DNS działają od następnego połączenia."
 
-#: guide.py:63 plugin.py:942
+#: guide.py:73 plugin.py:956
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -252,7 +301,7 @@ msgstr ""
 "Uruchom streaming ponownie: gdy VPN łączy się lub rozłącza, oglądany kanał "
 "internetowy sam startuje od nowa z nowym adresem."
 
-#: guide.py:65 plugin.py:945
+#: guide.py:75 plugin.py:959
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
@@ -260,7 +309,7 @@ msgstr ""
 "Powiadomienia na ekranie: podczas oglądania TV informuje, gdy VPN się zerwie"
 " i gdy wróci."
 
-#: guide.py:66 plugin.py:956
+#: guide.py:76 plugin.py:970
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -269,7 +318,7 @@ msgstr ""
 " tylko do szukania problemu. Nazwy użytkowników i hasła nigdy nie są "
 "zapisywane."
 
-#: guide.py:68 plugin.py:959
+#: guide.py:78 plugin.py:973
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -277,11 +326,11 @@ msgstr ""
 "Folder dzienników: miejsce zapisu dzienników i raportów. Gdy brakuje dysku, "
 "używany jest /tmp."
 
-#: guide.py:70
+#: guide.py:80
 msgid "Tests and details"
 msgstr "Testy i szczegóły"
 
-#: guide.py:71 plugin.py:657
+#: guide.py:81 plugin.py:671
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -289,7 +338,7 @@ msgstr ""
 "Test prędkości: ZIELONY mierzy pobieranie, wysyłanie i ping. NIEBIESKI "
 "porównuje łącze bez VPN i z VPN, a potem przywraca poprzedni stan."
 
-#: guide.py:73 plugin.py:660
+#: guide.py:83 plugin.py:674
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -297,7 +346,7 @@ msgstr ""
 "Szczegóły połączenia: adres publiczny i lokalny, tunel, szyfrowanie, "
 "certyfikaty, DNS i ruch, odświeżane co 2 sekundy."
 
-#: guide.py:75 plugin.py:663
+#: guide.py:85 plugin.py:677
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -307,7 +356,7 @@ msgstr ""
 "DNS i IPv6. Za pierwszym razem zrób go bez VPN: wtyczka nauczy się "
 "rozpoznawać twojego dostawcę."
 
-#: guide.py:77 plugin.py:666
+#: guide.py:87 plugin.py:680
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -315,11 +364,11 @@ msgstr ""
 "Ping: w miarę możliwości mierzony prawdziwym pakietem OpenVPN. Brak liczby "
 "oznacza, że serwer nie odpowiada na testy, ale może działać."
 
-#: guide.py:80
+#: guide.py:90
 msgid "Problems"
 msgstr "Problemy"
 
-#: guide.py:81
+#: guide.py:91
 msgid ""
 "Login rejected: check username and password (BLUE), capital letters "
 "included, and that the subscription is active."
@@ -327,7 +376,7 @@ msgstr ""
 "Logowanie odrzucone: sprawdź nazwę użytkownika i hasło (NIEBIESKI), także "
 "wielkie litery, oraz czy abonament jest aktywny."
 
-#: guide.py:83
+#: guide.py:93
 msgid ""
 "Server not reachable: try another server, or a TCP configuration instead of "
 "UDP."
@@ -335,7 +384,7 @@ msgstr ""
 "Serwer nieosiągalny: spróbuj innego serwera albo konfiguracji TCP zamiast "
 "UDP."
 
-#: guide.py:84
+#: guide.py:94
 msgid ""
 "WireGuard does not answer: the key may have expired or the server may have "
 "changed. Download a new file from your provider. Some networks block it: try"
@@ -345,7 +394,7 @@ msgstr ""
 "Pobierz nowy plik od dostawcy. Niektóre sieci go blokują: spróbuj OpenVPN z "
 "TCP."
 
-#: guide.py:86
+#: guide.py:96
 msgid ""
 "Server name not found: the box has no internet or its DNS does not answer. "
 "Disconnect and check the network."
@@ -353,7 +402,7 @@ msgstr ""
 "Nie znaleziono nazwy serwera: dekoder nie ma internetu lub jego DNS nie "
 "odpowiada. Rozłącz i sprawdź sieć."
 
-#: guide.py:88
+#: guide.py:98
 msgid ""
 "Certificate not valid: check the date and time of the box, then download the"
 " files again from the provider."
@@ -361,7 +410,7 @@ msgstr ""
 "Nieprawidłowy certyfikat: sprawdź datę i godzinę dekodera, a potem pobierz "
 "pliki od dostawcy ponownie."
 
-#: guide.py:90
+#: guide.py:100
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
@@ -369,7 +418,7 @@ msgstr ""
 "Połączono, ale wolno: wybierz bliższy serwer. Szyfrowanie mocno obciąża "
 "starsze dekodery."
 
-#: guide.py:91
+#: guide.py:101
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
@@ -377,7 +426,7 @@ msgstr ""
 "Kanały lub karty nie działają z VPN: dostawca usługi może blokować adresy "
 "VPN. Rozłącz i spróbuj ponownie."
 
-#: guide.py:93
+#: guide.py:103
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
@@ -385,55 +434,55 @@ msgstr ""
 "Testy > Dzienniki i raport: NIEBIESKI przygotuje plik bez adresów i nazw, "
 "aby poprosić o pomoc na forum."
 
-#: guide.py:134 plugin.py:184 plugin.py:965
+#: guide.py:144 plugin.py:189 plugin.py:979
 msgid "Guide"
 msgstr "Przewodnik"
 
-#: guide.py:134 plugin.py:524 plugin.py:641 plugin.py:709 plugin.py:760
-#: plugin.py:872 plugin.py:917 plugin.py:1046 plugin.py:1117 tests.py:220
-#: tests.py:404 tests.py:514
+#: guide.py:144 plugin.py:540 plugin.py:655 plugin.py:723 plugin.py:774
+#: plugin.py:886 plugin.py:931 plugin.py:1060 plugin.py:1135 sites.py:42
+#: tests.py:223 tests.py:423 tests.py:533
 msgid "Back"
 msgstr "Wstecz"
 
-#: guide.py:135
+#: guide.py:145
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "GÓRA / DÓŁ: temat   LEWO / PRAWO: przewijanie"
 
-#: plugin.py:61 tests.py:488
+#: plugin.py:65 tests.py:507
 msgid "Connected"
 msgstr "Połączono"
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Connecting..."
 msgstr "Łączenie..."
 
-#: plugin.py:61
+#: plugin.py:65
 msgid "Trying again..."
 msgstr "Ponowna próba..."
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected: error"
 msgstr "Brak połączenia: błąd"
 
-#: plugin.py:62
+#: plugin.py:66
 msgid "Not connected"
 msgstr "Brak połączenia"
 
-#: plugin.py:70
+#: plugin.py:74
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr ""
 "Serwer odrzucił logowanie: sprawdź nazwę użytkownika i hasło (NIEBIESKI)."
 
-#: plugin.py:71
+#: plugin.py:75
 msgid "Server name not found: check the internet connection of the box."
 msgstr ""
 "Nie znaleziono nazwy serwera: sprawdź połączenie internetowe dekodera."
 
-#: plugin.py:72
+#: plugin.py:76
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr "Serwer nie odpowiada. Spróbuj innego serwera lub konfiguracji TCP."
 
-#: plugin.py:73
+#: plugin.py:77
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
@@ -441,60 +490,64 @@ msgstr ""
 "Nieprawidłowy certyfikat: sprawdź datę i godzinę dekodera albo pobierz pliki"
 " ponownie."
 
-#: plugin.py:74
+#: plugin.py:78
 msgid "The password of the private key is wrong."
 msgstr "Hasło klucza prywatnego jest nieprawidłowe."
 
-#: plugin.py:75
+#: plugin.py:79
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr "Brak sterownika sieci \"tun\": zainstaluj pakiet kernel-module-tun."
 
-#: plugin.py:76
+#: plugin.py:80
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr "Serwer używa szyfrowania, którego ten OpenVPN nie obsługuje."
 
-#: plugin.py:77
+#: plugin.py:81
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN nie akceptuje opcji tej konfiguracji:"
 
-#: plugin.py:78 plugin.py:385
+#: plugin.py:82 plugin.py:392
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN nie jest zainstalowany na tym dekoderze."
 
-#: plugin.py:79
+#: plugin.py:83
 msgid "Missing files, put them next to the configuration:"
 msgstr "Brakujące pliki, umieść je obok konfiguracji:"
 
-#: plugin.py:80
+#: plugin.py:84
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
 msgstr ""
 "Serwer WireGuard nie odpowiada: klucz mógł wygasnąć albo sieć go blokuje."
 
-#: plugin.py:81
+#: plugin.py:85
 msgid "WireGuard cannot start on this box:"
 msgstr "WireGuard nie może się uruchomić na tym dekoderze:"
 
-#: plugin.py:82
+#: plugin.py:86
+msgid "The list of sites cannot work on this box:"
+msgstr "Lista stron nie może działać na tym dekoderze:"
+
+#: plugin.py:87
 msgid "The box is not connected to the network."
 msgstr "Dekoder nie jest połączony z siecią."
 
-#: plugin.py:83
+#: plugin.py:88
 msgid "The configuration is damaged or incomplete:"
 msgstr "Konfiguracja jest uszkodzona lub niepełna:"
 
-#: plugin.py:84
+#: plugin.py:89
 msgid "This name already exists:"
 msgstr "Ta nazwa już istnieje:"
 
-#: plugin.py:87
+#: plugin.py:92
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "VPN została zatrzymana: zobacz dziennik połączenia (NIEBIESKI)."
 
-#: plugin.py:95 ui.py:244
+#: plugin.py:100 sites.py:93 sites.py:127 ui.py:244
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -503,162 +556,171 @@ msgstr ""
 "Nieoczekiwany błąd:\n"
 "%s"
 
-#: plugin.py:111
+#: plugin.py:116
 msgid "My VPNs"
 msgstr "Moje VPN"
 
-#: plugin.py:111 plugin.py:665
+#: plugin.py:116 plugin.py:679
 #, python-format
 msgid "Ready: %d"
 msgstr "Gotowe: %d"
 
-#: plugin.py:111 plugin.py:342 plugin.py:760
+#: plugin.py:116 plugin.py:347 plugin.py:774
 msgid "Import"
 msgstr "Importuj"
 
-#: plugin.py:112
+#: plugin.py:117
 msgid "Tests"
 msgstr "Testy"
 
-#: plugin.py:112 plugin.py:656 tests.py:220
+#: plugin.py:117 plugin.py:670 tests.py:223
 msgid "Speed test"
 msgstr "Test prędkości"
 
-#: plugin.py:112 plugin.py:954
+#: plugin.py:117 plugin.py:968
 msgid "LOG"
 msgstr "DZIENNIK"
 
-#: plugin.py:121 tests.py:373
+#: plugin.py:126 tests.py:389
 msgid "does not answer"
 msgstr "nie odpowiada"
 
-#: plugin.py:133
+#: plugin.py:138
 msgid "Password of the VPN"
 msgstr "Hasło VPN"
 
-#: plugin.py:139
+#: plugin.py:144
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "Nazwa użytkownika VPN (nie zawsze ta ze strony)"
 
-#: plugin.py:147
+#: plugin.py:152
 msgid "Password of the private key"
 msgstr "Hasło klucza prywatnego"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Exit"
 msgstr "Wyjście"
 
-#: plugin.py:180
+#: plugin.py:185
 msgid "Edit"
 msgstr "Edytuj"
 
-#: plugin.py:190
+#: plugin.py:195
 msgid "SELECTED VPN"
 msgstr "WYBRANY VPN"
 
-#: plugin.py:307
+#: plugin.py:312
 msgid "Import your first VPN"
 msgstr "Zaimportuj swój pierwszy VPN"
 
-#: plugin.py:308
+#: plugin.py:313
 msgid "Copy the .ovpn or .conf files to /tmp or USB, then press OK"
 msgstr "Skopiuj pliki .ovpn lub .conf do /tmp albo na USB i naciśnij OK"
 
-#: plugin.py:316
+#: plugin.py:321
 msgid "The traffic goes through your normal line"
 msgstr "Ruch idzie przez zwykłe łącze"
 
-#: plugin.py:325 plugin.py:659 tests.py:467
+#: plugin.py:330 plugin.py:673 tests.py:486
 msgid "Public address"
 msgstr "Adres publiczny"
 
-#: plugin.py:325 tests.py:229 tests.py:468
+#: plugin.py:330 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "Miejsce"
 
-#: plugin.py:326 tests.py:469
+#: plugin.py:331 tests.py:488
 msgid "Provider"
 msgstr "Dostawca"
 
-#: plugin.py:326 tests.py:471
+#: plugin.py:331 tests.py:490
 msgid "Local address"
 msgstr "Adres lokalny"
 
-#: plugin.py:327
+#: plugin.py:332
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:329 tests.py:456
+#: plugin.py:334 tests.py:475
 msgid "VPN address"
 msgstr "Adres VPN"
 
-#: plugin.py:329 tests.py:453
+#: plugin.py:334 tests.py:472
 msgid "Connected for"
 msgstr "Czas połączenia"
 
-#: plugin.py:330 tests.py:454
+#: plugin.py:335 tests.py:473
 msgid "Received / sent"
 msgstr "Odebrano / wysłano"
 
-#: plugin.py:343 plugin.py:965
+#: plugin.py:348 plugin.py:979
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr ""
 "W każdej chwili naciśnij HELP: przewodnik wyjaśnia wszystko krok po kroku."
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "not needed"
 msgstr "niepotrzebne"
 
-#: plugin.py:345
+#: plugin.py:350
 msgid "missing"
 msgstr "brak"
 
-#: plugin.py:348
+#: plugin.py:353
 msgid "Login"
 msgstr "Logowanie"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Disconnect"
 msgstr "Rozłącz"
 
-#: plugin.py:350
+#: plugin.py:355
 msgid "Connect"
 msgstr "Połącz"
 
-#: plugin.py:352 plugin.py:373 plugin.py:481 plugin.py:533 plugin.py:828
-#: plugin.py:1133 plugin.py:1148 tests.py:527
+#: plugin.py:357 plugin.py:380 plugin.py:497 plugin.py:549 plugin.py:842
+#: plugin.py:1151 plugin.py:1166 sites.py:122 sites.py:141 tests.py:313
+#: tests.py:548
 msgid "Please wait..."
 msgstr "Proszę czekać..."
 
-#: plugin.py:354 plugin.py:592 plugin.py:720
+#: plugin.py:359 plugin.py:608 plugin.py:734
 msgid "Measuring the ping of the servers..."
 msgstr "Mierzenie pingu serwerów..."
 
-#: plugin.py:358
+#: plugin.py:363
+msgid ""
+"Only the sites of its list use this VPN. The address above is that of your "
+"normal line."
+msgstr ""
+"Tylko strony z listy używają tej VPN. Adres powyżej należy do zwykłego "
+"łącza."
+
+#: plugin.py:365
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: rozłącz. Możesz zamknąć to okno, VPN pozostanie włączony."
 
-#: plugin.py:360
+#: plugin.py:367
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "Łączenie: zwykle trwa mniej niż 20 sekund."
 
-#: plugin.py:362
+#: plugin.py:369
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: połącz. Pojawi się pytanie o nazwę użytkownika i hasło."
 
-#: plugin.py:364
+#: plugin.py:371
 msgid ""
-"OK: connect. BLUE: other servers, login, rename, delete. CH+ / CH-: the "
-"other cards."
+"OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
+"the other cards."
 msgstr ""
-"OK: połącz. NIEBIESKI: inne serwery, logowanie, zmiana nazwy, usuwanie. CH+ "
-"/ CH-: pozostałe karty."
+"OK: połącz. NIEBIESKI: inne serwery, strony, logowanie, zmiana nazwy, "
+"usuwanie. CH+ / CH-: pozostałe karty."
 
-#: plugin.py:386
+#: plugin.py:393
 msgid "Install it now from the image feed?"
 msgstr "Zainstalować teraz z feedu obrazu?"
 
-#: plugin.py:393
+#: plugin.py:400
 msgid ""
 "Another OpenVPN is already running, started by another plugin or by the system.\n"
 "Stop it and remove it from the startup?"
@@ -666,62 +728,66 @@ msgstr ""
 "Działa już inny OpenVPN, uruchomiony przez inną wtyczkę lub system.\n"
 "Zatrzymać go i usunąć z autostartu?"
 
-#: plugin.py:419
+#: plugin.py:426
 msgid "Installing OpenVPN"
 msgstr "Instalowanie OpenVPN"
 
-#: plugin.py:427
+#: plugin.py:434
 msgid "Choose another server"
 msgstr "Wybierz inny serwer"
 
-#: plugin.py:429
+#: plugin.py:435
+msgid "Sites that use this VPN"
+msgstr "Strony używające tej VPN"
+
+#: plugin.py:437
 msgid "Username and password"
 msgstr "Nazwa użytkownika i hasło"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Rename"
 msgstr "Zmień nazwę"
 
-#: plugin.py:430
+#: plugin.py:438
 msgid "Delete"
 msgstr "Usuń"
 
-#: plugin.py:430 plugin.py:668 plugin.py:1046
+#: plugin.py:438 plugin.py:682 plugin.py:1060
 msgid "Logs and report"
 msgstr "Dzienniki i raport"
 
-#: plugin.py:445
+#: plugin.py:456
 msgid "Disconnect this VPN first."
 msgstr "Najpierw rozłącz ten VPN."
 
-#: plugin.py:447
+#: plugin.py:458
 msgid "New name"
 msgstr "Nowa nazwa"
 
-#: plugin.py:449
+#: plugin.py:460
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "Usunąć %s wraz z certyfikatami i danymi logowania?"
 
-#: plugin.py:524
+#: plugin.py:540
 msgid "servers"
 msgstr "serwery"
 
-#: plugin.py:562
+#: plugin.py:578
 #, python-format
 msgid "servers: %d"
 msgstr "serwery: %d"
 
-#: plugin.py:564
+#: plugin.py:580
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "Wybierz kraj. Nowa VPN użyje logowania lub klucza z %s."
 
-#: plugin.py:574
+#: plugin.py:590
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: tworzy VPN z tym serwerem. Najszybszy jest na górze."
 
-#: plugin.py:575 plugin.py:729
+#: plugin.py:591 plugin.py:743
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -729,47 +795,47 @@ msgstr ""
 "Przy włączonym VPN inne serwery są mierzone przez tunel: rozłącz, aby "
 "zobaczyć prawdziwe wartości."
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "All the servers"
 msgstr "Wszystkie serwery"
 
-#: plugin.py:580
+#: plugin.py:596
 msgid "Only the free ones"
 msgstr "Tylko darmowe"
 
-#: plugin.py:582
+#: plugin.py:598
 msgid "No server found."
 msgstr "Nie znaleziono serwera."
 
-#: plugin.py:641
+#: plugin.py:655
 msgid "Open"
 msgstr "Otwórz"
 
-#: plugin.py:655 tests.py:90 tests.py:172 tests.py:231
+#: plugin.py:669 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "Bez VPN"
 
-#: plugin.py:655 tests.py:90 tests.py:176 tests.py:232
+#: plugin.py:669 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "Z VPN"
 
-#: plugin.py:659 tests.py:404
+#: plugin.py:673 tests.py:423
 msgid "Connection details"
 msgstr "Szczegóły połączenia"
 
-#: plugin.py:659 tests.py:456
+#: plugin.py:673 tests.py:475
 msgid "TUNNEL"
 msgstr "TUNEL"
 
-#: plugin.py:662 tests.py:404 tests.py:514
+#: plugin.py:676 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "Test prywatności"
 
-#: plugin.py:665 plugin.py:709
+#: plugin.py:679 plugin.py:723
 msgid "Ping of the servers"
 msgstr "Ping serwerów"
 
-#: plugin.py:669 plugin.py:961
+#: plugin.py:683 plugin.py:975
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
@@ -777,27 +843,27 @@ msgstr ""
 "Pokazuje dzienniki. NIEBIESKI tworzy raport bez adresów i nazw do publikacji"
 " na forum."
 
-#: plugin.py:709 tests.py:514
+#: plugin.py:723 tests.py:533
 msgid "Repeat"
 msgstr "Powtórz"
 
-#: plugin.py:728
+#: plugin.py:742
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "Najszybszy serwer jest na górze. OK: przejdź do tego VPN."
 
-#: plugin.py:760
+#: plugin.py:774
 msgid "Mark all"
 msgstr "Zaznacz wszystkie"
 
-#: plugin.py:760 plugin.py:872
+#: plugin.py:774 plugin.py:886
 msgid "Choose folder"
 msgstr "Wybierz folder"
 
-#: plugin.py:763
+#: plugin.py:777
 msgid "HOW TO DO IT"
 msgstr "JAK TO ZROBIĆ"
 
-#: plugin.py:765
+#: plugin.py:779
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -805,118 +871,118 @@ msgstr ""
 "1. Skopiuj pliki dostawcy do /tmp lub na USB: .ovpn z certyfikatami, .conf "
 "WireGuard albo zip."
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "2. OK marks the ones you want."
 msgstr "2. OK zaznacza wybrane."
 
-#: plugin.py:766
+#: plugin.py:780
 msgid "3. GREEN imports them."
 msgstr "3. ZIELONY je importuje."
 
-#: plugin.py:767
+#: plugin.py:781
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "Potem możesz usunąć oryginały: kopia zostaje w dekoderze."
 
-#: plugin.py:780
+#: plugin.py:794
 msgid "Searching..."
 msgstr "Szukanie..."
 
-#: plugin.py:794
+#: plugin.py:808
 #, python-format
 msgid "Configurations found: %d"
 msgstr "Znalezione konfiguracje: %d"
 
-#: plugin.py:795
+#: plugin.py:809
 msgid "Nothing found. BLUE: choose the folder where the files are."
 msgstr "Nic nie znaleziono. NIEBIESKI: wybierz folder z plikami."
 
-#: plugin.py:805
+#: plugin.py:819
 msgid "already present"
 msgstr "już istnieje"
 
-#: plugin.py:847
+#: plugin.py:861
 #, python-format
 msgid "Imported: %d"
 msgstr "Zaimportowano: %d"
 
-#: plugin.py:856
+#: plugin.py:870
 msgid "This VPN needs username and password. Type them now?"
 msgstr "Ten VPN wymaga nazwy użytkownika i hasła. Wpisać teraz?"
 
-#: plugin.py:872
+#: plugin.py:886
 msgid "Search here"
 msgstr "Szukaj tutaj"
 
-#: plugin.py:917
+#: plugin.py:931
 msgid "Change"
 msgstr "Zmień"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "Yes"
 msgstr "Tak"
 
-#: plugin.py:929
+#: plugin.py:943
 msgid "No"
 msgstr "Nie"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "From the VPN"
 msgstr "Z VPN"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Custom"
 msgstr "Własne"
 
-#: plugin.py:930
+#: plugin.py:944
 msgid "Do not change"
 msgstr "Nie zmieniaj"
 
-#: plugin.py:931
+#: plugin.py:945
 msgid "CONNECTION"
 msgstr "POŁĄCZENIE"
 
-#: plugin.py:932
+#: plugin.py:946
 msgid "Connect at startup"
 msgstr "Łącz przy starcie"
 
-#: plugin.py:934
+#: plugin.py:948
 msgid "DNS servers"
 msgstr "Serwery DNS"
 
-#: plugin.py:940 tests.py:452 tests.py:467
+#: plugin.py:954 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "Nazwa"
 
-#: plugin.py:941
+#: plugin.py:955
 msgid "Restart the streaming"
 msgstr "Uruchom streaming ponownie"
 
-#: plugin.py:944
+#: plugin.py:958
 msgid "Notices on screen"
 msgstr "Powiadomienia na ekranie"
 
-#: plugin.py:946
+#: plugin.py:960
 msgid "OTHER"
 msgstr "INNE"
 
-#: plugin.py:947
+#: plugin.py:961
 msgid "Order of the list"
 msgstr "Kolejność listy"
 
-#: plugin.py:948
+#: plugin.py:962
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr ""
 "Kolejność listy: według nazwy lub pingu, z najszybszym serwerem na początku."
 
-#: plugin.py:949
+#: plugin.py:963
 msgid "Show public address"
 msgstr "Pokaż adres publiczny"
 
-#: plugin.py:952
+#: plugin.py:966
 msgid "Show in the extensions menu"
 msgstr "Pokaż w menu rozszerzeń"
 
-#: plugin.py:953
+#: plugin.py:967
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -924,56 +990,56 @@ msgstr ""
 "Otwiera OpenVpnManager z menu rozszerzeń (długi NIEBIESKI na wielu "
 "dekoderach). Uruchom ponownie GUI, aby zastosować."
 
-#: plugin.py:955 plugin.py:1046 plugin.py:1057
+#: plugin.py:969 plugin.py:1060 plugin.py:1071
 msgid "Debug log"
 msgstr "Dziennik debugowania"
 
-#: plugin.py:958
+#: plugin.py:972
 msgid "Log folder"
 msgstr "Folder dzienników"
 
-#: plugin.py:960
+#: plugin.py:974
 msgid "View logs"
 msgstr "Pokaż dzienniki"
 
-#: plugin.py:962 plugin.py:963 plugin.py:1117
+#: plugin.py:976 plugin.py:977 plugin.py:1135
 msgid "Information and updates"
 msgstr "Informacje i aktualizacje"
 
-#: plugin.py:1008
+#: plugin.py:1022
 msgid "Use this folder"
 msgstr "Użyj tego folderu"
 
-#: plugin.py:1024
+#: plugin.py:1038
 msgid "This folder is read-only: choose another one."
 msgstr "Ten folder jest tylko do odczytu: wybierz inny."
 
-#: plugin.py:1036
+#: plugin.py:1050 sites.py:110
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "To nie jest prawidłowy adres: %s"
 
-#: plugin.py:1046 tests.py:404
+#: plugin.py:1060 tests.py:423
 msgid "Refresh"
 msgstr "Odśwież"
 
-#: plugin.py:1046
+#: plugin.py:1060
 msgid "Prepare report"
 msgstr "Utwórz raport"
 
-#: plugin.py:1057
+#: plugin.py:1071
 msgid "Connection log"
 msgstr "Dziennik połączenia"
 
-#: plugin.py:1064
+#: plugin.py:1078
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "Dziennik jest pusty. Włącz dziennik debugowania w ustawieniach."
 
-#: plugin.py:1065
+#: plugin.py:1079
 msgid "The log is empty: connect a VPN first."
 msgstr "Dziennik jest pusty: najpierw połącz VPN."
 
-#: plugin.py:1097
+#: plugin.py:1115
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -982,143 +1048,267 @@ msgstr ""
 "Raport zapisano w %s\n"
 "Adresy, nazwy i dane logowania są ukryte, ale przeczytaj go przed publikacją."
 
-#: plugin.py:1117
+#: plugin.py:1135
 msgid "Check for updates"
 msgstr "Sprawdź aktualizacje"
 
-#: plugin.py:1122
+#: plugin.py:1140
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "Niezależna wtyczka, niezwiązana z OpenVPN Inc."
 
-#: plugin.py:1123
+#: plugin.py:1141
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "Podoba ci się ta wtyczka? Postaw mi kawę!"
 
-#: plugin.py:1125
+#: plugin.py:1143
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "ZIELONY: szuka nowej wersji na GitHubie."
 
-#: plugin.py:1138
+#: plugin.py:1156
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: plugin.py:1139
+#: plugin.py:1157
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "Dostępna jest wersja %s. ŻÓŁTY ją zainstaluje."
 
-#: plugin.py:1140
+#: plugin.py:1158
 msgid "You have the latest version."
 msgstr "Masz najnowszą wersję."
 
-#: plugin.py:1143
+#: plugin.py:1161
 #, python-format
 msgid "Update not possible: %s"
 msgstr "Aktualizacja niemożliwa: %s"
 
-#: plugin.py:1155
+#: plugin.py:1173
 msgid "Update installed. Restart the GUI now?"
 msgstr "Aktualizacja zainstalowana. Uruchomić ponownie GUI?"
 
-#: plugin.py:1195
+#: plugin.py:1217
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the sites of its list are stopped until it comes"
+" back."
+msgstr ""
+"Połączenie VPN %s zostało przerwane: strony z listy są zatrzymane, dopóki "
+"nie wróci."
+
+#: plugin.py:1219
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "VPN %s został przerwany: ruch może iść bez ochrony."
 
-#: plugin.py:1198
+#: plugin.py:1222
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "VPN %s jest znowu połączony."
 
-#: plugin.py:1239
+#: plugin.py:1268
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN i WireGuard bez komplikacji"
 
-#: tests.py:33
+#: sites.py:17
+msgid "All the traffic"
+msgstr "Cały ruch"
+
+#: sites.py:17
+msgid "Only these sites"
+msgstr "Tylko te strony"
+
+#: sites.py:17
+msgid "All except these sites"
+msgstr "Wszystko oprócz tych stron"
+
+#: sites.py:42
+msgid "Add"
+msgstr "Dodaj"
+
+#: sites.py:42 sites.py:133
+msgid "Load a file"
+msgstr "Wczytaj plik"
+
+#: sites.py:42
+msgid "Check"
+msgstr "Sprawdź"
+
+#: sites.py:50
+msgid "This VPN is used for"
+msgstr "Ta VPN służy dla"
+
+#: sites.py:57 tests.py:587
+msgid "no address"
+msgstr "brak adresu"
+
+#: sites.py:57
+msgid "normal line"
+msgstr "zwykłe łącze"
+
+#: sites.py:63
+msgid ""
+"Everything goes through the VPN. Press OK to choose only some sites, or all "
+"except some."
+msgstr ""
+"Wszystko idzie przez VPN. Naciśnij OK, aby wybrać tylko niektóre strony albo"
+" wszystko oprócz niektórych."
+
+#: sites.py:64
+msgid ""
+"Only the sites of the list go through the VPN: channels, EPG and everything else use your normal line, at full speed.\n"
+"\n"
+"If the VPN drops, these sites stop and do not use your normal line."
+msgstr ""
+"Tylko strony z listy idą przez VPN: kanały, EPG i cała reszta używają zwykłego łącza z pełną prędkością.\n"
+"\n"
+"Gdy VPN padnie, te strony się zatrzymają i nie użyją zwykłego łącza."
+
+#: sites.py:66
+msgid ""
+"Everything goes through the VPN, except the sites of the list, which use "
+"your normal line."
+msgstr ""
+"Wszystko idzie przez VPN oprócz stron z listy, które używają zwykłego łącza."
+
+#: sites.py:67
+msgid ""
+"A site also includes everything under it: site.com is good for www.site.com "
+"and video.site.com."
+msgstr ""
+"Strona obejmuje też wszystko poniżej: strona.com działa dla www.strona.com i"
+" video.strona.com."
+
+#: sites.py:71
+msgid ""
+"GREEN adds a site. YELLOW loads them from a text file, one per line, in /tmp"
+" or USB."
+msgstr ""
+"ZIELONY dodaje stronę. ŻÓŁTY wczytuje je z pliku tekstowego, po jednej w "
+"wierszu, z /tmp lub USB."
+
+#: sites.py:73
+msgid "The list is not used now: choose the first row and press OK."
+msgstr "Lista nie jest teraz używana: wybierz pierwszy wiersz i naciśnij OK."
+
+#: sites.py:75
+msgid "OK on a site removes it."
+msgstr "OK na stronie usuwa ją."
+
+#: sites.py:75 sites.py:140
+msgid "The changes apply when you leave this window."
+msgstr "Zmiany zadziałają po wyjściu z tego okna."
+
+#: sites.py:85
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "Usunąć %s z listy?"
+
+#: sites.py:103
+msgid "Site, for example site.com"
+msgstr "Strona, na przykład strona.com"
+
+#: sites.py:118
+#, python-format
+msgid "Sites added: %d"
+msgstr "Dodane strony: %d"
+
+#: sites.py:131
+msgid ""
+"No list found. Write the sites in a text file, one per line, and copy it to "
+"/tmp or USB."
+msgstr ""
+"Nie znaleziono listy. Zapisz strony w pliku tekstowym, po jednej w wierszu, "
+"i skopiuj go do /tmp lub na USB."
+
+#: sites.py:147
+msgid "Green: the site takes the right way."
+msgstr "Zielony: strona idzie właściwą drogą."
+
+#: tests.py:34
 #, python-format
 msgid "%d d"
 msgstr "%d d"
 
-#: tests.py:91
+#: tests.py:93
 msgid "Measuring the ping..."
 msgstr "Mierzenie pingu..."
 
-#: tests.py:95
+#: tests.py:97
 msgid "Testing the download..."
 msgstr "Testowanie pobierania..."
 
-#: tests.py:96
+#: tests.py:98
 msgid "Testing the upload..."
 msgstr "Testowanie wysyłania..."
 
-#: tests.py:121
+#: tests.py:124
 msgid "Looking for the closest server..."
 msgstr "Szukanie najbliższego serwera..."
 
-#: tests.py:131
+#: tests.py:134
 msgid "No test server answers: check the internet connection."
 msgstr "Żaden serwer testowy nie odpowiada: sprawdź połączenie z internetem."
 
-#: tests.py:141
+#: tests.py:144
 msgid "Disconnecting the VPN..."
 msgstr "Rozłączanie VPN..."
 
-#: tests.py:148
+#: tests.py:151
 msgid "Connecting the VPN..."
 msgstr "Łączenie VPN..."
 
-#: tests.py:160
+#: tests.py:163
 msgid "The VPN did not connect: the comparison was not completed."
 msgstr "VPN się nie połączył: porównanie jest niepełne."
 
-#: tests.py:170
+#: tests.py:173
 #, python-format
 msgid ""
 "The traffic still goes through a VPN (%s): the line cannot be measured."
 msgstr "Ruch nadal idzie przez VPN (%s): nie można zmierzyć łącza."
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Start"
 msgstr "Start"
 
-#: tests.py:220 tests.py:229 tests.py:349 tests.py:452
+#: tests.py:223 tests.py:232 tests.py:365 tests.py:471
 msgid "Server"
 msgstr "Serwer"
 
-#: tests.py:220 tests.py:349
+#: tests.py:223 tests.py:365
 msgid "Compare"
 msgstr "Porównaj"
 
-#: tests.py:222
+#: tests.py:225
 msgid "DOWNLOAD"
 msgstr "POBIERANIE"
 
-#: tests.py:222
+#: tests.py:225
 msgid "UPLOAD"
 msgstr "WYSYŁANIE"
 
-#: tests.py:228
+#: tests.py:231
 msgid "COMPARISON"
 msgstr "PORÓWNANIE"
 
-#: tests.py:230
+#: tests.py:233
 msgid "Date"
 msgstr "Data"
 
-#: tests.py:255
+#: tests.py:259
 msgid "Press GREEN to start the test"
 msgstr "Naciśnij ZIELONY, aby rozpocząć test"
 
-#: tests.py:256 tests.py:283 tests.py:378
+#: tests.py:260 tests.py:290 tests.py:394
 #, python-format
 msgid "Server: %s"
 msgstr "Serwer: %s"
 
-#: tests.py:256 tests.py:369
+#: tests.py:260 tests.py:385
 msgid "automatic, the closest one"
 msgstr "automatycznie, najbliższy"
 
-#: tests.py:302
+#: tests.py:315
 msgid ""
 "The two tests used different servers, so they cannot be compared. BLUE "
 "repeats both on the same server."
@@ -1126,7 +1316,7 @@ msgstr ""
 "Oba testy użyły różnych serwerów, więc nie można ich porównać. NIEBIESKI "
 "powtarza oba na tym samym serwerze."
 
-#: tests.py:304
+#: tests.py:317
 msgid ""
 "Both tests came out from the same public address: the traffic does not go "
 "through this VPN."
@@ -1134,70 +1324,78 @@ msgstr ""
 "Oba testy wyszły z tego samego adresu publicznego: ruch nie idzie przez tę "
 "VPN."
 
-#: tests.py:306
+#: tests.py:319
 #, python-format
 msgid "With the VPN you keep %d%% of the download speed of your line."
 msgstr "Z VPN zachowujesz %d%% prędkości pobierania swojego łącza."
 
-#: tests.py:311
+#: tests.py:324
 msgid ""
 "BLUE: measures the line without VPN and then with the VPN, and shows the "
 "difference."
 msgstr "NIEBIESKI: mierzy łącze bez VPN, potem z VPN i pokazuje różnicę."
 
-#: tests.py:317
+#: tests.py:330
 msgid "The test did not work: try another server (YELLOW)."
 msgstr "Test się nie udał: spróbuj innego serwera (ŻÓŁTY)."
 
-#: tests.py:318
+#: tests.py:331
 msgid "Excellent: enough for 4K streaming."
 msgstr "Doskonale: wystarczy do streamingu 4K."
 
-#: tests.py:319
+#: tests.py:332
 msgid "Good: enough for Full HD, 4K may stop."
 msgstr "Dobrze: wystarczy do Full HD, 4K może się zacinać."
 
-#: tests.py:320
+#: tests.py:333
 msgid "Enough for HD, Full HD may stop."
 msgstr "Wystarczy do HD, Full HD może się zacinać."
 
-#: tests.py:320
+#: tests.py:333
 msgid "Slow: only SD streaming."
 msgstr "Wolno: tylko streaming SD."
 
-#: tests.py:322
+#: tests.py:335
 msgid "The delay changes a lot: live channels may freeze."
 msgstr "Opóźnienie mocno się zmienia: kanały na żywo mogą się zacinać."
 
-#: tests.py:324
+#: tests.py:337
 msgid "High ping: changing channel may be slow."
 msgstr "Wysoki ping: zmiana kanału może być wolna."
 
-#: tests.py:331
+#: tests.py:344
 msgid "Stopping..."
 msgstr "Zatrzymywanie..."
 
-#: tests.py:339
+#: tests.py:354
 msgid "Stop"
 msgstr "Stop"
 
-#: tests.py:354 tests.py:362 tests.py:533
+#: tests.py:370 tests.py:378 tests.py:558
 msgid "Test stopped"
 msgstr "Test przerwany"
 
-#: tests.py:354
+#: tests.py:370
 msgid "Test completed"
 msgstr "Test zakończony"
 
-#: tests.py:379
+#: tests.py:395
 msgid "Server of the speed test"
 msgstr "Serwer testu prędkości"
 
-#: tests.py:385
+#: tests.py:401
 msgid "First choose a VPN that is ready to connect."
 msgstr "Najpierw wybierz VPN gotowy do połączenia."
 
-#: tests.py:387
+#: tests.py:403
+msgid ""
+"This VPN carries only the sites of its list: the speed test always measures "
+"your normal line."
+msgstr ""
+"Ta VPN przenosi tylko strony z listy: test prędkości zawsze mierzy zwykłe "
+"łącze."
+
+#: tests.py:406
 #, python-format
 msgid ""
 "The speed is measured twice: without VPN and with %s.\n"
@@ -1206,115 +1404,115 @@ msgstr ""
 "Prędkość jest mierzona dwa razy: bez VPN i z %s.\n"
 "Podczas pierwszego testu ruch idzie zwykłym łączem, poza VPN. Kontynuować?"
 
-#: tests.py:404
+#: tests.py:423
 msgid "Save to file"
 msgstr "Zapisz do pliku"
 
-#: tests.py:444
+#: tests.py:463
 msgid "VPN CONNECTION"
 msgstr "POŁĄCZENIE VPN"
 
-#: tests.py:444
+#: tests.py:463
 msgid "State"
 msgstr "Stan"
 
-#: tests.py:451 tests.py:488
+#: tests.py:470 tests.py:507
 msgid "through the VPN"
 msgstr "przez VPN"
 
-#: tests.py:451 tests.py:487
+#: tests.py:470 tests.py:506
 msgid "outside the VPN"
 msgstr "poza VPN"
 
-#: tests.py:452
+#: tests.py:471
 msgid "Server address"
 msgstr "Adres serwera"
 
-#: tests.py:453
+#: tests.py:472
 msgid "Protocol"
 msgstr "Protokół"
 
-#: tests.py:455
+#: tests.py:474
 msgid "Speed now"
 msgstr "Bieżąca prędkość"
 
-#: tests.py:456
+#: tests.py:475
 msgid "Internet traffic"
 msgstr "Ruch internetowy"
 
-#: tests.py:457 tests.py:471
+#: tests.py:476 tests.py:490
 msgid "Subnet mask"
 msgstr "Maska podsieci"
 
-#: tests.py:457 tests.py:472
+#: tests.py:476 tests.py:491
 msgid "Gateway"
 msgstr "Brama"
 
-#: tests.py:458 tests.py:472
+#: tests.py:477 tests.py:491
 msgid "Interface"
 msgstr "Interfejs"
 
-#: tests.py:458
+#: tests.py:477
 msgid "Encryption"
 msgstr "Szyfrowanie"
 
-#: tests.py:459
+#: tests.py:478
 msgid "Program"
 msgstr "Program"
 
-#: tests.py:460
+#: tests.py:479
 msgid "Server certificate"
 msgstr "Certyfikat serwera"
 
-#: tests.py:461
+#: tests.py:480
 msgid "DNS of the VPN"
 msgstr "DNS z VPN"
 
-#: tests.py:467
+#: tests.py:486
 msgid "SEEN FROM THE INTERNET"
 msgstr "WIDZIANE Z INTERNETU"
 
-#: tests.py:468
+#: tests.py:487
 msgid "Region"
 msgstr "Region"
 
-#: tests.py:470
+#: tests.py:489
 msgid "Time zone"
 msgstr "Strefa czasowa"
 
-#: tests.py:471
+#: tests.py:490
 msgid "HOME NETWORK"
 msgstr "SIEĆ DOMOWA"
 
-#: tests.py:473
+#: tests.py:492
 msgid "Link"
 msgstr "Łącze"
 
-#: tests.py:473
+#: tests.py:492
 msgid "DNS in use"
 msgstr "Używany DNS"
 
-#: tests.py:474 tests.py:487
+#: tests.py:493 tests.py:506
 msgid "active outside the VPN"
 msgstr "aktywny poza VPN"
 
-#: tests.py:474
+#: tests.py:493
 msgid "not active"
 msgstr "nieaktywny"
 
-#: tests.py:475
+#: tests.py:494
 msgid "BOX"
 msgstr "DEKODER"
 
-#: tests.py:475
+#: tests.py:494
 msgid "Image"
 msgstr "Obraz"
 
-#: tests.py:476
+#: tests.py:495
 msgid "not installed"
 msgstr "nie zainstalowano"
 
-#: tests.py:499
+#: tests.py:518
 #, python-format
 msgid ""
 "Saved in %s\n"
@@ -1323,17 +1521,24 @@ msgstr ""
 "Zapisano w %s\n"
 "Plik zawiera twoje prawdziwe adresy: nie publikuj go."
 
-#: tests.py:518
+#: tests.py:537
 msgid "DNS SERVERS THAT ANSWER FOR YOU"
 msgstr "SERWERY DNS, KTÓRE ODPOWIADAJĄ"
 
-#: tests.py:519
+#: tests.py:538
 msgid ""
 "The DNS test uses the public service bash.ws, the address comes from "
 "ipinfo.io."
 msgstr "Test DNS używa publicznej usługi bash.ws, adres pochodzi z ipinfo.io."
 
-#: tests.py:539
+#: tests.py:552
+msgid ""
+"Only the sites of the list use this VPN: here you see which way each one "
+"takes."
+msgstr ""
+"Tylko strony z listy używają tej VPN: tu widać, którędy idzie każda z nich."
+
+#: tests.py:564
 msgid ""
 "Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
 " again."
@@ -1341,51 +1546,51 @@ msgstr ""
 "Nie można ustalić: rozłącz VPN jeden raz, powtórz test, potem połącz i "
 "sprawdź ponownie."
 
-#: tests.py:541
+#: tests.py:566
 msgid "VPN connected"
 msgstr "VPN połączony"
 
-#: tests.py:541
+#: tests.py:566
 msgid "The tunnel is active."
 msgstr "Tunel jest aktywny."
 
-#: tests.py:542
+#: tests.py:567
 msgid "The VPN is off: sites and provider see your normal line."
 msgstr "VPN jest wyłączony: strony i dostawca widzą zwykłe łącze."
 
-#: tests.py:543
+#: tests.py:568
 msgid "Hidden address"
 msgstr "Ukryty adres"
 
-#: tests.py:543
+#: tests.py:568
 msgid "Sites see the address of the VPN and not yours."
 msgstr "Strony widzą adres VPN, a nie twój."
 
-#: tests.py:544
+#: tests.py:569
 msgid "Sites see the address of your line."
 msgstr "Strony widzą adres twojego łącza."
 
-#: tests.py:545
+#: tests.py:570
 msgid "Traffic in the tunnel"
 msgstr "Ruch w tunelu"
 
-#: tests.py:545
+#: tests.py:570
 msgid "All the internet traffic goes through the VPN."
 msgstr "Cały ruch internetowy idzie przez VPN."
 
-#: tests.py:546
+#: tests.py:571
 msgid "The internet traffic does not go through the VPN."
 msgstr "Ruch internetowy nie idzie przez VPN."
 
-#: tests.py:547
+#: tests.py:572
 msgid "Protected DNS"
 msgstr "Chroniony DNS"
 
-#: tests.py:547
+#: tests.py:572
 msgid "Your internet provider does not see the names of the sites you open."
 msgstr "Dostawca internetu nie widzi nazw otwieranych stron."
 
-#: tests.py:549
+#: tests.py:574
 msgid ""
 "Your internet provider can see the names of the sites you open. Settings > "
 "DNS servers."
@@ -1393,28 +1598,44 @@ msgstr ""
 "Dostawca internetu może widzieć nazwy otwieranych stron. Ustawienia > "
 "Serwery DNS."
 
-#: tests.py:550
+#: tests.py:575
 msgid "No IPv6 address outside the VPN."
 msgstr "Brak adresu IPv6 poza VPN."
 
-#: tests.py:551
+#: tests.py:576
 msgid ""
 "An IPv6 address is active outside the VPN: turn IPv6 off in the network "
 "settings."
 msgstr "Adres IPv6 jest aktywny poza VPN: wyłącz IPv6 w ustawieniach sieci."
 
-#: tests.py:570
+#: tests.py:587
+msgid "It goes through the VPN."
+msgstr "Idzie przez VPN."
+
+#: tests.py:588
+msgid "It uses your normal line."
+msgstr "Używa zwykłego łącza."
+
+#: tests.py:592
+msgid "All the sites use the VPN"
+msgstr "Wszystkie strony używają VPN"
+
+#: tests.py:592
+msgid "Some sites do not use the VPN"
+msgstr "Niektóre strony nie używają VPN"
+
+#: tests.py:611
 msgid "Everything is protected"
 msgstr "Wszystko jest chronione"
 
-#: tests.py:570
+#: tests.py:611
 msgid "Some data is visible"
 msgstr "Niektóre dane są widoczne"
 
-#: tests.py:571
+#: tests.py:612
 msgid "No problem found, but a check is missing"
 msgstr "Nie znaleziono problemu, ale brakuje jednego testu"
 
-#: tests.py:574
+#: tests.py:615
 msgid "The DNS test did not answer."
 msgstr "Test DNS nie odpowiedział."

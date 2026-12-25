@@ -5,6 +5,19 @@ case "$1" in
 esac
 # close the VPN started by the plugin and put the DNS back
 for d in /run/openvpnmanager /tmp/openvpnmanager; do
+    # service of the list of sites, with its routes
+    if [ -f "$d/split.pid" ]; then
+        pid=$(cat "$d/split.pid")
+        rm -f "$d/split.json"
+        grep -q "splitdns.py" "/proc/$pid/cmdline" 2>/dev/null && kill "$pid"
+        if [ -f "$d/split.routes" ]; then
+            while read -r route; do
+                # the words must stay separate
+                # shellcheck disable=SC2086
+                ip route del $route > /dev/null 2>&1
+            done < "$d/split.routes"
+        fi
+    fi
     if [ -f "$d/openvpn.pid" ]; then
         pid=$(cat "$d/openvpn.pid")
         grep -q "$d/active.ovpn" "/proc/$pid/cmdline" 2>/dev/null && kill "$pid" && sleep 2

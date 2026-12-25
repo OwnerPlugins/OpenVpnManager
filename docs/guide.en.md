@@ -20,7 +20,7 @@ OK / GREEN: connect or disconnect the highlighted VPN. If another one is active 
 
 The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, Settings.
 
-YELLOW: ping of the servers. BLUE: other servers, login, rename and delete the highlighted VPN, logs.
+YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and delete the highlighted VPN, logs.
 
 EXIT: closes this window, the VPN stays connected.
 
@@ -55,6 +55,20 @@ It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For the 
 With a free Proton account only the free servers are shown: its key does not open the others.
 
 The lists come from the public project gluetun-servers on GitHub and are updated once a week.
+
+## Sites
+
+You can choose what goes through a VPN: everything, only some sites, or everything except some sites.
+
+BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the first row changes the choice.
+
+Longer lists: write them in a text file, one site per line, copy it to /tmp or USB and press YELLOW.
+
+With only some sites, channels and everything else keep the full speed of your line. If the VPN drops, those sites stop: they never use your normal line.
+
+BLUE checks which way each site takes. A streaming service often uses several sites: if a video does not start, one is missing from the list.
+
+Apps that do not use the DNS of the box ignore the list.
 
 ## Settings
 

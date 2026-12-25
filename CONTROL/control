@@ -1,6 +1,6 @@
 Package: enigma2-plugin-extensions-openvpnmanager
-Version: 2.0
-Description: OpenVpnManager - OpenVPN and WireGuard made simple: import, connect, choose the server, speed test, privacy test, guide in 16 languages
+Version: 2.1
+Description: OpenVpnManager - OpenVPN and WireGuard made simple: import, connect, choose the server and the sites that use the VPN, speed test, privacy test, guide in 16 languages
 Section: extra
 Priority: optional
 Maintainer: Lululla

@@ -20,7 +20,7 @@ OK / GRÜN: markiertes VPN verbinden oder trennen. Ist ein anderes aktiv, wird e
 
 Die Karten oben: CH+ / CH- oder die Tasten 1 - 4. Meine VPNs, Importieren, Tests, Einstellungen.
 
-GELB: Ping der Server. BLAU: andere Server, Zugangsdaten, markiertes VPN umbenennen oder löschen, Protokolle.
+GELB: Ping der Server. BLAU: andere Server, Webseiten, Zugangsdaten, markiertes VPN umbenennen oder löschen, Protokolle.
 
 EXIT: schließt dieses Fenster, das VPN bleibt verbunden.
 
@@ -55,6 +55,20 @@ Es funktioniert mit CyberGhost, Proton, NordVPN, Surfshark, Mullvad und IVPN. Be
 Mit einem kostenlosen Proton-Konto werden nur die kostenlosen Server gezeigt: Der Schlüssel öffnet die anderen nicht.
 
 Die Listen stammen vom öffentlichen Projekt gluetun-servers auf GitHub und werden einmal pro Woche aktualisiert.
+
+## Webseiten
+
+Du bestimmst, was durch ein VPN läuft: alles, nur einige Webseiten oder alles außer einigen Webseiten.
+
+BLAU auf dem VPN, dann Webseiten für dieses VPN. GRÜN fügt eine Webseite hinzu, OK auf der ersten Zeile ändert die Auswahl.
+
+Längere Listen: Schreibe sie in eine Textdatei, eine Webseite pro Zeile, kopiere sie nach /tmp oder USB und drücke GELB.
+
+Bei nur einigen Webseiten behalten Sender und alles andere das volle Tempo deiner Leitung. Fällt das VPN aus, halten diese Webseiten an: Sie nutzen nie die normale Leitung.
+
+BLAU prüft, welchen Weg jede Webseite nimmt. Streamingdienste nutzen oft mehrere Webseiten: Startet ein Video nicht, fehlt eine in der Liste.
+
+Apps, die nicht das DNS der Box nutzen, beachten die Liste nicht.
 
 ## Einstellungen
 

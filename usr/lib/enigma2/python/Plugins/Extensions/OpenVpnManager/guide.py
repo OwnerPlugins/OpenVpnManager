@@ -26,7 +26,7 @@ def pages():
             _("Left: your VPNs. Right: the connection, with the address the internet sees and its country."),
             _("OK / GREEN: connect or disconnect the highlighted VPN. If another one is active it is closed first."),
             _("The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, Settings."),
-            _("YELLOW: ping of the servers. BLUE: other servers, login, rename and delete the highlighted VPN, logs."),
+            _("YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and delete the highlighted VPN, logs."),
             _("EXIT: closes this window, the VPN stays connected."),
             _("INFO: version, updates and how to support the project."),
             _("Colours of the shield: green connected, yellow connecting, red error, grey off."),
@@ -52,6 +52,16 @@ def pages():
               "from the website and import it."),
             _("With a free Proton account only the free servers are shown: its key does not open the others."),
             _("The lists come from the public project gluetun-servers on GitHub and are updated once a week."),
+        ]),
+        ("sites", _("Sites"), [
+            _("You can choose what goes through a VPN: everything, only some sites, or everything except some sites."),
+            _("BLUE on the VPN, then Sites that use this VPN. GREEN adds a site, OK on the first row changes the choice."),
+            _("Longer lists: write them in a text file, one site per line, copy it to /tmp or USB and press YELLOW."),
+            _("With only some sites, channels and everything else keep the full speed of your line. If the VPN drops, those "
+              "sites stop: they never use your normal line."),
+            _("BLUE checks which way each site takes. A streaming service often uses several sites: if a video does not start, one "
+              "is missing from the list."),
+            _("Apps that do not use the DNS of the box ignore the list."),
         ]),
         ("settings", _("Settings"), [
             _("Connect at startup: when the box starts, the last VPN used connects by itself."),
