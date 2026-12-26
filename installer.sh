@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.2'
-changelog='Import from the phone, sites found from a video, VPN per channel, backup'
+version='2.3'
+changelog='Whole bouquets, VPN off in standby, pause, favourites, set hours'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 

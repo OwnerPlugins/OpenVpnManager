@@ -1,3 +1,13 @@
+2.3 - Whole bouquets, standby and set hours
+Channels: a whole bouquet can turn on a VPN; the channels added to it later are included
+Channels without VPN: while you watch one of them the VPN is off, then it comes back
+Turn off the VPN in standby (off by default): it stays on during recordings and is ready a minute before a timer
+Pause the VPN for 15, 30, 60 or 120 minutes, then it comes back by itself
+Favourites, on top of the list with a star; key 0 connects the fastest VPN
+VPN at set hours, with the days of the week
+Larger text, for who watches TV from far away
+Import: the card explains the text file login.txt with username and password
+
 2.2 - Import from the phone and VPN for each channel
 Import from the phone or the PC: scan the QR code on TV, choose the files, paste username and password. No USB stick and no FTP
 Find the sites of a video: play it for half a minute, then choose the sites found. The list can be saved and shared
