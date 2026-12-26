@@ -632,11 +632,15 @@ def connect(name, dns="vpn", servers=(), automatic=False):
     b = binary()
     if not b and not profile.wireguard:
         raise VpnError("no_openvpn")
+    others.check(profile)
     # with the block on, nothing goes out also while one VPN takes the place of another
     disconnect(manual=False, keep_block=True)
     private_dir(RUN_DIR)
     try:
-        return _connect(profile, b, dns, servers, block.allow([profile.server]) if block.on() else {})
+        others.keep(split.mode_of(profile) != "only")
+        name = _connect(profile, b, dns, servers, block.allow([profile.server]) if block.on() else {})
+        others.keep()
+        return name
     except Exception:
         if not automatic:
             block.stop()  # chosen by hand and wrong: the box must not stay without internet
@@ -707,6 +711,7 @@ def disconnect(manual=True, keep_block=False):
         _stop([pid])
     split.stop()
     restore_dns()
+    others.forget()
     if not keep_block:
         block.stop()
     for n in ("openvpn.pid", "active.json", "active.ovpn"):
@@ -850,6 +855,12 @@ def tail_of(path, limit):
         return ""
 
 
+@one_at_a_time
+def keep_others():
+    if running():
+        others.keep(carries_all())
+
+
 def autostart(name, dns, servers):
     """At the start of the GUI: tidy up after a power cut, then connect."""
     if running():
@@ -858,7 +869,7 @@ def autostart(name, dns, servers):
     if not name or os.path.exists(_run("manual_off")) or not is_profile(name):
         return False
     p = Profile(name)
-    if p.needs_login() or p.needs_keypass() or other_pids():
+    if p.needs_login() or p.needs_keypass():
         return False
     for _i in range(12):
         try:
@@ -866,7 +877,7 @@ def autostart(name, dns, servers):
             return True
         except VpnError as e:
             # OpenVPN waits for the network by itself, WireGuard does not
-            if not p.wireguard or e.code not in ("network", "resolve"):
+            if not p.wireguard or e.code not in ("network", "resolve", "wgengine", "busy"):
                 raise
             time.sleep(5)
         if os.path.exists(_run("manual_off")) or running():
@@ -874,4 +885,4 @@ def autostart(name, dns, servers):
     return False
 
 
-from . import block, learn, split, wireguard  # noqa: E402  (at the end: these modules use each other)
+from . import block, learn, others, split, wireguard  # noqa: E402  (at the end: these modules use each other)

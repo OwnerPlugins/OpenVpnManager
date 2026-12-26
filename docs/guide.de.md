@@ -148,6 +148,18 @@ Datenschutztest: prüft die für Webseiten sichtbare Adresse, den Weg des Datenv
 
 Ping: wird nach Möglichkeit mit einem echten OpenVPN-Paket gemessen. Fehlt die Zahl, antwortet der Server nicht auf Tests, kann aber trotzdem funktionieren.
 
+## Zugriff von außen
+
+Ein anderes VPN, nur für den Zugriff auf diese Box von außen, bleibt zusammen mit dem des Plugins an. Nimmt es den ganzen Verkehr, geht beides zusammen nicht. Mach den ersten Test von zu Hause.
+
+Es funktioniert mit OpenVPN und WireGuard, in jedem Modus der Seiten. Der Server des anderen VPN wird immer über die normale Leitung erreicht: Es kann später starten, neu starten oder an bleiben, wenn das VPN des Plugins ausgefallen und das Internet gestoppt ist.
+
+Nimmt das andere VPN den ganzen Verkehr, fragt das Plugin, was zu tun ist. Die erste Wahl ist für den Zugriff von außen: Beide bleiben an, das andere trägt nur sein eigenes Netz und das Internet geht in das VPN des Plugins.
+
+Ist diese Box selbst ein VPN-Server, können die Antworten nach außen im VPN des Plugins verloren gehen: Es fragt einmal nach. Mit "Nur diese Webseiten" gibt es kein Problem.
+
+Teste es mit dem Handy über mobile Daten, nicht im WLAN zu Hause.
+
 ## Probleme
 
 Anmeldung abgelehnt: Prüfe Benutzername und Passwort (BLAU), auch Groß- und Kleinschreibung, und ob das Abo aktiv ist.

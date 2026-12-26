@@ -148,6 +148,18 @@ Prueba de privacidad: comprueba la dirección que ven los sitios, el camino del 
 
 Ping: si es posible se mide con un paquete OpenVPN real. Si falta el número, el servidor no responde a las pruebas, pero puede funcionar.
 
+## Acceso desde fuera
+
+Otra VPN, usada solo para entrar en este decodificador desde fuera, sigue encendida junto a la del plugin. Si toma todo el tráfico, las dos no pueden estar juntas. Haz la primera prueba desde casa.
+
+Funciona con OpenVPN y con WireGuard, en todos los modos de los sitios. Al servidor de la otra VPN se llega siempre por la línea normal: puede arrancar después, reiniciarse o seguir encendida cuando la VPN del plugin se ha caído e internet está parado.
+
+Si la otra VPN toma todo el tráfico, el plugin pregunta qué hacer. La primera opción es para quien entra desde fuera: las dos siguen encendidas, la otra lleva solo su propia red e internet va por la VPN del plugin.
+
+Si este decodificador es él mismo un servidor VPN, las respuestas a quien está fuera pueden perderse en la VPN del plugin: pide confirmación, una sola vez. Con "Solo estos sitios" no hay problema.
+
+Para probarlo usa el teléfono con datos móviles, no con el Wi-Fi de casa.
+
 ## Problemas
 
 Acceso rechazado: comprueba usuario y contraseña (AZUL), también las mayúsculas, y que la suscripción esté activa.

@@ -148,6 +148,18 @@ Test de confidentialité : vérifie l'adresse vue par les sites, le chemin du tr
 
 Ping : mesuré si possible avec un vrai paquet OpenVPN. Sans chiffre, le serveur ne répond pas aux tests, mais il peut fonctionner.
 
+## Accès de l'extérieur
+
+Un autre VPN, utilisé seulement pour entrer dans ce décodeur de l'extérieur, reste actif avec celui du plugin. S'il prend tout le trafic, les deux ne peuvent pas être actifs ensemble. Faites le premier essai depuis la maison.
+
+Cela marche avec OpenVPN et WireGuard, dans tous les modes des sites. Le serveur de l'autre VPN est toujours joint par la ligne normale : il peut démarrer plus tard, redémarrer ou rester actif quand le VPN du plugin est tombé et qu'internet est arrêté.
+
+Si l'autre VPN prend tout le trafic, le plugin demande quoi faire. Le premier choix est pour qui entre de l'extérieur : les deux restent actifs, l'autre ne porte que son propre réseau et internet passe dans le VPN du plugin.
+
+Si ce décodeur est lui-même un serveur VPN, les réponses vers l'extérieur peuvent se perdre dans le VPN du plugin : il demande confirmation, une seule fois. Avec "Seulement ces sites" il n'y a pas de problème.
+
+Pour l'essayer, utilisez le téléphone en données mobiles, pas sur le Wi-Fi de la maison.
+
 ## Problèmes
 
 Connexion refusée : vérifiez le nom d'utilisateur et le mot de passe (BLEU), majuscules comprises, et que l'abonnement est actif.

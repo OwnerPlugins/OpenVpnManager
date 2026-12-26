@@ -1,3 +1,11 @@
+2.4 - Together with your VPN for remote access
+Another VPN, OpenVPN or WireGuard, used only to enter the box from outside stays on together with the one of the plugin
+If the other VPN takes all the traffic, the plugin asks: both on, with the other one only for remote access, or stop it
+If the box is itself a VPN server, the plugin tells it and asks first
+Guide: new chapter "Remote access"
+Notice when a new version is available, once a day when the plugin is opened (it can be turned off)
+WireGuard: tries again if the network is not ready at startup, and shows the exact reason of an error
+
 2.3 - Whole bouquets, standby and set hours
 Channels: a whole bouquet can turn on a VPN; the channels added to it later are included
 Channels without VPN: while you watch one of them the VPN is off, then it comes back

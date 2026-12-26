@@ -148,6 +148,18 @@ Test prywatności: sprawdza adres widoczny dla stron, drogę ruchu, serwery DNS 
 
 Ping: w miarę możliwości mierzony prawdziwym pakietem OpenVPN. Brak liczby oznacza, że serwer nie odpowiada na testy, ale może działać.
 
+## Dostęp z zewnątrz
+
+Inny VPN, używany tylko do wejścia do tego dekodera z zewnątrz, zostaje włączony razem z VPN wtyczki. Jeśli przejmuje cały ruch, oba nie mogą działać razem. Pierwszą próbę zrób w domu.
+
+Działa z OpenVPN i WireGuard, w każdym trybie stron. Serwer drugiego VPN jest zawsze osiągany zwykłym łączem: może wystartować później, uruchomić się ponownie lub zostać włączony, gdy VPN wtyczki padł, a internet jest zatrzymany.
+
+Jeśli drugi VPN przejmuje cały ruch, wtyczka pyta, co zrobić. Pierwszy wybór jest dla wchodzących z zewnątrz: oba zostają włączone, drugi obsługuje tylko własną sieć, a internet idzie przez VPN wtyczki.
+
+Jeśli ten dekoder sam jest serwerem VPN, odpowiedzi na zewnątrz mogą zginąć w VPN wtyczki: pyta o potwierdzenie, tylko raz. Przy "Tylko te strony" nie ma problemu.
+
+Do próby użyj telefonu na danych komórkowych, nie w domowym Wi-Fi.
+
 ## Problemy
 
 Logowanie odrzucone: sprawdź nazwę użytkownika i hasło (NIEBIESKI), także wielkie litery, oraz czy abonament jest aktywny.

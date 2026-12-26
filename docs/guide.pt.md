@@ -148,6 +148,18 @@ Teste de privacidade: verifica o endereço visto pelos sites, o caminho do tráf
 
 Ping: quando possível é medido com um pacote OpenVPN real. Sem número, o servidor não responde aos testes, mas pode funcionar.
 
+## Acesso de fora
+
+Outra VPN, usada só para entrar nesta box de fora, fica ligada junto com a do plugin. Se levar todo o tráfego, as duas não podem estar juntas. Faça o primeiro teste em casa.
+
+Funciona com OpenVPN e com WireGuard, em todos os modos dos sites. O servidor da outra VPN é sempre alcançado pela linha normal: pode arrancar depois, reiniciar ou ficar ligada quando a VPN do plugin caiu e a internet está parada.
+
+Se a outra VPN levar todo o tráfego, o plugin pergunta o que fazer. A primeira escolha é para quem entra de fora: as duas ficam ligadas, a outra leva só a sua própria rede e a internet vai pela VPN do plugin.
+
+Se esta box for ela própria um servidor VPN, as respostas a quem está fora podem perder-se na VPN do plugin: pede confirmação, uma só vez. Com "Só estes sites" não há problema.
+
+Para testar use o telemóvel com dados móveis, não com o Wi-Fi de casa.
+
 ## Problemas
 
 Acesso recusado: verifique o utilizador e a palavra-passe (AZUL), incluindo maiúsculas, e se a subscrição está ativa.

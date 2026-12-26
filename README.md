@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.3-blue)
+![Version](https://img.shields.io/badge/version-2.4-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -66,6 +66,8 @@
 - **Find the sites of a video**: play it for half a minute and the plugin lists the sites it used. The list can be saved in a text file and shared
 - **Channels**: an internet channel, a whole bouquet or all the channels of a server turn on a VPN by themselves; leaving them everything goes back as before
 - **Channels without VPN**: the opposite, the VPN is off only while you watch them
+- **Works together with your own VPN for remote access**, OpenVPN or WireGuard
+- **Notice of new versions**: once a day, when you open the plugin; it asks before installing anything and can be turned off
 - **Pause** for some minutes, **set hours** with the days of the week, **VPN off in standby** (it stays on for the recordings)
 - **Favourites** and the **fastest VPN** with the key 0
 - **Larger text**, optional
@@ -99,6 +101,30 @@ Requires a Python 3 image. OpenVPN configurations also need the `openvpn` packag
 ## 📖 Guide
 
 [English](docs/guide.en.md) · [Italiano](docs/guide.it.md) · [Deutsch](docs/guide.de.md) · [Français](docs/guide.fr.md) · [Español](docs/guide.es.md) · [Português](docs/guide.pt.md) · [Nederlands](docs/guide.nl.md) · [Polski](docs/guide.pl.md) · [Čeština](docs/guide.cs.md) · [Русский](docs/guide.ru.md) · [Українська](docs/guide.uk.md) · [Türkçe](docs/guide.tr.md) · [Ελληνικά](docs/guide.el.md) · [العربية](docs/guide.ar.md) · [فارسی](docs/guide.fa.md) · [中文](docs/guide.zh.md)
+
+## 🏠 Together with a VPN for remote access
+
+<img src="screen/remote.jpg" width="620">
+
+If you already have a VPN, for example your own OpenVPN server, only to enter the box from outside, it stays on together with the VPN of the plugin. Nothing to configure.
+
+| Scenario | Result |
+|---|---|
+| Access VPN (OpenVPN or WireGuard) + VPN of the plugin (OpenVPN or WireGuard) | They work together |
+| The access VPN starts later, at power-up | Works |
+| The access VPN restarts | It reconnects by itself |
+| The VPN of the plugin drops, with the internet stopped | You can still enter from outside |
+| Only some sites, or everything except some sites | Works |
+| Both private networks use the same addresses | Works |
+| The other VPN takes all the traffic | The plugin asks: use it only for remote access, so both stay on, or stop it |
+| The box is itself a VPN server | The plugin tells you and asks for confirmation |
+
+- If the plugin asks, choose **Use it only to enter this box from outside: both stay on**. "Stop it" also removes the other OpenVPN from the startup.
+- Many servers send `redirect-gateway` to the client even if it is not in your files: in that case the plugin asks.
+- Keep only the configuration of the access VPN in `/etc/openvpn`: at startup the system tries to start every `.conf` file it finds there, also those of WireGuard. The plugin keeps its own copies in `/etc/enigma2/openvpnmanager`.
+- Make the first test from home, with the phone on mobile data.
+- Tested with OpenVPN and WireGuard. Tailscale and ZeroTier have not been tested.
+- This is not yet "two VPNs managed by the plugin": the access VPN is started by your box, as before.
 
 ## 🎮 Keys of the main screen
 

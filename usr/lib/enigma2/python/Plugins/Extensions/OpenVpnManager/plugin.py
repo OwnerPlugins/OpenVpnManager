@@ -23,7 +23,7 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from enigma import BT_SCALE
 from twisted.internet.threads import deferToThread
 
-from . import _, __build__, __version__, backup, block, channels, clock, countries, debug, engine, learn, netinfo, reserve, servers, split, wireguard
+from . import _, __build__, __version__, backup, block, channels, clock, countries, debug, engine, learn, netinfo, others, reserve, servers, split, wireguard
 from .guide import GuideScreen
 from . import ui
 from .ui import BaseScreen, Flag, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
@@ -49,6 +49,8 @@ cfg.notices = ConfigYesNo(default=True)
 cfg.restart_stream = ConfigYesNo(default=True)
 cfg.reserve = ConfigYesNo(default=False)
 cfg.standby = ConfigYesNo(default=False)
+cfg.updates = ConfigYesNo(default=True)
+cfg.skipped = ConfigText(default="", fixed_size=False)  # version refused: not asked again
 cfg.block = ConfigYesNo(default=False)
 cfg.big = ConfigYesNo(default=False)
 cfg.clock = ConfigYesNo(default=False)
@@ -61,6 +63,7 @@ cfg.debug = ConfigYesNo(default=False)
 cfg.log_folder = ConfigText(default="/tmp", fixed_size=False)
 debug.setup(cfg.debug.value, cfg.log_folder.value)
 PINGS = {"time": 0, "ms": {}}
+LOOKED = []  # when the updates were looked for
 
 
 def save(element, value):
@@ -95,6 +98,8 @@ def problem_text(code, detail=""):
         "missing": _("Missing files, put them next to the configuration:"),
         "handshake": _("The WireGuard server does not answer: the key may have expired, or the network blocks it."),
         "wgengine": _("WireGuard cannot start on this box:"),
+        "busy": _("Another VPN is already on, started by another plugin or by the system:"),
+        "outside": _("This box has a VPN server, used to enter it from outside: connect this VPN once by hand to confirm."),
         "split": _("The list of sites cannot work on this box:"),
         "network": _("The box is not connected to the network."),
         "broken": _("The configuration is damaged or incomplete:"),
@@ -239,9 +244,34 @@ class VpnHome(LoginMixin, BaseScreen):
 
     # ------------------------------------------------------------ data
     def start(self):
+        self.lookUpdate()
         self.reload(cfg.last.value)
         if self.profiles and time.time() - PINGS["time"] > 300:
             self.measurePing()
+
+    def lookUpdate(self):
+        """In a thread, once a day: an old box without certificates or without network is not an error here."""
+        now = time.monotonic()
+        if not cfg.updates.value or LOOKED and now - LOOKED[0] < 86400:
+            return
+        LOOKED[:] = [now]
+        from . import updater
+
+        def found(info):
+            if self.state.gone or not info["newer"] or cfg.skipped.value == info["version"]:
+                return
+            if self.session.current_dialog is not self:  # another window is open: next time
+                LOOKED[:] = []
+                return
+            self.openCB(lambda yes=None: self.updateChosen(info["version"], yes), MessageBox,
+                        _("Version %s is available. Open the updates?") % info["version"], MessageBox.TYPE_YESNO)
+        deferToThread(updater.check).addCallbacks(self.guard(found), lambda f: debug.log("updates: %s" % f.value))
+
+    def updateChosen(self, version, yes):
+        if yes:
+            self.session.open(AboutScreen, True)
+        elif yes is False:
+            save(cfg.skipped, version)
 
     def reload(self, name=None):
         self.profiles = engine.profiles()
@@ -421,14 +451,39 @@ class VpnHome(LoginMixin, BaseScreen):
             self.askLogin([name], lambda: self.connect(name))
         elif p.needs_keypass():
             self.askKeypass(name, lambda: self.connect(name))
-        elif not others_ok and engine.other_pids():
-            self.openCB(lambda yes: yes and self.stopOthers(name), MessageBox,
-                        _("Another OpenVPN is already running, started by another plugin or by the system.\n"
-                          "Stop it and remove it from the startup?"), MessageBox.TYPE_YESNO)
+        elif not others_ok and others.needs_answer(p):
+            self.openCB(lambda yes=None: yes and (others.accept(), self.connect(name, others_ok)), MessageBox,
+                        _("This box has a VPN server, used to enter it from outside. With all the traffic in this VPN, who is outside may "
+                          "not get in any more.\nConnect anyway?"), MessageBox.TYPE_YESNO, default=False)
+        elif not others_ok and split.mode_of(p) != "only" and self.askOthers(name):
+            pass  # the answer goes on from there
         else:
             save(cfg.last, name)
             self.run(engine.connect, self.finished, self.failed, name, cfg.dns.value, dns_servers())
             self.showSelected()
+
+    def askOthers(self, name):
+        """Another VPN takes all the traffic: both on, or only one? True when the question is on screen."""
+        found = others.conflict()
+        if not found or os.path.exists(others.SHARED) and others.can_share():
+            return False
+        rows = []
+        if others.can_share():
+            rows.append((_("Use it only to enter this box from outside: both stay on"), "share"))
+        if found[0]:
+            rows.append((_("Stop it and remove it from the startup"), "stop"))
+        if not rows:
+            return False  # the engine tells why
+
+        def chosen(choice=None):
+            if choice and choice[1] == "share":
+                others.share()
+                self.connect(name, True)
+            elif choice and choice[1] == "stop":
+                self.stopOthers(name)
+        self.openCB(chosen, ChoiceBox, title=_("Another VPN takes all the traffic of this box: %s") % found[1],
+                    list=rows + [(_("Do nothing"), None)])
+        return True
 
     def stopOthers(self, name):
         self.run(engine.stop_others, lambda r: self.connect(name, True), self.failed)
@@ -586,7 +641,7 @@ class VpnHome(LoginMixin, BaseScreen):
         name = self.status["name"]
         if not name:
             p = self.current()
-            ready = p and (p.wireguard or engine.binary()) and not (p.needs_login() or p.needs_keypass() or engine.other_pids())
+            ready = p and (p.wireguard or engine.binary()) and not (p.needs_login() or p.needs_keypass())
             name = p.name if ready else None
         self.openCB(back, SpeedScreen, name, (cfg.dns.value, dns_servers()))
 
@@ -1063,6 +1118,8 @@ class SettingsScreen(BaseScreen):
                  _("Notices on screen: while you watch TV, tells you if the VPN drops and when it comes back.")),
                 ] + self.clockRows() + [
                 ("#o", _("OTHER"), "", ""),
+                ("updates", _("Look for new versions"), yes[cfg.updates.value],
+                 _("Look for new versions: once a day, when you open the plugin. If there is one, it asks before installing anything.")),
                 ("big", _("Larger text"), yes[cfg.big.value], _("Larger text: the small writings are easier to read from far away. Long names "
                                                                 "may be cut.")),
                 ("sort", _("Order of the list"), order[cfg.sort.value],
@@ -1159,7 +1216,7 @@ class SettingsScreen(BaseScreen):
         if key and key.startswith("clock_"):
             return self.changeClock(key, step)
         step = step or 1
-        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "reserve", "block", "standby", "debug", "clock", "big"):
+        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "reserve", "block", "standby", "debug", "clock", "big", "updates"):
             element = getattr(cfg, key)
             save(element, not element.value)
             if key == "big":
@@ -1197,7 +1254,7 @@ class SettingsScreen(BaseScreen):
 
     # ------------------------------------------------------------ backup
     SAVED = ("last", "autostart", "dns", "dns1", "dns2", "show_ip", "ext_menu", "sort", "notices", "restart_stream", "reserve", "block",
-             "standby", "big", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
+             "standby", "big", "updates", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
 
     def saveBackup(self, path=None):
         if not path or not os.path.isdir(path) or self.busy:
@@ -1328,7 +1385,7 @@ class LogScreen(BaseScreen):
 class AboutScreen(BaseScreen):
     page = "start"
 
-    def __init__(self, session):
+    def __init__(self, session, look=False):
         self.skin = frame("OpenVpnManagerAbout", (
             '<ePixmap position="200,120" size="160,160" pixmap="%s/logo.png" alphatest="blend" scale="1" zPosition="2" />' % IMG +
             label("name", 400, 130, 1200, 60, 44, extra='valign="center" ') +
@@ -1353,6 +1410,8 @@ class AboutScreen(BaseScreen):
         self.new = None
         self.actions({"ok": self.close, "cancel": self.close, "red": self.close, "green": self.check,
                       "yellow": self.install})
+        if look:
+            self.atStart(self.check)
 
     def check(self):
         from . import updater
@@ -1409,6 +1468,7 @@ class Watcher(object):
         self.fixing = self.working = False
         self.bad_since, self.moves = 0, []
         self.unwanted = 0  # see guardLine
+        self.keeping, self.kept = False, 0  # other VPNs, see others.py
         self.holding, self.lost, self.tries = "", 0, 0  # see comeBack
         self.pausing = None  # (VPN, end of the pause)
         self.in_time, self.timed, self.born = None, "", time.monotonic()  # see hours
@@ -1600,7 +1660,6 @@ class Watcher(object):
         p = engine.Profile(want) if engine.is_profile(want) else None
         why = _("This VPN is no longer here.") if p is None else \
             _("Username and password are missing: connect it once by hand.") if p.needs_login() or p.needs_keypass() else \
-            _("Another OpenVPN is running, started by another plugin or by the system.") if engine.other_pids() else \
             problem_text("no_openvpn") if not p.wireguard and not engine.binary() else ""
         self.errors += 1
         self.retry = time.time() + min(300, 20 * self.errors)  # if it goes wrong, tries again more and more slowly
@@ -1719,6 +1778,10 @@ class Watcher(object):
             self.fixing = True
             deferToThread(split.ensure).addBoth(self.fixed)
         s = self.monitor.poll()
+        if s["state"] in ("connected", "retrying") and not self.keeping and not self.working and \
+                (self.state != s["state"] or not 0 <= time.monotonic() - self.kept < 60):
+            self.keeping, self.kept = True, time.monotonic()
+            deferToThread(engine.keep_others).addBoth(self.keptOthers)
         self.guardLine(s)
         self.rescue(s)
         self.comeBack(s)
@@ -1743,6 +1806,9 @@ class Watcher(object):
         if (cfg.restart_stream.value or self.auto) and "connected" in (old, new) and new in ("connected", "off"):
             self.restartStream()
 
+    def keptOthers(self, _result):
+        self.keeping = False
+
     def fixed(self, _result):
         self.fixing = False
 
@@ -1763,6 +1829,13 @@ class Watcher(object):
 _START = []
 
 
+def notStarted(failure, name):
+    """The connection at startup went wrong: the watcher tries again, more and more slowly."""
+    debug.error("autostart", str(failure.value))
+    if WATCH and getattr(failure.value, "code", "") in ("network", "resolve", "wgengine", "busy"):
+        WATCH[0].holding = name
+
+
 def sessionstart(reason, session=None, **kwargs):
     """Once the GUI is up: restores the DNS left by a power cut and, if wanted, connects the last VPN."""
     if reason != 0 or session is None or _START:
@@ -1773,7 +1846,7 @@ def sessionstart(reason, session=None, **kwargs):
             shutil.rmtree(os.path.join(IMG, old), ignore_errors=True)
         name = cfg.last.value if cfg.autostart.value else ""
         d = deferToThread(engine.autostart, name, cfg.dns.value, dns_servers())
-        d.addErrback(lambda f: debug.error("autostart", str(f.value)))
+        d.addErrback(notStarted, name)
     try:
         WATCH.append(Watcher(session))
     except Exception:

@@ -148,6 +148,18 @@ Test soukromí: ověří adresu viditelnou pro weby, cestu provozu, servery DNS 
 
 Ping: pokud to jde, měří se skutečným paketem OpenVPN. Chybí-li číslo, server na testy neodpovídá, ale může fungovat.
 
+## Přístup zvenku
+
+Jiná VPN, používaná jen pro vstup do tohoto přijímače zvenku, zůstane zapnutá spolu s VPN pluginu. Pokud bere veškerý provoz, obě spolu běžet nemohou. První zkoušku udělej z domova.
+
+Funguje s OpenVPN i WireGuard, v každém režimu webů. Server druhé VPN je vždy dosažen běžnou linkou: může se spustit později, restartovat nebo zůstat zapnutá, když VPN pluginu spadla a internet stojí.
+
+Pokud druhá VPN bere veškerý provoz, plugin se zeptá, co dělat. První volba je pro vstup zvenku: obě zůstanou zapnuté, druhá nese jen svou vlastní síť a internet jde přes VPN pluginu.
+
+Je-li tento přijímač sám VPN server, odpovědi ven se mohou ztratit ve VPN pluginu: jednou se zeptá na potvrzení. S "Jen tyto weby" problém není.
+
+Zkoušej to telefonem přes mobilní data, ne přes domácí Wi-Fi.
+
 ## Potíže
 
 Přihlášení odmítnuto: zkontrolujte jméno a heslo (MODRÉ), i velká písmena, a zda je předplatné aktivní.

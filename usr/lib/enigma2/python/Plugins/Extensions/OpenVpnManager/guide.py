@@ -131,6 +131,17 @@ def pages():
             _("Ping: when possible it is measured with a real OpenVPN packet. No number means that the server does not "
               "answer to tests, but it may work."),
         ]),
+        ("remote", _("Remote access"), [
+            _("Another VPN, used only to enter this box from outside, stays on together with the one of the plugin. If it takes all the "
+              "traffic the two cannot be on together. Make the first test from home."),
+            _("It works with OpenVPN and with WireGuard, in every mode of the sites. The server of the other VPN is always reached on your "
+              "normal line: it can start later, start again, or stay on when the VPN of the plugin has dropped and the internet is stopped."),
+            _("If the other VPN takes all the traffic, the plugin asks what to do. The first choice is for who enters from outside: both stay "
+              "on, the other one carries only its own network and the internet goes into the VPN of the plugin."),
+            _("If this box is itself a VPN server, the answers to who is outside may get lost in the VPN of the plugin: it asks for "
+              "confirmation, once. With \"Only these sites\" there is no problem."),
+            _("To test it use the phone on mobile data, not on the Wi-Fi of your home."),
+        ]),
         ("problems", _("Problems"), [
             _("Login rejected: check username and password (BLUE), capital letters included, and that the "
               "subscription is active."),

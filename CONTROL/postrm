@@ -14,6 +14,14 @@ for d in /run/openvpnmanager /tmp/openvpnmanager; do
         done < "$d/block.routes"
         rm -f "$d/block.routes"
     fi
+    # way to the server of another VPN
+    if [ -f "$d/others.routes" ]; then
+        while read -r route; do
+            # shellcheck disable=SC2086
+            ip $route > /dev/null 2>&1
+        done < "$d/others.routes"
+        rm -f "$d/others.routes"
+    fi
     # search of the sites of a video
     if [ -f "$d/learn/split.pid" ]; then
         pid=$(cat "$d/learn/split.pid")

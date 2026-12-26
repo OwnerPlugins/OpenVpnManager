@@ -148,6 +148,18 @@ Gizlilik testi: sitelerin gördüğü adresi, trafiğin yolunu, DNS sunucuların
 
 Ping: mümkünse gerçek bir OpenVPN paketiyle ölçülür. Sayı yoksa sunucu testlere yanıt vermiyordur, ama çalışabilir.
 
+## Dışarıdan erişim
+
+Yalnızca bu cihaza dışarıdan girmek için kullanılan başka bir VPN, eklentininkiyle birlikte açık kalır. Tüm trafiği alıyorsa ikisi birlikte çalışamaz. İlk denemeyi evden yapın.
+
+OpenVPN ve WireGuard ile, sitelerin her modunda çalışır. Diğer VPN'in sunucusuna her zaman normal hattan ulaşılır: daha sonra başlayabilir, yeniden başlayabilir veya eklentinin VPN'i düşüp internet durduğunda açık kalabilir.
+
+Diğer VPN tüm trafiği alıyorsa eklenti ne yapılacağını sorar. İlk seçenek dışarıdan girenler içindir: ikisi de açık kalır, diğeri yalnızca kendi ağını taşır, internet eklentinin VPN'inden geçer.
+
+Bu cihazın kendisi bir VPN sunucusuysa dışarıya giden yanıtlar eklentinin VPN'inde kaybolabilir: bir kez onay ister. "Yalnızca bu siteler" ile sorun yoktur.
+
+Denemek için telefonu ev Wi-Fi'ında değil, mobil veriyle kullanın.
+
 ## Sorunlar
 
 Giriş reddedildi: kullanıcı adını ve parolayı (MAVİ), büyük harfleri ve aboneliğin etkin olduğunu kontrol edin.

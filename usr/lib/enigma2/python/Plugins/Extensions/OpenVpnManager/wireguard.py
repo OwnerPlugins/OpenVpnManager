@@ -148,6 +148,9 @@ def server_of(text):
 
 
 # ---------------------------------------------------------------- system
+LAST = [""]  # the last error of the ip command
+
+
 def ip(*args, **kw):
     """Runs the ip command; returns True when it worked."""
     try:
@@ -155,9 +158,38 @@ def ip(*args, **kw):
     except (OSError, subprocess.SubprocessError) as e:
         note("ip %s: %s" % (" ".join(args), e))
         return False
+    if r.returncode:
+        LAST[0] = r.stdout.decode("utf-8", "replace").strip()[:100]
     if r.returncode and not kw.get("quiet"):
         note("ip %s: %s" % (" ".join(args), r.stdout.decode("utf-8", "replace").strip()))
     return r.returncode == 0
+
+
+def owner(net):
+    """The interface that already has the route of a network, with the same priority as ours; empty if it is free."""
+    n = ipaddress.ip_network(net)
+    wanted = ["%08X" % struct.unpack("<L", x.packed)[0] for x in (n.network_address, n.netmask)]
+    for line in engine.read_text("/proc/net/route").split("\n")[1:]:
+        p = line.split()
+        if len(p) > 7 and [p[1], p[7]] == wanted and p[6] == "0":
+            return p[0]
+    return ""
+
+
+def add_route(net):
+    """While the box starts, other programs may still be working on the network: some more attempts."""
+    for i in range(6):
+        last = i == 5
+        if ip("route", "add", net, "dev", IFACE, quiet=not last) or owner(net) == IFACE:
+            return
+        other = owner(net)
+        if other and last:
+            raise engine.VpnError("busy", other)
+        if last:
+            break
+        ip("link", "set", "dev", IFACE, "up", quiet=True)
+        time.sleep(1)
+    raise engine.VpnError("wgengine", "ip route %s: %s" % (net, LAST[0]))
 
 
 def note(text):
@@ -362,15 +394,14 @@ def up(name, text, dns, servers, split_mode="all"):
             ip("addr", "add", str(a), "dev", IFACE)
         mtu = active["mtu"] if active["mtu"].isdigit() and 576 <= int(active["mtu"]) <= 9000 else "1420"
         if not ip("link", "set", "dev", IFACE, "mtu", mtu, "up"):
-            raise engine.VpnError("wgengine", "ip link")
+            raise engine.VpnError("wgengine", "ip link: " + LAST[0])
         # the packets of the tunnel itself must keep using the home network
         for e in ends:
             ip("route", "del", e + "/32", quiet=True)
             ip("route", "add", e + "/32", "via", gateway, "dev", dev)
         nets = networks(conf, split_mode == "only")
-        failed = [n for n in nets if not ip("route", "add", n, "dev", IFACE)]
-        if failed:
-            raise engine.VpnError("wgengine", "ip route " + failed[0])
+        for n in nets:
+            add_route(n)
         wanted = [s for s in servers if engine.valid_ip(s)] if dns == "custom" else active["dns"] if dns == "vpn" else []
         if split_mode != "all":
             split.tunnel_ready(IFACE, wanted)

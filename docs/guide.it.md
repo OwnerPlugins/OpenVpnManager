@@ -148,6 +148,18 @@ Test privacy: controlla l'indirizzo visto dai siti, il percorso del traffico, i 
 
 Ping: quando possibile si misura con un vero pacchetto OpenVPN. Se il numero manca, il server non risponde ai test, ma può funzionare lo stesso.
 
+## Accesso da fuori
+
+Un'altra VPN, usata solo per entrare in questo decoder da fuori, resta accesa insieme a quella del plugin. Se prende tutto il traffico le due non possono stare insieme. Fai la prima prova da casa.
+
+Funziona con OpenVPN e con WireGuard, in ogni modo dei siti. Il server dell'altra VPN si raggiunge sempre sulla linea normale: può partire dopo, riavviarsi, o restare acceso quando la VPN del plugin è caduta e internet è fermo.
+
+Se l'altra VPN prende tutto il traffico, il plugin chiede cosa fare. La prima scelta è per chi entra da fuori: restano accese tutte e due, l'altra porta solo la sua rete e internet passa dalla VPN del plugin.
+
+Se questo decoder è lui stesso un server VPN, le risposte a chi è fuori possono perdersi nella VPN del plugin: chiede conferma, una volta sola. Con "Solo questi siti" non c'è problema.
+
+Per provarlo usa il telefono con i dati mobili, non con il Wi-Fi di casa.
+
 ## Problemi
 
 Accesso rifiutato: controlla nome utente e password (BLU), maiuscole comprese, e che l'abbonamento sia attivo.

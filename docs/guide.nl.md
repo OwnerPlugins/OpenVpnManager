@@ -148,6 +148,18 @@ Privacytest: controleert het adres dat sites zien, de weg van het verkeer, de DN
 
 Ping: wordt zo mogelijk gemeten met een echt OpenVPN-pakket. Geen getal betekent dat de server niet op tests antwoordt, maar hij kan wel werken.
 
+## Toegang van buiten
+
+Een andere VPN, alleen om van buiten in deze box te komen, blijft samen met die van de plugin aan. Neemt hij al het verkeer, dan kunnen ze niet samen aan. Doe de eerste test thuis.
+
+Het werkt met OpenVPN en WireGuard, in elke stand van de sites. De server van de andere VPN wordt altijd via de normale lijn bereikt: hij kan later starten, herstarten of aan blijven als de VPN van de plugin is weggevallen en internet is gestopt.
+
+Neemt de andere VPN al het verkeer, dan vraagt de plugin wat te doen. De eerste keuze is voor wie van buiten binnenkomt: beide blijven aan, de andere draagt alleen zijn eigen netwerk en internet gaat via de VPN van de plugin.
+
+Is deze box zelf een VPN-server, dan kunnen antwoorden naar buiten in de VPN van de plugin verdwijnen: hij vraagt een keer om bevestiging. Met "Alleen deze sites" is er geen probleem.
+
+Test het met de telefoon op mobiele data, niet op de wifi thuis.
+
 ## Problemen
 
 Inloggen geweigerd: controleer gebruikersnaam en wachtwoord (BLAUW), ook de hoofdletters, en of het abonnement actief is.
