@@ -1,0 +1,2401 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenVpnManager 2.3\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: channels.py:144 plugin.py:471
+msgid "Channels without VPN"
+msgstr "Κανάλια χωρίς VPN"
+
+#: channels.py:144 guide.py:90
+msgid "Channels"
+msgstr "Κανάλια"
+
+#: channels.py:144 guide.py:188 phone.py:255 plugin.py:622 plugin.py:737
+#: plugin.py:805 plugin.py:856 plugin.py:982 plugin.py:1027 plugin.py:1269
+#: plugin.py:1344 sites.py:42 sites.py:215 tests.py:223 tests.py:423
+#: tests.py:533
+msgid "Back"
+msgstr "Πίσω"
+
+#: channels.py:144 sites.py:42 sites.py:71 sites.py:111 sites.py:215
+msgid "Add"
+msgstr "Προσθήκη"
+
+#: channels.py:146
+msgid ""
+"While you watch one of these channels the VPN is off, for the whole box. "
+"When you leave the channel the VPN comes back."
+msgstr ""
+"Όσο βλέπεις ένα από αυτά τα κανάλια το VPN είναι κλειστό, για όλο τον δέκτη."
+" Όταν φεύγεις από το κανάλι το VPN επιστρέφει."
+
+#: channels.py:147 channels.py:152 guide.py:95
+msgid ""
+"A whole bouquet is fine too: the channels you add to it later are included."
+msgstr ""
+"Γίνεται και ολόκληρο μπουκέτο: μετρούν και τα κανάλια που προσθέτεις "
+"αργότερα."
+
+#: channels.py:149
+msgid ""
+"When you open one of these channels the VPN turns on by itself. When you "
+"leave it, everything goes back as it was."
+msgstr ""
+"Όταν ανοίγεις ένα από αυτά τα κανάλια το VPN ανάβει μόνο του. Όταν φεύγεις, "
+"όλα γίνονται όπως πριν."
+
+#: channels.py:151
+msgid "If the VPN was already on before the channel, it stays on."
+msgstr "Αν το VPN ήταν ήδη ανοιχτό πριν από το κανάλι, μένει ανοιχτό."
+
+#: channels.py:151
+msgid "Only for internet channels: satellite does not need a VPN."
+msgstr "Μόνο για κανάλια internet: ο δορυφόρος δεν χρειάζεται VPN."
+
+#: channels.py:177
+msgid "all its channels"
+msgstr "όλα τα κανάλια του"
+
+#: channels.py:177 channels.py:229
+msgid "channel"
+msgstr "κανάλι"
+
+#: channels.py:179
+#, python-format
+msgid "bouquet: %d channels"
+msgstr "μπουκέτο: %d κανάλια"
+
+#: channels.py:182 channels.py:185
+msgid "VPN off"
+msgstr "VPN κλειστό"
+
+#: channels.py:182 channels.py:184
+msgid "VPN on"
+msgstr "VPN ανοιχτό"
+
+#: channels.py:184 plugin.py:77
+msgid "Connecting..."
+msgstr "Σύνδεση..."
+
+#: channels.py:191
+msgid "You are watching this channel with the VPN on."
+msgstr "Βλέπεις αυτό το κανάλι με το VPN ανοιχτό."
+
+#: channels.py:194
+msgid "OK on a row removes it."
+msgstr "Το OK σε μια γραμμή την αφαιρεί."
+
+#: channels.py:195
+msgid "GREEN adds the channel you are watching or a whole bouquet."
+msgstr "Το ΠΡΑΣΙΝΟ προσθέτει το κανάλι που βλέπεις ή ολόκληρο μπουκέτο."
+
+#: channels.py:203
+#, python-format
+msgid "This channel: %s"
+msgstr "Αυτό το κανάλι: %s"
+
+#: channels.py:205
+#, python-format
+msgid "All the channels of %s"
+msgstr "Όλα τα κανάλια του %s"
+
+#: channels.py:206
+msgid "A whole bouquet"
+msgstr "Ολόκληρο μπουκέτο"
+
+#: channels.py:207
+msgid "Add the channel"
+msgstr "Προσθήκη καναλιού"
+
+#: channels.py:212 phone.py:203 plugin.py:375 plugin.py:406 plugin.py:530
+#: plugin.py:579 plugin.py:631 plugin.py:938 plugin.py:1207 plugin.py:1221
+#: plugin.py:1360 plugin.py:1375 sites.py:127 sites.py:172 sites.py:192
+#: tests.py:313 tests.py:548
+msgid "Please wait..."
+msgstr "Περιμένετε..."
+
+#: channels.py:218
+msgid "No bouquet with internet channels."
+msgstr "Κανένα μπουκέτο με κανάλια internet."
+
+#: channels.py:219
+msgid "Choose the bouquet"
+msgstr "Διάλεξε μπουκέτο"
+
+#: channels.py:239
+#, python-format
+msgid "Added: %s"
+msgstr "Προστέθηκε: %s"
+
+#: channels.py:251 sites.py:91
+#, python-format
+msgid "Remove %s from the list?"
+msgstr "Αφαίρεση του %s από τη λίστα;"
+
+#: guide.py:14
+msgid "Getting started"
+msgstr "Ξεκινώντας"
+
+#: guide.py:15
+msgid ""
+"A VPN sends the internet traffic of this box through an encrypted tunnel to "
+"the server you choose. OpenVpnManager works with OpenVPN (.ovpn or .conf) "
+"and WireGuard (.conf) configurations, the files given by your VPN provider "
+"or your router."
+msgstr ""
+"Ένα VPN στέλνει την κίνηση internet του δέκτη μέσα από κρυπτογραφημένη "
+"σήραγγα στον διακομιστή που επιλέγεις. Το OpenVpnManager δουλεύει με "
+"ρυθμίσεις OpenVPN (.ovpn ή .conf) και WireGuard (.conf), τα αρχεία που δίνει"
+" ο πάροχος VPN ή ο δρομολογητής σου."
+
+#: guide.py:18
+msgid ""
+"1. Copy your files to /tmp or to a USB stick: .ovpn with its certificates, "
+"WireGuard .conf, or the zip of the provider."
+msgstr ""
+"1. Αντίγραψε τα αρχεία στο /tmp ή σε USB: .ovpn με τα πιστοποιητικά, .conf "
+"του WireGuard ή το zip του παρόχου."
+
+#: guide.py:20
+msgid ""
+"2. Open the Import card (key 2, or CH+): the files are found by themselves. "
+"Mark the ones you want and press GREEN."
+msgstr ""
+"2. Άνοιξε την κάρτα Εισαγωγή (πλήκτρο 2 ή CH+): τα αρχεία βρίσκονται μόνα "
+"τους. Σημείωσε όσα θέλεις και πάτησε ΠΡΑΣΙΝΟ."
+
+#: guide.py:22
+msgid ""
+"3. If asked, type the username and password. With many providers they are "
+"NOT those of the website: look for \"OpenVPN\" or \"manual setup\" in your "
+"account."
+msgstr ""
+"3. Αν ζητηθεί, γράψτε όνομα χρήστη και κωδικό. Σε πολλούς παρόχους ΔΕΝ είναι"
+" αυτά της ιστοσελίδας: ψάξτε \"OpenVPN\" ή \"χειροκίνητη ρύθμιση\" στον "
+"λογαριασμό σας."
+
+#: guide.py:24
+msgid ""
+"4. Choose the VPN and press OK. When the shield is green you are connected."
+msgstr ""
+"4. Επιλέξτε το VPN και πατήστε OK. Όταν η ασπίδα είναι πράσινη, είστε "
+"συνδεδεμένοι."
+
+#: guide.py:26
+msgid "Main screen"
+msgstr "Κύρια οθόνη"
+
+#: guide.py:27
+msgid ""
+"Left: your VPNs. Right: the connection, with the address the internet sees "
+"and its country."
+msgstr ""
+"Αριστερά: τα VPN σας. Δεξιά: η σύνδεση, με τη διεύθυνση που βλέπει το "
+"internet και τη χώρα της."
+
+#: guide.py:28
+msgid ""
+"OK / GREEN: connect or disconnect the highlighted VPN. If another one is "
+"active it is closed first."
+msgstr ""
+"OK / ΠΡΑΣΙΝΟ: συνδέει ή αποσυνδέει το επιλεγμένο VPN. Αν είναι ενεργό άλλο, "
+"κλείνει πρώτα εκείνο."
+
+#: guide.py:29
+msgid ""
+"The cards on top: CH+ / CH- or the keys 1 - 4. My VPNs, Import, Tests, "
+"Settings."
+msgstr ""
+"Οι κάρτες επάνω: CH+ / CH- ή τα πλήκτρα 1 - 4. Τα VPN μου, Εισαγωγή, "
+"Δοκιμές, Επιλογές."
+
+#: guide.py:30
+msgid ""
+"Key 0: measures the ping and connects the fastest VPN, among the favourites "
+"if you have at least two. BLUE marks a favourite: it stays on top of the "
+"list, with a star."
+msgstr ""
+"Πλήκτρο 0: μετρά το ping και συνδέει το ταχύτερο VPN, ανάμεσα στα αγαπημένα "
+"αν έχεις τουλάχιστον δύο. Το ΜΠΛΕ σημειώνει ένα αγαπημένο: μένει πάνω στη "
+"λίστα, με αστέρι."
+
+#: guide.py:32
+msgid ""
+"Pause: BLUE on the connected VPN. After the minutes you choose it comes back"
+" by itself."
+msgstr ""
+"Παύση: ΜΠΛΕ στο συνδεδεμένο VPN. Μετά τα λεπτά που διαλέγεις επιστρέφει μόνο"
+" του."
+
+#: guide.py:33
+msgid ""
+"YELLOW: ping of the servers. BLUE: other servers, sites, login, rename and "
+"delete the highlighted VPN, logs."
+msgstr ""
+"ΚΙΤΡΙΝΟ: ping των διακομιστών. ΜΠΛΕ: άλλοι διακομιστές, ιστότοποι, είσοδος, "
+"μετονομασία και διαγραφή του επιλεγμένου VPN, αρχεία καταγραφής."
+
+#: guide.py:34
+msgid "EXIT: closes this window, the VPN stays connected."
+msgstr "EXIT: κλείνει αυτό το παράθυρο, το VPN μένει συνδεδεμένο."
+
+#: guide.py:35 plugin.py:1091
+msgid "INFO: version, updates and how to support the project."
+msgstr "INFO: έκδοση, ενημερώσεις και πώς να στηρίξετε το έργο."
+
+#: guide.py:36
+msgid ""
+"Colours of the shield: green connected, yellow connecting, red error, grey "
+"off."
+msgstr ""
+"Χρώματα ασπίδας: πράσινο συνδεδεμένο, κίτρινο συνδέεται, κόκκινο σφάλμα, "
+"γκρι ανενεργό."
+
+#: guide.py:38
+msgid "Importing"
+msgstr "Εισαγωγή αρχείων"
+
+#: guide.py:39
+msgid ""
+"The search covers /tmp, USB, hard disk, /media/hdd/vpn and /etc/openvpn. "
+"BLUE: choose another folder."
+msgstr ""
+"Η αναζήτηση καλύπτει /tmp, USB, σκληρό δίσκο, /media/hdd/vpn και "
+"/etc/openvpn. ΜΠΛΕ: επιλογή άλλου φακέλου."
+
+#: guide.py:40
+msgid ""
+"From the phone or the PC: the first row of the Import card. Scan the code on"
+" TV with the phone, or write the address in the browser of the PC. Choose "
+"the files, paste username and password and send. The page works only in your"
+" home network and only while its window is open on TV."
+msgstr ""
+"Από το τηλέφωνο ή το PC: η πρώτη γραμμή της καρτέλας Εισαγωγή. Σάρωσε με το "
+"τηλέφωνο τον κωδικό της TV ή γράψε τη διεύθυνση στον browser του PC. Διάλεξε"
+" τα αρχεία, επικόλλησε όνομα χρήστη και κωδικό και στείλε. Η σελίδα δουλεύει"
+" μόνο στο οικιακό δίκτυο και όσο το παράθυρο είναι ανοιχτό στην TV."
+
+#: guide.py:43
+msgid ""
+"OK marks a file, YELLOW marks them all, GREEN imports. With nothing marked, "
+"GREEN imports the highlighted one."
+msgstr ""
+"Το OK σημειώνει ένα αρχείο, το ΚΙΤΡΙΝΟ όλα, το ΠΡΑΣΙΝΟ εισάγει. Χωρίς "
+"σημείωση, το ΠΡΑΣΙΝΟ εισάγει το επιλεγμένο."
+
+#: guide.py:45
+msgid ""
+"WireGuard needs only its .conf file: no username and password, the key is "
+"inside."
+msgstr ""
+"Το WireGuard χρειάζεται μόνο το αρχείο .conf: χωρίς όνομα χρήστη και κωδικό,"
+" το κλειδί είναι μέσα."
+
+#: guide.py:46
+msgid ""
+"Certificates and keys must be in the same folder as the .ovpn file, or in "
+"the same zip."
+msgstr ""
+"Πιστοποιητικά και κλειδιά πρέπει να είναι στον ίδιο φάκελο με το αρχείο "
+".ovpn ή στο ίδιο zip."
+
+#: guide.py:47 plugin.py:863
+msgid ""
+"To import the login too, add a text file named login.txt: username on the "
+"first line, password on the second."
+msgstr ""
+"Για εισαγωγή και των στοιχείων εισόδου, προσθέστε ένα αρχείο κειμένου "
+"login.txt: όνομα χρήστη στην πρώτη γραμμή, κωδικός στη δεύτερη."
+
+#: guide.py:49
+msgid ""
+"Everything is copied inside the box, readable by the system only: then you "
+"can remove the USB stick and delete the originals."
+msgstr ""
+"Όλα αντιγράφονται μέσα στον δέκτη και τα διαβάζει μόνο το σύστημα: μετά "
+"μπορείτε να βγάλετε το USB και να σβήσετε τα πρωτότυπα."
+
+#: guide.py:51
+msgid ""
+"For your safety, commands inside the configurations are removed: a file from"
+" the internet cannot run programs on the box."
+msgstr ""
+"Για την ασφάλειά σας, οι εντολές μέσα στις ρυθμίσεις αφαιρούνται: ένα αρχείο"
+" από το internet δεν μπορεί να εκτελέσει προγράμματα στον δέκτη."
+
+#: guide.py:54
+msgid "Other servers"
+msgstr "Άλλοι διακομιστές"
+
+#: guide.py:55
+msgid ""
+"A file of the provider is good for one server. To have others: BLUE on the "
+"VPN, then Choose another server."
+msgstr ""
+"Ένα αρχείο του παρόχου ισχύει για έναν διακομιστή. Για άλλους: ΜΠΛΕ στο VPN "
+"και μετά Επιλογή άλλου διακομιστή."
+
+#: guide.py:56
+msgid ""
+"Choose the country, then the server: the fastest is on top. A new VPN is "
+"added, with the same login or key, and the old one stays."
+msgstr ""
+"Διάλεξε τη χώρα και μετά τον διακομιστή: ο ταχύτερος είναι επάνω. "
+"Προστίθεται νέο VPN με την ίδια είσοδο ή κλειδί και το παλιό μένει."
+
+#: guide.py:58
+msgid ""
+"It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For "
+"the others, download another file from the website and import it."
+msgstr ""
+"Δουλεύει με CyberGhost, Proton, NordVPN, Surfshark, Mullvad και IVPN. Για "
+"τους υπόλοιπους κατέβασε άλλο αρχείο από τον ιστότοπο και κάνε εισαγωγή."
+
+#: guide.py:60
+msgid ""
+"With a free Proton account only the free servers are shown: its key does not"
+" open the others."
+msgstr ""
+"Με δωρεάν λογαριασμό Proton φαίνονται μόνο οι δωρεάν διακομιστές: το κλειδί "
+"του δεν ανοίγει τους άλλους."
+
+#: guide.py:61
+msgid ""
+"The lists come from the public project gluetun-servers on GitHub and are "
+"updated once a week."
+msgstr ""
+"Οι λίστες προέρχονται από το δημόσιο έργο gluetun-servers στο GitHub και "
+"ενημερώνονται μία φορά την εβδομάδα."
+
+#: guide.py:63 sites.py:42
+msgid "Sites"
+msgstr "Ιστότοποι"
+
+#: guide.py:64
+msgid ""
+"You can choose what goes through a VPN: everything, only some sites, or "
+"everything except some sites."
+msgstr ""
+"Επιλέγεις τι περνά από ένα VPN: όλα, μόνο μερικοί ιστότοποι ή όλα εκτός από "
+"μερικούς."
+
+#: guide.py:65
+msgid ""
+"BLUE on the VPN, then Sites that use this VPN. GREEN adds the sites, OK on "
+"the first row changes the choice."
+msgstr ""
+"ΜΠΛΕ στο VPN και μετά Ιστότοποι για αυτό το VPN. Το ΠΡΑΣΙΝΟ προσθέτει "
+"ιστότοπους, το OK στην πρώτη γραμμή αλλάζει την επιλογή."
+
+#: guide.py:66
+msgid ""
+"Longer lists: write them in a text file, one site per line, and copy it to "
+"/tmp or USB. YELLOW saves your list in the same way, to share it."
+msgstr ""
+"Μεγαλύτερες λίστες: γράψ' τες σε αρχείο κειμένου, έναν ιστότοπο ανά γραμμή, "
+"και αντίγραψέ το στο /tmp ή USB. Το ΚΙΤΡΙΝΟ αποθηκεύει τη λίστα σου με τον "
+"ίδιο τρόπο, για να τη μοιραστείς."
+
+#: guide.py:68
+msgid ""
+"With only some sites, channels and everything else keep the full speed of "
+"your line. If the VPN drops, those sites stop: they never use your normal "
+"line."
+msgstr ""
+"Με μόνο μερικούς ιστότοπους, τα κανάλια και όλα τα άλλα κρατούν την πλήρη "
+"ταχύτητα της γραμμής. Αν πέσει το VPN, αυτοί σταματούν: δεν χρησιμοποιούν "
+"ποτέ την κανονική γραμμή."
+
+#: guide.py:70
+msgid ""
+"BLUE checks which way each site takes. A streaming service often uses "
+"several sites: if a video does not start, one is missing from the list."
+msgstr ""
+"Το ΜΠΛΕ ελέγχει από πού περνά κάθε ιστότοπος. Μια υπηρεσία streaming "
+"χρησιμοποιεί συχνά πολλούς: αν ένα βίντεο δεν ξεκινά, κάποιος λείπει από τη "
+"λίστα."
+
+#: guide.py:72
+msgid "Apps that do not use the DNS of the box ignore the list."
+msgstr "Οι εφαρμογές που δεν χρησιμοποιούν το DNS του δέκτη αγνοούν τη λίστα."
+
+#: guide.py:74
+msgid "Find the sites"
+msgstr "Εύρεση ιστότοπων"
+
+#: guide.py:75
+#, python-format
+msgid ""
+"A video on the internet uses several sites, and only a part of their names "
+"is known. The plugin finds them for you: for %d minutes it writes down every"
+" site asked by the box."
+msgstr ""
+"Ένα βίντεο στο internet χρησιμοποιεί πολλούς ιστότοπους και συνήθως ξέρουμε "
+"μόνο μερικούς. Το πρόσθετο τους βρίσκει για σένα: για %d λεπτά σημειώνει "
+"κάθε ιστότοπο που ζητά ο δέκτης."
+
+#: guide.py:77
+msgid ""
+"1. If the video only works with the VPN, connect it first, for all the "
+"traffic."
+msgstr ""
+"1. Αν το βίντεο παίζει μόνο με VPN, σύνδεσέ το πρώτα, για όλη την κίνηση."
+
+#: guide.py:78
+msgid ""
+"2. BLUE on the VPN, Sites that use this VPN, GREEN, Find them from a video, "
+"Yes."
+msgstr ""
+"2. ΜΠΛΕ στο VPN, Ιστότοποι για αυτό το VPN, ΠΡΑΣΙΝΟ, Εύρεση από βίντεο, Ναι."
+
+#: guide.py:79
+msgid ""
+"3. Close the plugin and start the video now. If it was already open, close "
+"it and open it again: the sites are asked only at the start. Half a minute "
+"is enough."
+msgstr ""
+"3. Κλείσε το πρόσθετο και ξεκίνα τώρα το βίντεο. Αν ήταν ήδη ανοιχτό, κλείσε"
+" το και άνοιξέ το ξανά: οι ιστότοποι ζητούνται μόνο στην αρχή. Αρκεί μισό "
+"λεπτό."
+
+#: guide.py:81
+msgid ""
+"4. Go back to the same window and press GREEN. The last sites asked are on "
+"top: OK marks the right ones, GREEN adds them."
+msgstr ""
+"4. Γύρνα στο ίδιο παράθυρο και πάτησε ΠΡΑΣΙΝΟ. Επάνω είναι οι τελευταίοι: το"
+" OK σημειώνει τους σωστούς, το ΠΡΑΣΙΝΟ τους προσθέτει."
+
+#: guide.py:82
+msgid ""
+"Which ones? The name of the service, and those with words like video, cdn, "
+"live or stream. Example, a YouTube video: youtube.com, googlevideo.com and "
+"ytimg.com."
+msgstr ""
+"Ποιους; Το όνομα της υπηρεσίας και όσους έχουν λέξεις όπως video, cdn, live "
+"ή stream. Παράδειγμα, βίντεο YouTube: youtube.com, googlevideo.com και "
+"ytimg.com."
+
+#: guide.py:84
+msgid ""
+"Which ones not? Picons, EPG, weather, updates of the box: they were only "
+"asked in the same minutes."
+msgstr ""
+"Ποιους όχι; Picon, EPG, καιρός, ενημερώσεις του δέκτη: απλώς ζητήθηκαν τα "
+"ίδια λεπτά."
+
+#: guide.py:85
+msgid ""
+"5. Leave the window: the VPN connects again with the new list. Try the "
+"video. If it does not start one site is missing: do the search again."
+msgstr ""
+"5. Βγες από το παράθυρο: το VPN συνδέεται ξανά με τη νέα λίστα. Δοκίμασε το "
+"βίντεο. Αν δεν ξεκινά, λείπει ένας ιστότοπος: κάνε ξανά την αναζήτηση."
+
+#: guide.py:87
+msgid ""
+"6. When it works, YELLOW saves the list in a text file: share it, so the "
+"others do not have to search."
+msgstr ""
+"6. Όταν δουλέψει, το ΚΙΤΡΙΝΟ αποθηκεύει τη λίστα σε αρχείο κειμένου: "
+"μοιράσου την, για να μη χρειάζεται να ψάχνουν οι άλλοι."
+
+#: guide.py:88
+msgid ""
+"It does not work with satellite channels and with films on the disk: they do"
+" not use the internet."
+msgstr ""
+"Δεν δουλεύει με δορυφορικά κανάλια και ταινίες στον δίσκο: δεν χρησιμοποιούν"
+" internet."
+
+#: guide.py:91
+msgid ""
+"An internet channel can turn a VPN on by itself: open the channel, then BLUE"
+" on the VPN, Channels that turn on this VPN, and GREEN."
+msgstr ""
+"Ένα κανάλι internet μπορεί να ανάψει μόνο του ένα VPN: άνοιξε το κανάλι, "
+"μετά ΜΠΛΕ στο VPN, Κανάλια που ανάβουν αυτό το VPN και ΠΡΑΣΙΝΟ."
+
+#: guide.py:93
+msgid ""
+"You can choose only that channel or all those of the same server. When you "
+"leave the channel, the VPN goes off or the one you had before comes back."
+msgstr ""
+"Μπορείς να διαλέξεις μόνο αυτό το κανάλι ή όλα του ίδιου διακομιστή. Όταν "
+"φεύγεις, το VPN κλείνει ή επιστρέφει το προηγούμενο."
+
+#: guide.py:96
+msgid ""
+"The opposite: BLUE, Channels without VPN. While you watch one of these "
+"channels the VPN is off, for the whole box, then it comes back."
+msgstr ""
+"Το αντίθετο: ΜΠΛΕ, Κανάλια χωρίς VPN. Όσο βλέπεις ένα από αυτά τα κανάλια το"
+" VPN είναι κλειστό, για όλο τον δέκτη, και μετά επιστρέφει."
+
+#: guide.py:99 plugin.py:129
+msgid "Settings"
+msgstr "Επιλογές"
+
+#: guide.py:100 plugin.py:1043
+msgid ""
+"Connect at startup: when the box starts, the last VPN used connects by "
+"itself."
+msgstr ""
+"Σύνδεση στην εκκίνηση: όταν ξεκινά ο δέκτης, το τελευταίο VPN συνδέεται μόνο"
+" του."
+
+#: guide.py:101 plugin.py:1045
+msgid ""
+"DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
+"addresses you type. \"Do not change\" keeps those of your network, and your "
+"internet provider can see which sites you open."
+msgstr ""
+"Διακομιστές DNS: το \"Από το VPN\" είναι η ασφαλέστερη επιλογή. Το \"Δικοί "
+"μου\" χρησιμοποιεί τις δύο διευθύνσεις που γράφετε. Το \"Χωρίς αλλαγή\" "
+"κρατά αυτούς του δικτύου σας και ο πάροχος internet βλέπει ποιες σελίδες "
+"ανοίγετε."
+
+#: guide.py:103 plugin.py:1071
+msgid ""
+"Show public address: asks ipinfo.io (or ip-api.com) which address the "
+"internet sees. Turn it off if you do not want this request."
+msgstr ""
+"Εμφάνιση δημόσιας διεύθυνσης: ρωτά το ipinfo.io (ή το ip-api.com) ποια "
+"διεύθυνση βλέπει το internet. Απενεργοποιήστε το αν δεν θέλετε αυτό το "
+"αίτημα."
+
+#: guide.py:105 plugin.py:1049
+msgid "Changes to the DNS apply from the next connection."
+msgstr "Οι αλλαγές DNS ισχύουν από την επόμενη σύνδεση."
+
+#: guide.py:106 plugin.py:1052
+msgid ""
+"Restart the streaming: when the VPN connects or disconnects, an internet "
+"channel being watched starts again by itself, with the new address."
+msgstr ""
+"Επανεκκίνηση streaming: όταν το VPN συνδέεται ή αποσυνδέεται, το κανάλι "
+"internet που βλέπετε ξεκινά ξανά μόνο του με τη νέα διεύθυνση."
+
+#: guide.py:108
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line "
+"until the VPN comes back. The home network keeps working. To open the "
+"internet again: BLUE, first row, or disconnect the VPN."
+msgstr ""
+"Διακοπή internet αν πέσει το VPN: τίποτα δεν βγαίνει από την κανονική γραμμή"
+" μέχρι να επιστρέψει το VPN. Το οικιακό δίκτυο λειτουργεί. Για να ανοίξει το"
+" internet: ΜΠΛΕ, πρώτη γραμμή, ή αποσύνδεσε το VPN."
+
+#: guide.py:110 plugin.py:1122
+msgid "VPN at set hours"
+msgstr "VPN με ωράριο"
+
+#: guide.py:110 plugin.py:1119
+msgid ""
+"The VPN turns on and off by itself at these hours. LEFT / RIGHT: 15 minutes,"
+" OK: list of the hours. If you turn it off by hand it stays off until the "
+"next time; if it was already on, it stays on at the end."
+msgstr ""
+"Το VPN ανοίγει και κλείνει μόνο του αυτές τις ώρες. ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: 15 "
+"λεπτά, OK: λίστα ωρών. Αν το κλείσεις με το χέρι μένει κλειστό ως την "
+"επόμενη φορά· αν ήταν ήδη ανοιχτό, στο τέλος μένει ανοιχτό."
+
+#: guide.py:112 plugin.py:1399
+msgid ""
+"Turn off the VPN in standby: it goes off when the box goes to standby and "
+"comes back when you turn the box on. During recordings it stays on, and it "
+"is ready a minute before a timer. In standby the box uses your normal line."
+msgstr ""
+"Κλείσιμο VPN σε αναμονή: κλείνει όταν ο δέκτης μπαίνει σε αναμονή και "
+"επιστρέφει όταν τον ανοίγεις. Στις εγγραφές μένει ανοιχτό και είναι έτοιμο "
+"ένα λεπτό πριν από χρονοδιακόπτη. Σε αναμονή ο δέκτης χρησιμοποιεί την "
+"κανονική γραμμή."
+
+#: guide.py:114 plugin.py:1063
+msgid ""
+"Notices on screen: while you watch TV, tells you if the VPN drops and when "
+"it comes back."
+msgstr ""
+"Ειδοποιήσεις στην οθόνη: όσο βλέπετε TV, ενημερώνει αν πέσει το VPN και πότε"
+" επανέρχεται."
+
+#: guide.py:115 plugin.py:1083
+msgid ""
+"Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
+"look for a problem. Usernames and passwords are never written."
+msgstr ""
+"Αρχείο εντοπισμού σφαλμάτων: γράφει ό,τι κάνουν το plugin και το OpenVPN. "
+"Ενεργοποιήστε το μόνο για να βρείτε ένα πρόβλημα. Ονόματα χρηστών και "
+"κωδικοί δεν γράφονται ποτέ."
+
+#: guide.py:117 plugin.py:1086
+msgid ""
+"Log folder: where logs and reports are saved. If the drive is missing, /tmp "
+"is used."
+msgstr ""
+"Φάκελος αρχείων: εκεί αποθηκεύονται αρχεία και αναφορές. Αν λείπει ο δίσκος,"
+" χρησιμοποιείται το /tmp."
+
+#: guide.py:119
+msgid "Backup"
+msgstr "Αντίγραφο ασφαλείας"
+
+#: guide.py:120
+msgid ""
+"Settings, Save everything on USB: VPNs, logins, sites, channels and settings"
+" go in one file. After a new image, install the plugin and choose Put a "
+"backup back."
+msgstr ""
+"Ρυθμίσεις, Αποθήκευση όλων σε USB: VPN, στοιχεία εισόδου, ιστότοποι, κανάλια"
+" και ρυθμίσεις μπαίνουν σε ένα αρχείο. Μετά από νέο image, εγκατέστησε το "
+"πρόσθετο και διάλεξε Επαναφορά αντιγράφου."
+
+#: guide.py:122
+msgid ""
+"The file contains your passwords and keys: keep it for yourself and never "
+"publish it."
+msgstr ""
+"Το αρχείο περιέχει τους κωδικούς και τα κλειδιά σου: κράτησέ το για σένα και"
+" μην το δημοσιεύσεις ποτέ."
+
+#: guide.py:124
+msgid "Tests and details"
+msgstr "Δοκιμές και λεπτομέρειες"
+
+#: guide.py:125 plugin.py:753
+msgid ""
+"Speed test: GREEN measures download, upload and ping. BLUE compares the line"
+" without VPN and with the VPN, then puts everything back as it was."
+msgstr ""
+"Δοκιμή ταχύτητας: το ΠΡΑΣΙΝΟ μετρά λήψη, αποστολή και ping. Το ΜΠΛΕ "
+"συγκρίνει τη γραμμή χωρίς VPN και με VPN και μετά τα επαναφέρει όλα."
+
+#: guide.py:127 plugin.py:756
+msgid ""
+"Connection details: public and local address, tunnel, encryption, "
+"certificates, DNS and traffic, updated every 2 seconds."
+msgstr ""
+"Λεπτομέρειες σύνδεσης: δημόσια και τοπική διεύθυνση, σήραγγα, κρυπτογράφηση,"
+" πιστοποιητικά, DNS και κίνηση, ανανέωση κάθε 2 δευτερόλεπτα."
+
+#: guide.py:129 plugin.py:759
+msgid ""
+"Privacy test: checks the address seen by the sites, the path of the traffic,"
+" the DNS servers and IPv6. The first time do it once without VPN: this is "
+"how the plugin learns to recognize your provider."
+msgstr ""
+"Δοκιμή απορρήτου: ελέγχει τη διεύθυνση που βλέπουν οι ιστοσελίδες, τη "
+"διαδρομή της κίνησης, τους διακομιστές DNS και το IPv6. Την πρώτη φορά κάντε"
+" την χωρίς VPN: έτσι το plugin μαθαίνει να αναγνωρίζει τον πάροχό σας."
+
+#: guide.py:131 plugin.py:762
+msgid ""
+"Ping: when possible it is measured with a real OpenVPN packet. No number "
+"means that the server does not answer to tests, but it may work."
+msgstr ""
+"Ping: όταν γίνεται, μετριέται με πραγματικό πακέτο OpenVPN. Χωρίς αριθμό, ο "
+"διακομιστής δεν απαντά σε δοκιμές, αλλά μπορεί να λειτουργεί."
+
+#: guide.py:134
+msgid "Problems"
+msgstr "Προβλήματα"
+
+#: guide.py:135
+msgid ""
+"Login rejected: check username and password (BLUE), capital letters "
+"included, and that the subscription is active."
+msgstr ""
+"Η είσοδος απορρίφθηκε: έλεγξε όνομα χρήστη και κωδικό (ΜΠΛΕ), και τα "
+"κεφαλαία, και αν η συνδρομή είναι ενεργή."
+
+#: guide.py:137
+msgid ""
+"Server not reachable: try another server, or a TCP configuration instead of "
+"UDP."
+msgstr ""
+"Ο διακομιστής δεν είναι προσβάσιμος: δοκιμάστε άλλον διακομιστή ή ρύθμιση "
+"TCP αντί για UDP."
+
+#: guide.py:138
+msgid ""
+"WireGuard does not answer: the key may have expired or the server may have "
+"changed. Download a new file from your provider. Some networks block it: try"
+" OpenVPN with TCP."
+msgstr ""
+"Το WireGuard δεν απαντά: ίσως έληξε το κλειδί ή άλλαξε ο διακομιστής. "
+"Κατέβασε νέο αρχείο από τον πάροχο. Μερικά δίκτυα το μπλοκάρουν: δοκίμασε "
+"OpenVPN με TCP."
+
+#: guide.py:140
+msgid ""
+"Server name not found: the box has no internet or its DNS does not answer. "
+"Disconnect and check the network."
+msgstr ""
+"Το όνομα του διακομιστή δεν βρέθηκε: ο δέκτης δεν έχει internet ή το DNS δεν"
+" απαντά. Αποσυνδεθείτε και ελέγξτε το δίκτυο."
+
+#: guide.py:142
+msgid ""
+"Certificate not valid: check the date and time of the box, then download the"
+" files again from the provider."
+msgstr ""
+"Μη έγκυρο πιστοποιητικό: ελέγξτε ημερομηνία και ώρα του δέκτη και κατεβάστε "
+"ξανά τα αρχεία από τον πάροχο."
+
+#: guide.py:144
+msgid ""
+"Connected but slow: choose a closer server. Encryption is heavy for older "
+"boxes."
+msgstr ""
+"Συνδεδεμένο αλλά αργό: επιλέξτε πιο κοντινό διακομιστή. Η κρυπτογράφηση "
+"είναι βαριά για παλιούς δέκτες."
+
+#: guide.py:145
+msgid ""
+"Channels or cards do not work with the VPN on: the provider of the service "
+"may block VPN addresses. Disconnect and try again."
+msgstr ""
+"Κανάλια ή κάρτες δεν δουλεύουν με VPN: ο πάροχος της υπηρεσίας ίσως "
+"μπλοκάρει διευθύνσεις VPN. Αποσυνδεθείτε και δοκιμάστε ξανά."
+
+#: guide.py:147
+msgid ""
+"Tests > Logs and report: BLUE prepares a file without addresses and names, "
+"to ask for help on the forum."
+msgstr ""
+"Δοκιμές > Αρχεία και αναφορά: το ΜΠΛΕ ετοιμάζει αρχείο χωρίς διευθύνσεις και"
+" ονόματα, για βοήθεια στο φόρουμ."
+
+#: guide.py:188 plugin.py:206 plugin.py:1092
+msgid "Guide"
+msgstr "Οδηγός"
+
+#: guide.py:189
+msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
+msgstr "ΠΑΝΩ / ΚΑΤΩ: θέμα   ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: κύλιση"
+
+#: phone.py:127 phone.py:141 phone.py:147
+msgid "The file is not valid."
+msgstr "Το αρχείο δεν είναι έγκυρο."
+
+#: phone.py:131
+msgid "Wrong code: look at the one on TV."
+msgstr "Λάθος κωδικός: δες αυτόν στην TV."
+
+#: phone.py:152
+msgid "No VPN found in these files."
+msgstr "Δεν βρέθηκε VPN σε αυτά τα αρχεία."
+
+#: phone.py:198
+msgid "Import a VPN"
+msgstr "Εισαγωγή VPN"
+
+#: phone.py:198
+msgid "1. Choose the files"
+msgstr "1. Διάλεξε τα αρχεία"
+
+#: phone.py:199
+msgid ""
+".ovpn with its certificates, WireGuard .conf, or the zip of the provider"
+msgstr ".ovpn με τα πιστοποιητικά, .conf του WireGuard ή το zip του παρόχου"
+
+#: phone.py:200
+msgid "2. Username and password"
+msgstr "2. Όνομα χρήστη και κωδικός"
+
+#: phone.py:200
+msgid ""
+"Only for OpenVPN, if your provider asks for them. Often they are not those "
+"of the website."
+msgstr ""
+"Μόνο για OpenVPN, αν τα ζητά ο πάροχος. Συχνά δεν είναι αυτά της "
+"ιστοσελίδας."
+
+#: phone.py:202
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+#: phone.py:202
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+#: phone.py:202
+msgid "Code shown on TV"
+msgstr "Κωδικός στην TV"
+
+#: phone.py:202
+msgid "Send to the box"
+msgstr "Αποστολή στον δέκτη"
+
+#: phone.py:203 phone.py:295
+msgid "Imported:"
+msgstr "Εισήχθησαν:"
+
+#: phone.py:203
+msgid "Done. Now choose the VPN on TV and press OK."
+msgstr "Έτοιμο. Τώρα διάλεξε το VPN στην TV και πάτησε OK."
+
+#: phone.py:204
+msgid "Username and password are still missing for:"
+msgstr "Λείπουν ακόμη όνομα χρήστη και κωδικός για:"
+
+#: phone.py:204
+msgid "First choose a file."
+msgstr "Διάλεξε πρώτα ένα αρχείο."
+
+#: phone.py:205
+msgid "The box does not answer: open the window on TV again."
+msgstr "Ο δέκτης δεν απαντά: άνοιξε ξανά το παράθυρο στην TV."
+
+#: phone.py:206
+msgid "Use this page only in your home network."
+msgstr "Χρησιμοποίησε αυτή τη σελίδα μόνο στο οικιακό δίκτυο."
+
+#: phone.py:255 plugin.py:896
+msgid "From the phone or the PC"
+msgstr "Από το τηλέφωνο ή το PC"
+
+#: phone.py:258
+msgid "Phone: scan the code with the camera."
+msgstr "Τηλέφωνο: σάρωσε τον κωδικό με την κάμερα."
+
+#: phone.py:258
+msgid "PC: write in the browser the address below, then the code."
+msgstr "PC: γράψε στον browser τη διεύθυνση παρακάτω και μετά τον κωδικό."
+
+#: phone.py:259
+msgid "Choose the files, paste username and password, and send."
+msgstr "Διάλεξε τα αρχεία, επικόλλησε όνομα χρήστη και κωδικό και στείλε."
+
+#: phone.py:276
+#, python-format
+msgid "Code: %s"
+msgstr "Κωδικός: %s"
+
+#: phone.py:289
+msgid "Too many wrong codes: the page is closed."
+msgstr "Πάρα πολλοί λάθος κωδικοί: η σελίδα έκλεισε."
+
+#: phone.py:290
+msgid "The time is over: open this window again."
+msgstr "Ο χρόνος τελείωσε: άνοιξε ξανά αυτό το παράθυρο."
+
+#: phone.py:296
+msgid ""
+"The page is open only while you see this window, and only in your home "
+"network."
+msgstr ""
+"Η σελίδα είναι ανοιχτή μόνο όσο βλέπεις αυτό το παράθυρο και μόνο στο "
+"οικιακό δίκτυο."
+
+#: plugin.py:77 tests.py:507
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+#: plugin.py:77
+msgid "Trying again..."
+msgstr "Νέα προσπάθεια..."
+
+#: plugin.py:78
+msgid "Not connected: error"
+msgstr "Χωρίς σύνδεση: σφάλμα"
+
+#: plugin.py:78
+msgid "Not connected"
+msgstr "Χωρίς σύνδεση"
+
+#: plugin.py:86
+msgid "Login rejected by the server: check username and password (BLUE)."
+msgstr ""
+"Ο διακομιστής απέρριψε την είσοδο: έλεγξε όνομα χρήστη και κωδικό (ΜΠΛΕ)."
+
+#: plugin.py:87
+msgid "Server name not found: check the internet connection of the box."
+msgstr ""
+"Το όνομα του διακομιστή δεν βρέθηκε: ελέγξτε τη σύνδεση internet του δέκτη."
+
+#: plugin.py:88
+msgid "The server does not answer. Try another server or a TCP configuration."
+msgstr "Ο διακομιστής δεν απαντά. Δοκιμάστε άλλον διακομιστή ή ρύθμιση TCP."
+
+#: plugin.py:89
+msgid ""
+"Certificate not valid: check date and time of the box, or download the files"
+" again."
+msgstr ""
+"Μη έγκυρο πιστοποιητικό: ελέγξτε ημερομηνία και ώρα του δέκτη ή κατεβάστε "
+"ξανά τα αρχεία."
+
+#: plugin.py:90
+msgid "The password of the private key is wrong."
+msgstr "Ο κωδικός του ιδιωτικού κλειδιού είναι λάθος."
+
+#: plugin.py:91
+msgid ""
+"The network driver \"tun\" is missing: install the package kernel-module-"
+"tun."
+msgstr ""
+"Λείπει ο οδηγός δικτύου \"tun\": εγκαταστήστε το πακέτο kernel-module-tun."
+
+#: plugin.py:92
+msgid "The server uses an encryption that this OpenVPN does not support."
+msgstr ""
+"Ο διακομιστής χρησιμοποιεί κρυπτογράφηση που δεν υποστηρίζει αυτό το "
+"OpenVPN."
+
+#: plugin.py:93
+msgid "OpenVPN does not accept an option of this configuration:"
+msgstr "Το OpenVPN δεν δέχεται μια επιλογή αυτής της ρύθμισης:"
+
+#: plugin.py:94 plugin.py:418
+msgid "OpenVPN is not installed on this box."
+msgstr "Το OpenVPN δεν είναι εγκατεστημένο σε αυτόν τον δέκτη."
+
+#: plugin.py:95
+msgid "Missing files, put them next to the configuration:"
+msgstr "Λείπουν αρχεία, βάλτε τα δίπλα στη ρύθμιση:"
+
+#: plugin.py:96
+msgid ""
+"The WireGuard server does not answer: the key may have expired, or the "
+"network blocks it."
+msgstr ""
+"Ο διακομιστής WireGuard δεν απαντά: ίσως έληξε το κλειδί ή τον μπλοκάρει το "
+"δίκτυο."
+
+#: plugin.py:97
+msgid "WireGuard cannot start on this box:"
+msgstr "Το WireGuard δεν μπορεί να ξεκινήσει σε αυτόν τον δέκτη:"
+
+#: plugin.py:98 sites.py:177
+msgid "The list of sites cannot work on this box:"
+msgstr "Η λίστα ιστότοπων δεν μπορεί να λειτουργήσει σε αυτόν τον δέκτη:"
+
+#: plugin.py:99
+msgid "The box is not connected to the network."
+msgstr "Ο δέκτης δεν είναι συνδεδεμένος στο δίκτυο."
+
+#: plugin.py:100
+msgid "The configuration is damaged or incomplete:"
+msgstr "Η ρύθμιση είναι κατεστραμμένη ή ελλιπής:"
+
+#: plugin.py:101
+msgid "This name already exists:"
+msgstr "Αυτό το όνομα υπάρχει ήδη:"
+
+#: plugin.py:104
+msgid "The VPN stopped: see the connection log (BLUE)."
+msgstr "Το VPN σταμάτησε: δες την καταγραφή σύνδεσης (ΜΠΛΕ)."
+
+#: plugin.py:112 sites.py:99 sites.py:178 ui.py:254
+#, python-format
+msgid ""
+"Unexpected error:\n"
+"%s"
+msgstr ""
+"Απρόσμενο σφάλμα:\n"
+"%s"
+
+#: plugin.py:128
+msgid "My VPNs"
+msgstr "Τα VPN μου"
+
+#: plugin.py:128 plugin.py:761
+#, python-format
+msgid "Ready: %d"
+msgstr "Έτοιμα: %d"
+
+#: plugin.py:128 plugin.py:365 plugin.py:856
+msgid "Import"
+msgstr "Εισαγωγή"
+
+#: plugin.py:129
+msgid "Tests"
+msgstr "Δοκιμές"
+
+#: plugin.py:129 plugin.py:752 tests.py:223
+msgid "Speed test"
+msgstr "Δοκιμή ταχύτητας"
+
+#: plugin.py:129 plugin.py:1081
+msgid "LOG"
+msgstr "ΑΡΧΕΙΟ"
+
+#: plugin.py:138 tests.py:389
+msgid "does not answer"
+msgstr "δεν απαντά"
+
+#: plugin.py:150
+msgid "Password of the VPN"
+msgstr "Κωδικός του VPN"
+
+#: plugin.py:156
+msgid "Username of the VPN (not always the one of the website)"
+msgstr "Όνομα χρήστη του VPN (όχι πάντα αυτό της ιστοσελίδας)"
+
+#: plugin.py:164
+msgid "Password of the private key"
+msgstr "Κωδικός του ιδιωτικού κλειδιού"
+
+#: plugin.py:202
+msgid "Exit"
+msgstr "Έξοδος"
+
+#: plugin.py:202
+msgid "Edit"
+msgstr "Αλλαγή"
+
+#: plugin.py:212
+msgid "SELECTED VPN"
+msgstr "ΕΠΙΛΕΓΜΕΝΟ VPN"
+
+#: plugin.py:330
+msgid "Import your first VPN"
+msgstr "Εισαγάγετε το πρώτο σας VPN"
+
+#: plugin.py:331
+msgid "From the phone, the PC, /tmp or USB: press OK"
+msgstr "Από τηλέφωνο, PC, /tmp ή USB: πάτησε OK"
+
+#: plugin.py:339
+msgid "The traffic goes through your normal line"
+msgstr "Η κίνηση περνά από την κανονική σας γραμμή"
+
+#: plugin.py:348 plugin.py:755 tests.py:486
+msgid "Public address"
+msgstr "Δημόσια διεύθυνση"
+
+#: plugin.py:348 tests.py:232 tests.py:487
+msgid "Place"
+msgstr "Τοποθεσία"
+
+#: plugin.py:349 tests.py:488
+msgid "Provider"
+msgstr "Πάροχος"
+
+#: plugin.py:349 tests.py:490
+msgid "Local address"
+msgstr "Τοπική διεύθυνση"
+
+#: plugin.py:350
+msgid "DNS"
+msgstr "DNS"
+
+#: plugin.py:352 tests.py:475
+msgid "VPN address"
+msgstr "Διεύθυνση VPN"
+
+#: plugin.py:352 tests.py:472
+msgid "Connected for"
+msgstr "Διάρκεια"
+
+#: plugin.py:353 tests.py:473
+msgid "Received / sent"
+msgstr "Λήψη / αποστολή"
+
+#: plugin.py:366 plugin.py:1092
+msgid "Press HELP at any time: the guide explains everything step by step."
+msgstr "Πατήστε HELP όποτε θέλετε: ο οδηγός τα εξηγεί όλα βήμα βήμα."
+
+#: plugin.py:368
+msgid "not needed"
+msgstr "δεν χρειάζεται"
+
+#: plugin.py:368
+msgid "missing"
+msgstr "λείπει"
+
+#: plugin.py:371
+msgid "Login"
+msgstr "Είσοδος"
+
+#: plugin.py:373
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+#: plugin.py:373
+msgid "Connect"
+msgstr "Σύνδεση"
+
+#: plugin.py:377 plugin.py:690 plugin.py:816
+msgid "Measuring the ping of the servers..."
+msgstr "Μέτρηση ping των διακομιστών..."
+
+#: plugin.py:381
+#, python-format
+msgid "Pause: %s comes back in %d minutes. OK on it: at once."
+msgstr "Παύση: το %s επιστρέφει σε %d λεπτά. OK πάνω του: αμέσως."
+
+#: plugin.py:383
+msgid ""
+"The internet is stopped until the VPN comes back. To open it again: BLUE, "
+"first row."
+msgstr ""
+"Το internet σταμάτησε μέχρι να επιστρέψει το VPN. Για να ανοίξει: ΜΠΛΕ, "
+"πρώτη γραμμή."
+
+#: plugin.py:385
+msgid "The VPN has dropped: it connects again by itself in a few seconds."
+msgstr "Το VPN έπεσε: συνδέεται ξανά μόνο του σε λίγα δευτερόλεπτα."
+
+#: plugin.py:389
+msgid ""
+"Only the sites of its list use this VPN. The address above is that of your "
+"normal line."
+msgstr ""
+"Μόνο οι ιστότοποι της λίστας χρησιμοποιούν αυτό το VPN. Η διεύθυνση επάνω "
+"είναι της κανονικής γραμμής."
+
+#: plugin.py:391
+msgid "OK: disconnect. You can close this window, the VPN stays on."
+msgstr ""
+"OK: αποσύνδεση. Μπορείτε να κλείσετε το παράθυρο, το VPN μένει ενεργό."
+
+#: plugin.py:393
+msgid "Connecting: it usually takes less than 20 seconds."
+msgstr "Σύνδεση: συνήθως διαρκεί λιγότερο από 20 δευτερόλεπτα."
+
+#: plugin.py:395
+msgid "OK: connect. Username and password will be asked."
+msgstr "OK: σύνδεση. Θα ζητηθούν όνομα χρήστη και κωδικός."
+
+#: plugin.py:397
+msgid ""
+"OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
+"the other cards."
+msgstr ""
+"OK: σύνδεση. ΜΠΛΕ: άλλοι διακομιστές, ιστότοποι, είσοδος, μετονομασία, "
+"διαγραφή. CH+ / CH-: οι άλλες κάρτες."
+
+#: plugin.py:419
+msgid "Install it now from the image feed?"
+msgstr "Εγκατάσταση τώρα από το feed του image;"
+
+#: plugin.py:426
+msgid ""
+"Another OpenVPN is already running, started by another plugin or by the system.\n"
+"Stop it and remove it from the startup?"
+msgstr ""
+"Εκτελείται ήδη άλλο OpenVPN, από άλλο plugin ή από το σύστημα.\n"
+"Να σταματήσει και να αφαιρεθεί από την εκκίνηση;"
+
+#: plugin.py:452
+msgid "Installing OpenVPN"
+msgstr "Εγκατάσταση OpenVPN"
+
+#: plugin.py:460
+msgid "Choose another server"
+msgstr "Επιλογή άλλου διακομιστή"
+
+#: plugin.py:462
+msgid "Disconnect and open the internet again"
+msgstr "Αποσύνδεση και άνοιγμα του internet"
+
+#: plugin.py:464
+msgid "End the pause and leave the VPN off"
+msgstr "Τέλος παύσης, το VPN μένει κλειστό"
+
+#: plugin.py:466 plugin.py:489
+msgid "Pause the VPN"
+msgstr "Παύση του VPN"
+
+#: plugin.py:468
+msgid "Connect the fastest VPN"
+msgstr "Σύνδεση του ταχύτερου VPN"
+
+#: plugin.py:469
+msgid "Remove from the favourites"
+msgstr "Αφαίρεση από τα αγαπημένα"
+
+#: plugin.py:469
+msgid "Add to the favourites"
+msgstr "Προσθήκη στα αγαπημένα"
+
+#: plugin.py:470
+msgid "Sites that use this VPN"
+msgstr "Ιστότοποι για αυτό το VPN"
+
+#: plugin.py:470
+msgid "Channels that turn on this VPN"
+msgstr "Κανάλια που ανάβουν αυτό το VPN"
+
+#: plugin.py:473
+msgid "Username and password"
+msgstr "Όνομα χρήστη και κωδικός"
+
+#: plugin.py:474
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: plugin.py:474
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: plugin.py:474 plugin.py:764 plugin.py:1269
+msgid "Logs and report"
+msgstr "Αρχεία και αναφορά"
+
+#: plugin.py:489
+#, python-format
+msgid "%d minutes"
+msgstr "%d λεπτά"
+
+#: plugin.py:508
+msgid "Disconnect this VPN first."
+msgstr "Αποσυνδέστε πρώτα αυτό το VPN."
+
+#: plugin.py:510
+msgid "New name"
+msgstr "Νέο όνομα"
+
+#: plugin.py:512
+#, python-format
+msgid "Delete %s with its certificates and login?"
+msgstr "Διαγραφή του %s με τα πιστοποιητικά και τα στοιχεία του;"
+
+#: plugin.py:622
+msgid "servers"
+msgstr "διακομιστές"
+
+#: plugin.py:660
+#, python-format
+msgid "servers: %d"
+msgstr "διακομιστές: %d"
+
+#: plugin.py:662
+#, python-format
+msgid "Choose a country. The new VPN uses the login or the key of %s."
+msgstr "Διάλεξε χώρα. Το νέο VPN χρησιμοποιεί την είσοδο ή το κλειδί του %s."
+
+#: plugin.py:672
+msgid "OK: creates the VPN with this server. The fastest is on top."
+msgstr ""
+"OK: δημιουργεί το VPN με αυτόν τον διακομιστή. Ο ταχύτερος είναι επάνω."
+
+#: plugin.py:673 plugin.py:825
+msgid ""
+"With the VPN on, the other servers are measured through the tunnel: "
+"disconnect for the real values."
+msgstr ""
+"Με ενεργό VPN οι άλλοι διακομιστές μετριούνται μέσα από τη σήραγγα: "
+"αποσυνδεθείτε για τις πραγματικές τιμές."
+
+#: plugin.py:678
+msgid "All the servers"
+msgstr "Όλοι οι διακομιστές"
+
+#: plugin.py:678
+msgid "Only the free ones"
+msgstr "Μόνο οι δωρεάν"
+
+#: plugin.py:680
+msgid "No server found."
+msgstr "Δεν βρέθηκε διακομιστής."
+
+#: plugin.py:737
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: plugin.py:751 tests.py:92 tests.py:175 tests.py:234
+msgid "Without VPN"
+msgstr "Χωρίς VPN"
+
+#: plugin.py:751 tests.py:92 tests.py:179 tests.py:235
+msgid "With VPN"
+msgstr "Με VPN"
+
+#: plugin.py:755 tests.py:423
+msgid "Connection details"
+msgstr "Λεπτομέρειες σύνδεσης"
+
+#: plugin.py:755 tests.py:475
+msgid "TUNNEL"
+msgstr "ΣΗΡΑΓΓΑ"
+
+#: plugin.py:758 tests.py:423 tests.py:533
+msgid "Privacy test"
+msgstr "Δοκιμή απορρήτου"
+
+#: plugin.py:761 plugin.py:805
+msgid "Ping of the servers"
+msgstr "Ping διακομιστών"
+
+#: plugin.py:765 plugin.py:1088
+msgid ""
+"Shows the logs. BLUE prepares a report without addresses and names, to "
+"publish on the forum."
+msgstr ""
+"Δείχνει τα αρχεία. Το ΜΠΛΕ ετοιμάζει αναφορά χωρίς διευθύνσεις και ονόματα, "
+"για δημοσίευση στο φόρουμ."
+
+#: plugin.py:805 tests.py:533
+msgid "Repeat"
+msgstr "Επανάληψη"
+
+#: plugin.py:824
+msgid "The fastest server is on top. OK: go to that VPN."
+msgstr "Ο ταχύτερος διακομιστής είναι πάνω. OK: μετάβαση σε αυτό το VPN."
+
+#: plugin.py:856
+msgid "Mark all"
+msgstr "Σημείωση όλων"
+
+#: plugin.py:856 plugin.py:982
+msgid "Choose folder"
+msgstr "Επιλογή φακέλου"
+
+#: plugin.py:859
+msgid "HOW TO DO IT"
+msgstr "ΠΩΣ ΓΙΝΕΤΑΙ"
+
+#: plugin.py:861
+msgid ""
+"1. Copy the files of the provider to /tmp or USB: .ovpn with its "
+"certificates, WireGuard .conf, or the zip."
+msgstr ""
+"1. Αντίγραψε τα αρχεία του παρόχου στο /tmp ή USB: .ovpn με πιστοποιητικά, "
+".conf του WireGuard ή το zip."
+
+#: plugin.py:862
+msgid "2. OK marks the ones you want."
+msgstr "2. Το OK σημειώνει όσα θέλετε."
+
+#: plugin.py:862
+msgid "3. GREEN imports them."
+msgstr "3. Το ΠΡΑΣΙΝΟ τα εισάγει."
+
+#: plugin.py:864
+msgid "Then you can delete the originals: the copy stays inside the box."
+msgstr "Μετά μπορείτε να σβήσετε τα πρωτότυπα: το αντίγραφο μένει στον δέκτη."
+
+#: plugin.py:877
+msgid "Searching..."
+msgstr "Αναζήτηση..."
+
+#: plugin.py:891
+#, python-format
+msgid "Configurations found: %d"
+msgstr "Ρυθμίσεις που βρέθηκαν: %d"
+
+#: plugin.py:892
+msgid ""
+"Nothing found. Send the files from the phone with OK, or BLUE: choose their "
+"folder."
+msgstr ""
+"Δεν βρέθηκε τίποτα. Στείλε τα αρχεία από το τηλέφωνο με OK ή ΜΠΛΕ: διάλεξε "
+"φάκελο."
+
+#: plugin.py:897
+msgid "Without USB and FTP: send the files and paste username and password"
+msgstr "Χωρίς USB και FTP: στείλε τα αρχεία, επικόλλησε όνομα και κωδικό"
+
+#: plugin.py:904
+msgid "already present"
+msgstr "υπάρχει ήδη"
+
+#: plugin.py:957
+#, python-format
+msgid "Imported: %d"
+msgstr "Εισήχθησαν: %d"
+
+#: plugin.py:966
+msgid "This VPN needs username and password. Type them now?"
+msgstr "Αυτό το VPN χρειάζεται όνομα χρήστη και κωδικό. Να τα γράψετε τώρα;"
+
+#: plugin.py:982
+msgid "Search here"
+msgstr "Αναζήτηση εδώ"
+
+#: plugin.py:1027
+msgid "Change"
+msgstr "Αλλαγή"
+
+#: plugin.py:1039 plugin.py:1122
+msgid "Yes"
+msgstr "Ναι"
+
+#: plugin.py:1039 plugin.py:1122
+msgid "No"
+msgstr "Όχι"
+
+#: plugin.py:1040
+msgid "From the VPN"
+msgstr "Από το VPN"
+
+#: plugin.py:1040
+msgid "Custom"
+msgstr "Δικοί μου"
+
+#: plugin.py:1040
+msgid "Do not change"
+msgstr "Χωρίς αλλαγή"
+
+#: plugin.py:1041
+msgid "CONNECTION"
+msgstr "ΣΥΝΔΕΣΗ"
+
+#: plugin.py:1042
+msgid "Connect at startup"
+msgstr "Σύνδεση στην εκκίνηση"
+
+#: plugin.py:1044
+msgid "DNS servers"
+msgstr "Διακομιστές DNS"
+
+#: plugin.py:1050 tests.py:471 tests.py:486
+msgid "Name"
+msgstr "Όνομα"
+
+#: plugin.py:1051
+msgid "Restart the streaming"
+msgstr "Επανεκκίνηση streaming"
+
+#: plugin.py:1054
+msgid "Stop the internet if the VPN drops"
+msgstr "Διακοπή internet αν πέσει το VPN"
+
+#: plugin.py:1055
+msgid ""
+"Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n"
+"\n"
+"With \"Only these sites\" it is not needed: those sites already stop by themselves."
+msgstr ""
+"Διακοπή internet αν πέσει το VPN: τίποτα δεν βγαίνει από την κανονική γραμμή μέχρι το VPN να επιστρέψει ή να το αποσυνδέσεις. Το οικιακό δίκτυο λειτουργεί. Κλείνει και το IPv6 όσο το VPN είναι ανοιχτό.\n"
+"\n"
+"Με \"Μόνο αυτοί οι ιστότοποι\" δεν χρειάζεται: αυτοί οι ιστότοποι σταματούν ήδη μόνοι τους."
+
+#: plugin.py:1058
+msgid "Turn off the VPN in standby"
+msgstr "Κλείσιμο VPN σε αναμονή"
+
+#: plugin.py:1059
+msgid "Reserve server"
+msgstr "Εφεδρικός διακομιστής"
+
+#: plugin.py:1060
+msgid ""
+"Reserve server: if the VPN drops and does not come back within a minute, "
+"another server of the same country is connected. During the change, for a "
+"few seconds, the traffic uses your normal line."
+msgstr ""
+"Εφεδρικός διακομιστής: αν πέσει το VPN και δεν επιστρέψει σε ένα λεπτό, "
+"συνδέεται άλλος διακομιστής της ίδιας χώρας. Στην αλλαγή, για λίγα "
+"δευτερόλεπτα, η κίνηση περνά από την κανονική γραμμή."
+
+#: plugin.py:1062
+msgid "Notices on screen"
+msgstr "Ειδοποιήσεις στην οθόνη"
+
+#: plugin.py:1065
+msgid "OTHER"
+msgstr "ΑΛΛΑ"
+
+#: plugin.py:1066
+msgid "Larger text"
+msgstr "Μεγαλύτερο κείμενο"
+
+#: plugin.py:1066
+msgid ""
+"Larger text: the small writings are easier to read from far away. Long names"
+" may be cut."
+msgstr ""
+"Μεγαλύτερο κείμενο: τα μικρά γράμματα διαβάζονται καλύτερα από μακριά. Τα "
+"μεγάλα ονόματα μπορεί να κοπούν."
+
+#: plugin.py:1068
+msgid "Order of the list"
+msgstr "Σειρά της λίστας"
+
+#: plugin.py:1069
+msgid "Order of the list: by name, or by ping with the fastest server first."
+msgstr ""
+"Σειρά της λίστας: κατά όνομα ή κατά ping, με τον ταχύτερο διακομιστή πρώτο."
+
+#: plugin.py:1070
+msgid "Show public address"
+msgstr "Εμφάνιση δημόσιας διεύθυνσης"
+
+#: plugin.py:1073
+msgid "Show in the extensions menu"
+msgstr "Εμφάνιση στο μενού επεκτάσεων"
+
+#: plugin.py:1074
+msgid ""
+"Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
+" Restart the GUI to apply."
+msgstr ""
+"Ανοίγει το OpenVpnManager από το μενού επεκτάσεων (παρατεταμένο ΜΠΛΕ σε "
+"πολλούς δέκτες). Επανεκκινήστε το GUI για εφαρμογή."
+
+#: plugin.py:1075
+msgid "BACKUP"
+msgstr "ΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ"
+
+#: plugin.py:1076
+msgid "Save everything on USB"
+msgstr "Αποθήκευση όλων σε USB"
+
+#: plugin.py:1077
+msgid ""
+"Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n"
+"\n"
+"The file contains your passwords and keys: keep it for yourself and never publish it."
+msgstr ""
+"Αποθηκεύει VPN, στοιχεία εισόδου, ιστότοπους, κανάλια και ρυθμίσεις σε ένα αρχείο, για νέο image ή άλλον δέκτη.\n"
+"\n"
+"Το αρχείο περιέχει τους κωδικούς και τα κλειδιά σου: κράτησέ το για σένα και μην το δημοσιεύσεις ποτέ."
+
+#: plugin.py:1079 plugin.py:1229
+msgid "Put a backup back"
+msgstr "Επαναφορά αντιγράφου"
+
+#: plugin.py:1080
+msgid ""
+"Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are "
+"replaced, the others stay."
+msgstr ""
+"Ψάχνει αντίγραφο σε USB, δίσκο και /tmp. Τα VPN με το ίδιο όνομα "
+"αντικαθίστανται, τα άλλα μένουν."
+
+#: plugin.py:1082 plugin.py:1269 plugin.py:1280
+msgid "Debug log"
+msgstr "Αρχείο εντοπισμού σφαλμάτων"
+
+#: plugin.py:1085
+msgid "Log folder"
+msgstr "Φάκελος αρχείων"
+
+#: plugin.py:1087
+msgid "View logs"
+msgstr "Προβολή αρχείων"
+
+#: plugin.py:1089 plugin.py:1090 plugin.py:1344
+msgid "Information and updates"
+msgstr "Πληροφορίες και ενημερώσεις"
+
+#: plugin.py:1121
+msgid "HOURS"
+msgstr "ΩΡΑΡΙΟ"
+
+#: plugin.py:1124
+msgid "Every day"
+msgstr "Κάθε μέρα"
+
+#: plugin.py:1124
+msgid "Monday to Friday"
+msgstr "Δευτέρα έως Παρασκευή"
+
+#: plugin.py:1124
+msgid "Saturday and Sunday"
+msgstr "Σάββατο και Κυριακή"
+
+#: plugin.py:1125 plugin.py:1141
+msgid "the last one used"
+msgstr "το τελευταίο που χρησιμοποιήθηκε"
+
+#: plugin.py:1126 plugin.py:1150
+msgid "Turns on at"
+msgstr "Ανοίγει στις"
+
+#: plugin.py:1127 plugin.py:1150
+msgid "Turns off at"
+msgstr "Κλείνει στις"
+
+#: plugin.py:1128
+msgid "Days"
+msgstr "Ημέρες"
+
+#: plugin.py:1182 plugin.py:1184
+msgid "Use this folder"
+msgstr "Χρήση αυτού του φακέλου"
+
+#: plugin.py:1206 plugin.py:1247
+msgid "This folder is read-only: choose another one."
+msgstr "Αυτός ο φάκελος είναι μόνο για ανάγνωση: επιλέξτε άλλον."
+
+#: plugin.py:1208
+#, python-format
+msgid ""
+"Backup saved in %s\n"
+"It contains your passwords and keys: keep it for yourself."
+msgstr ""
+"Το αντίγραφο αποθηκεύτηκε στο %s\n"
+"Περιέχει τους κωδικούς και τα κλειδιά σου: κράτησέ το για σένα."
+
+#: plugin.py:1227
+msgid "No backup found on USB, hard disk or /tmp."
+msgstr "Δεν βρέθηκε αντίγραφο σε USB, δίσκο ή /tmp."
+
+#: plugin.py:1241
+#, python-format
+msgid "VPNs put back: %d"
+msgstr "VPN που επανήλθαν: %d"
+
+#: plugin.py:1259 sites.py:160
+#, python-format
+msgid "This is not a valid address: %s"
+msgstr "Αυτή η διεύθυνση δεν είναι έγκυρη: %s"
+
+#: plugin.py:1269 sites.py:215 tests.py:423
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+#: plugin.py:1269
+msgid "Prepare report"
+msgstr "Δημιουργία αναφοράς"
+
+#: plugin.py:1280
+msgid "Connection log"
+msgstr "Αρχείο σύνδεσης"
+
+#: plugin.py:1287
+msgid "The log is empty. Turn on the debug log in the settings."
+msgstr ""
+"Το αρχείο είναι κενό. Ενεργοποιήστε το αρχείο εντοπισμού σφαλμάτων στις "
+"επιλογές."
+
+#: plugin.py:1288
+msgid "The log is empty: connect a VPN first."
+msgstr "Το αρχείο είναι κενό: συνδέστε πρώτα ένα VPN."
+
+#: plugin.py:1324
+#, python-format
+msgid ""
+"Report saved in %s\n"
+"Addresses, names and logins are hidden, but read it before you publish it."
+msgstr ""
+"Η αναφορά αποθηκεύτηκε στο %s\n"
+"Διευθύνσεις, ονόματα και στοιχεία εισόδου είναι κρυμμένα, αλλά διαβάστε την πριν τη δημοσιεύσετε."
+
+#: plugin.py:1344
+msgid "Check for updates"
+msgstr "Έλεγχος ενημερώσεων"
+
+#: plugin.py:1349
+msgid "Independent plugin, not affiliated with OpenVPN Inc."
+msgstr "Ανεξάρτητο plugin, χωρίς σχέση με την OpenVPN Inc."
+
+#: plugin.py:1350
+msgid "Do you like this plugin? Offer me a coffee!"
+msgstr "Σας αρέσει αυτό το plugin; Κεράστε με έναν καφέ!"
+
+#: plugin.py:1352
+msgid "GREEN: looks for a new version on GitHub."
+msgstr "ΠΡΑΣΙΝΟ: αναζητά νέα έκδοση στο GitHub."
+
+#: plugin.py:1365
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+#: plugin.py:1366
+#, python-format
+msgid "Version %s is available. YELLOW installs it."
+msgstr "Η έκδοση %s είναι διαθέσιμη. Το ΚΙΤΡΙΝΟ την εγκαθιστά."
+
+#: plugin.py:1367
+msgid "You have the latest version."
+msgstr "Έχετε την τελευταία έκδοση."
+
+#: plugin.py:1370
+#, python-format
+msgid "Update not possible: %s"
+msgstr "Η ενημέρωση απέτυχε: %s"
+
+#: plugin.py:1382
+msgid "Update installed. Restart the GUI now?"
+msgstr "Η ενημέρωση εγκαταστάθηκε. Επανεκκίνηση του GUI τώρα;"
+
+#: plugin.py:1575
+msgid ""
+"You turned it off by hand: it starts again when you come back to the "
+"channel."
+msgstr "Το έκλεισες με το χέρι: ανάβει ξανά όταν επιστρέψεις στο κανάλι."
+
+#: plugin.py:1601
+msgid "This VPN is no longer here."
+msgstr "Αυτό το VPN δεν υπάρχει πια."
+
+#: plugin.py:1602
+msgid "Username and password are missing: connect it once by hand."
+msgstr "Λείπουν όνομα χρήστη και κωδικός: σύνδεσέ το μία φορά με το χέρι."
+
+#: plugin.py:1603
+msgid ""
+"Another OpenVPN is running, started by another plugin or by the system."
+msgstr "Τρέχει άλλο OpenVPN, που ξεκίνησε από άλλο πρόσθετο ή από το σύστημα."
+
+#: plugin.py:1672
+#, python-format
+msgid "The VPN %s did not come back: now %s is used."
+msgstr "Το VPN %s δεν επέστρεψε: τώρα χρησιμοποιείται το %s."
+
+#: plugin.py:1734
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the sites of its list are stopped until it comes"
+" back."
+msgstr ""
+"Το VPN %s διακόπηκε: οι ιστότοποι της λίστας του σταματούν μέχρι να "
+"επιστρέψει."
+
+#: plugin.py:1736
+#, python-format
+msgid ""
+"The VPN %s was interrupted: the internet is stopped until it comes back."
+msgstr "Το VPN %s διακόπηκε: το internet σταμάτησε μέχρι να επιστρέψει."
+
+#: plugin.py:1737
+#, python-format
+msgid "The VPN %s was interrupted: the traffic may go out without protection."
+msgstr "Το VPN %s διακόπηκε: η κίνηση ίσως βγαίνει χωρίς προστασία."
+
+#: plugin.py:1740
+#, python-format
+msgid "The VPN %s is connected again."
+msgstr "Το VPN %s συνδέθηκε ξανά."
+
+#: plugin.py:1786
+msgid "OpenVPN and WireGuard, made simple"
+msgstr "OpenVPN και WireGuard, απλά"
+
+#: sites.py:17
+msgid "All the traffic"
+msgstr "Όλη η κίνηση"
+
+#: sites.py:17
+msgid "Only these sites"
+msgstr "Μόνο αυτοί οι ιστότοποι"
+
+#: sites.py:17
+msgid "All except these sites"
+msgstr "Όλα εκτός από αυτούς"
+
+#: sites.py:42
+msgid "Save the list"
+msgstr "Αποθήκευση λίστας"
+
+#: sites.py:42
+msgid "Check"
+msgstr "Έλεγχος"
+
+#: sites.py:50
+msgid "This VPN is used for"
+msgstr "Αυτό το VPN είναι για"
+
+#: sites.py:57 tests.py:587
+msgid "no address"
+msgstr "χωρίς διεύθυνση"
+
+#: sites.py:57
+msgid "normal line"
+msgstr "κανονική γραμμή"
+
+#: sites.py:63
+msgid ""
+"Everything goes through the VPN. Press OK to choose only some sites, or all "
+"except some."
+msgstr ""
+"Όλα περνούν από το VPN. Πάτησε OK για να διαλέξεις μόνο μερικούς ιστότοπους "
+"ή όλα εκτός από μερικούς."
+
+#: sites.py:64
+msgid ""
+"Only the sites of the list go through the VPN: channels, EPG and everything else use your normal line, at full speed.\n"
+"\n"
+"If the VPN drops, these sites stop and do not use your normal line."
+msgstr ""
+"Μόνο οι ιστότοποι της λίστας περνούν από το VPN: κανάλια, EPG και όλα τα άλλα χρησιμοποιούν την κανονική γραμμή, με πλήρη ταχύτητα.\n"
+"\n"
+"Αν πέσει το VPN, αυτοί σταματούν και δεν χρησιμοποιούν την κανονική γραμμή."
+
+#: sites.py:66
+msgid ""
+"Everything goes through the VPN, except the sites of the list, which use "
+"your normal line."
+msgstr ""
+"Όλα περνούν από το VPN, εκτός από τους ιστότοπους της λίστας, που "
+"χρησιμοποιούν την κανονική γραμμή."
+
+#: sites.py:67
+msgid ""
+"A site also includes everything under it: site.com is good for www.site.com "
+"and video.site.com."
+msgstr ""
+"Ένας ιστότοπος περιλαμβάνει και ό,τι είναι κάτω από αυτόν: το site.com "
+"ισχύει για www.site.com και video.site.com."
+
+#: sites.py:69
+msgid ""
+"You do not know the sites of a video? GREEN, then Find them from a video. "
+"HELP explains every step."
+msgstr ""
+"Δεν ξέρεις τους ιστότοπους ενός βίντεο; ΠΡΑΣΙΝΟ και μετά Εύρεση από βίντεο. "
+"Το HELP εξηγεί κάθε βήμα."
+
+#: sites.py:71 sites.py:215
+msgid "Sites found"
+msgstr "Ιστότοποι που βρέθηκαν"
+
+#: sites.py:74
+#, python-format
+msgid ""
+"The search is on: %d names so far. Start the video, then come back here and "
+"press GREEN."
+msgstr ""
+"Η αναζήτηση τρέχει: %d ονόματα ως τώρα. Ξεκίνα το βίντεο, γύρνα εδώ και "
+"πάτησε ΠΡΑΣΙΝΟ."
+
+#: sites.py:77
+msgid ""
+"GREEN adds the sites: you type them, load them from a file or find them from"
+" a video."
+msgstr ""
+"Το ΠΡΑΣΙΝΟ προσθέτει ιστότοπους: τους γράφεις, τους φορτώνεις από αρχείο ή "
+"τους βρίσκεις από βίντεο."
+
+#: sites.py:79
+msgid "The list is not used now: choose the first row and press OK."
+msgstr ""
+"Η λίστα δεν χρησιμοποιείται τώρα: διάλεξε την πρώτη γραμμή και πάτησε OK."
+
+#: sites.py:81
+msgid "OK on a site removes it."
+msgstr "Το OK σε έναν ιστότοπο τον αφαιρεί."
+
+#: sites.py:81 sites.py:191
+msgid "The changes apply when you leave this window."
+msgstr "Οι αλλαγές ισχύουν όταν βγεις από αυτό το παράθυρο."
+
+#: sites.py:112
+msgid "Type a site"
+msgstr "Γράψε ιστότοπο"
+
+#: sites.py:112
+msgid "Find them from a video"
+msgstr "Εύρεση από βίντεο"
+
+#: sites.py:112 sites.py:184
+msgid "Load a file"
+msgstr "Φόρτωση αρχείου"
+
+#: sites.py:120
+#, python-format
+msgid ""
+"For %d minutes the plugin writes down the sites asked by the box.\n"
+"\n"
+"1. Press Yes and close the plugin\n"
+"2. Start the video, half a minute is enough\n"
+"3. Come back to this window and press GREEN\n"
+"\n"
+"If the video only works with the VPN, connect it first for all the traffic.\n"
+"\n"
+"Start now?"
+msgstr ""
+"Για %d λεπτά το πρόσθετο σημειώνει τους ιστότοπους που ζητά ο δέκτης.\n"
+"\n"
+"1. Πάτησε Ναι και κλείσε το πρόσθετο\n"
+"2. Ξεκίνα το βίντεο, αρκεί μισό λεπτό\n"
+"3. Γύρνα σε αυτό το παράθυρο και πάτησε ΠΡΑΣΙΝΟ\n"
+"\n"
+"Αν το βίντεο παίζει μόνο με VPN, σύνδεσέ το πρώτα για όλη την κίνηση.\n"
+"\n"
+"Έναρξη τώρα;"
+
+#: sites.py:139
+msgid "The list is empty."
+msgstr "Η λίστα είναι άδεια."
+
+#: sites.py:140
+msgid "Name of the list, for example the name of the service"
+msgstr "Όνομα λίστας, για παράδειγμα το όνομα της υπηρεσίας"
+
+#: sites.py:150
+#, python-format
+msgid "Saved in %s: you can share it. The others load it with GREEN."
+msgstr ""
+"Αποθηκεύτηκε στο %s: μπορείς να τη μοιραστείς. Οι άλλοι τη φορτώνουν με το "
+"ΠΡΑΣΙΝΟ."
+
+#: sites.py:153
+msgid "Site, for example site.com"
+msgstr "Ιστότοπος, για παράδειγμα site.com"
+
+#: sites.py:168
+#, python-format
+msgid "Sites added: %d"
+msgstr "Ιστότοποι που προστέθηκαν: %d"
+
+#: sites.py:182
+msgid ""
+"No list found. Write the sites in a text file, one per line, and copy it to "
+"/tmp or USB."
+msgstr ""
+"Δεν βρέθηκε λίστα. Γράψε τους ιστότοπους σε αρχείο κειμένου, έναν ανά "
+"γραμμή, και αντίγραψέ το στο /tmp ή USB."
+
+#: sites.py:198
+msgid "Green: the site takes the right way."
+msgstr "Πράσινο: ο ιστότοπος πάει από τον σωστό δρόμο."
+
+#: sites.py:215 tests.py:354
+msgid "Stop"
+msgstr "Διακοπή"
+
+#: sites.py:218
+msgid "OK marks a site, GREEN adds the marked ones to the list."
+msgstr ""
+"Το OK σημειώνει έναν ιστότοπο, το ΠΡΑΣΙΝΟ προσθέτει τους σημειωμένους στη "
+"λίστα."
+
+#: sites.py:219
+msgid ""
+"Mark the sites that belong to the video: the name of the service, and those "
+"with words like video, cdn, live or stream. The others are picons, EPG and "
+"updates of the box."
+msgstr ""
+"Σημείωσε τους ιστότοπους του βίντεο: το όνομα της υπηρεσίας και όσους έχουν "
+"λέξεις όπως video, cdn, live ή stream. Οι άλλοι είναι picon, EPG και "
+"ενημερώσεις του δέκτη."
+
+#: sites.py:221
+msgid "Example, a YouTube video: youtube.com, googlevideo.com and ytimg.com."
+msgstr ""
+"Παράδειγμα, βίντεο YouTube: youtube.com, googlevideo.com και ytimg.com."
+
+#: sites.py:222
+msgid "HELP explains every step."
+msgstr "Το HELP εξηγεί κάθε βήμα."
+
+#: sites.py:244
+#, python-format
+msgid "Sites found: %d. The last ones are on top."
+msgstr "Ιστότοποι που βρέθηκαν: %d. Οι τελευταίοι είναι επάνω."
+
+#: sites.py:245
+msgid "Nothing yet. Close the plugin, start the video, then come back here."
+msgstr "Τίποτα ακόμη. Κλείσε το πρόσθετο, ξεκίνα το βίντεο και γύρνα εδώ."
+
+#: tests.py:34
+#, python-format
+msgid "%d d"
+msgstr "%d ημ"
+
+#: tests.py:93
+msgid "Measuring the ping..."
+msgstr "Μέτρηση ping..."
+
+#: tests.py:97
+msgid "Testing the download..."
+msgstr "Δοκιμή λήψης..."
+
+#: tests.py:98
+msgid "Testing the upload..."
+msgstr "Δοκιμή αποστολής..."
+
+#: tests.py:124
+msgid "Looking for the closest server..."
+msgstr "Αναζήτηση του πιο κοντινού διακομιστή..."
+
+#: tests.py:134
+msgid "No test server answers: check the internet connection."
+msgstr "Κανένας διακομιστής δοκιμής δεν απαντά: ελέγξτε τη σύνδεση internet."
+
+#: tests.py:144
+msgid "Disconnecting the VPN..."
+msgstr "Αποσύνδεση VPN..."
+
+#: tests.py:151
+msgid "Connecting the VPN..."
+msgstr "Σύνδεση VPN..."
+
+#: tests.py:163
+msgid "The VPN did not connect: the comparison was not completed."
+msgstr "Το VPN δεν συνδέθηκε: η σύγκριση δεν ολοκληρώθηκε."
+
+#: tests.py:173
+#, python-format
+msgid ""
+"The traffic still goes through a VPN (%s): the line cannot be measured."
+msgstr "Η κίνηση περνά ακόμη από VPN (%s): η γραμμή δεν μπορεί να μετρηθεί."
+
+#: tests.py:223 tests.py:365
+msgid "Start"
+msgstr "Έναρξη"
+
+#: tests.py:223 tests.py:232 tests.py:365 tests.py:471
+msgid "Server"
+msgstr "Διακομιστής"
+
+#: tests.py:223 tests.py:365
+msgid "Compare"
+msgstr "Σύγκριση"
+
+#: tests.py:225
+msgid "DOWNLOAD"
+msgstr "ΛΗΨΗ"
+
+#: tests.py:225
+msgid "UPLOAD"
+msgstr "ΑΠΟΣΤΟΛΗ"
+
+#: tests.py:231
+msgid "COMPARISON"
+msgstr "ΣΥΓΚΡΙΣΗ"
+
+#: tests.py:233
+msgid "Date"
+msgstr "Ημερομηνία"
+
+#: tests.py:259
+msgid "Press GREEN to start the test"
+msgstr "Πατήστε ΠΡΑΣΙΝΟ για να ξεκινήσει η δοκιμή"
+
+#: tests.py:260 tests.py:290 tests.py:394
+#, python-format
+msgid "Server: %s"
+msgstr "Διακομιστής: %s"
+
+#: tests.py:260 tests.py:385
+msgid "automatic, the closest one"
+msgstr "αυτόματα, ο πιο κοντινός"
+
+#: tests.py:315
+msgid ""
+"The two tests used different servers, so they cannot be compared. BLUE "
+"repeats both on the same server."
+msgstr ""
+"Οι δύο δοκιμές χρησιμοποίησαν διαφορετικούς διακομιστές και δεν "
+"συγκρίνονται. Το ΜΠΛΕ τις επαναλαμβάνει στον ίδιο διακομιστή."
+
+#: tests.py:317
+msgid ""
+"Both tests came out from the same public address: the traffic does not go "
+"through this VPN."
+msgstr ""
+"Και οι δύο δοκιμές βγήκαν από την ίδια δημόσια διεύθυνση: η κίνηση δεν περνά"
+" από αυτό το VPN."
+
+#: tests.py:319
+#, python-format
+msgid "With the VPN you keep %d%% of the download speed of your line."
+msgstr "Με το VPN κρατάτε το %d%% της ταχύτητας λήψης της γραμμής σας."
+
+#: tests.py:324
+msgid ""
+"BLUE: measures the line without VPN and then with the VPN, and shows the "
+"difference."
+msgstr ""
+"ΜΠΛΕ: μετρά τη γραμμή χωρίς VPN και μετά με VPN, και δείχνει τη διαφορά."
+
+#: tests.py:330
+msgid "The test did not work: try another server (YELLOW)."
+msgstr "Η δοκιμή απέτυχε: δοκιμάστε άλλον διακομιστή (ΚΙΤΡΙΝΟ)."
+
+#: tests.py:331
+msgid "Excellent: enough for 4K streaming."
+msgstr "Άριστη: αρκεί για streaming 4K."
+
+#: tests.py:332
+msgid "Good: enough for Full HD, 4K may stop."
+msgstr "Καλή: αρκεί για Full HD, το 4K ίσως σταματά."
+
+#: tests.py:333
+msgid "Enough for HD, Full HD may stop."
+msgstr "Αρκεί για HD, το Full HD ίσως σταματά."
+
+#: tests.py:333
+msgid "Slow: only SD streaming."
+msgstr "Αργή: μόνο streaming SD."
+
+#: tests.py:335
+msgid "The delay changes a lot: live channels may freeze."
+msgstr "Η καθυστέρηση αλλάζει πολύ: τα ζωντανά κανάλια ίσως παγώνουν."
+
+#: tests.py:337
+msgid "High ping: changing channel may be slow."
+msgstr "Υψηλό ping: η αλλαγή καναλιού ίσως είναι αργή."
+
+#: tests.py:344
+msgid "Stopping..."
+msgstr "Διακοπή..."
+
+#: tests.py:370 tests.py:378 tests.py:558
+msgid "Test stopped"
+msgstr "Η δοκιμή διακόπηκε"
+
+#: tests.py:370
+msgid "Test completed"
+msgstr "Η δοκιμή ολοκληρώθηκε"
+
+#: tests.py:395
+msgid "Server of the speed test"
+msgstr "Διακομιστής δοκιμής ταχύτητας"
+
+#: tests.py:401
+msgid "First choose a VPN that is ready to connect."
+msgstr "Επιλέξτε πρώτα ένα VPN έτοιμο για σύνδεση."
+
+#: tests.py:403
+msgid ""
+"This VPN carries only the sites of its list: the speed test always measures "
+"your normal line."
+msgstr ""
+"Αυτό το VPN μεταφέρει μόνο τους ιστότοπους της λίστας: το τεστ ταχύτητας "
+"μετρά πάντα την κανονική γραμμή."
+
+#: tests.py:406
+#, python-format
+msgid ""
+"The speed is measured twice: without VPN and with %s.\n"
+"During the first test the traffic uses your normal line, outside the VPN. Continue?"
+msgstr ""
+"Η ταχύτητα μετριέται δύο φορές: χωρίς VPN και με %s.\n"
+"Στην πρώτη δοκιμή η κίνηση περνά από την κανονική σας γραμμή, έξω από το VPN. Συνέχεια;"
+
+#: tests.py:423
+msgid "Save to file"
+msgstr "Αποθήκευση σε αρχείο"
+
+#: tests.py:463
+msgid "VPN CONNECTION"
+msgstr "ΣΥΝΔΕΣΗ VPN"
+
+#: tests.py:463
+msgid "State"
+msgstr "Κατάσταση"
+
+#: tests.py:470 tests.py:507
+msgid "through the VPN"
+msgstr "μέσα από το VPN"
+
+#: tests.py:470 tests.py:506
+msgid "outside the VPN"
+msgstr "έξω από το VPN"
+
+#: tests.py:471
+msgid "Server address"
+msgstr "Διεύθυνση διακομιστή"
+
+#: tests.py:472
+msgid "Protocol"
+msgstr "Πρωτόκολλο"
+
+#: tests.py:474
+msgid "Speed now"
+msgstr "Ταχύτητα τώρα"
+
+#: tests.py:475
+msgid "Internet traffic"
+msgstr "Κίνηση internet"
+
+#: tests.py:476 tests.py:490
+msgid "Subnet mask"
+msgstr "Μάσκα δικτύου"
+
+#: tests.py:476 tests.py:491
+msgid "Gateway"
+msgstr "Πύλη"
+
+#: tests.py:477 tests.py:491
+msgid "Interface"
+msgstr "Διεπαφή"
+
+#: tests.py:477
+msgid "Encryption"
+msgstr "Κρυπτογράφηση"
+
+#: tests.py:478
+msgid "Program"
+msgstr "Πρόγραμμα"
+
+#: tests.py:479
+msgid "Server certificate"
+msgstr "Πιστοποιητικό"
+
+#: tests.py:480
+msgid "DNS of the VPN"
+msgstr "DNS του VPN"
+
+#: tests.py:486
+msgid "SEEN FROM THE INTERNET"
+msgstr "ΟΠΩΣ ΦΑΙΝΕΤΑΙ ΑΠΟ ΤΟ INTERNET"
+
+#: tests.py:487
+msgid "Region"
+msgstr "Περιοχή"
+
+#: tests.py:489
+msgid "Time zone"
+msgstr "Ζώνη ώρας"
+
+#: tests.py:490
+msgid "HOME NETWORK"
+msgstr "ΟΙΚΙΑΚΟ ΔΙΚΤΥΟ"
+
+#: tests.py:492
+msgid "Link"
+msgstr "Ζεύξη"
+
+#: tests.py:492
+msgid "DNS in use"
+msgstr "DNS σε χρήση"
+
+#: tests.py:493 tests.py:506
+msgid "active outside the VPN"
+msgstr "ενεργό έξω από το VPN"
+
+#: tests.py:493
+msgid "not active"
+msgstr "ανενεργό"
+
+#: tests.py:494
+msgid "BOX"
+msgstr "ΔΕΚΤΗΣ"
+
+#: tests.py:494
+msgid "Image"
+msgstr "Image"
+
+#: tests.py:495
+msgid "not installed"
+msgstr "δεν είναι εγκατεστημένο"
+
+#: tests.py:518
+#, python-format
+msgid ""
+"Saved in %s\n"
+"It contains your real addresses: do not publish it."
+msgstr ""
+"Αποθηκεύτηκε στο %s\n"
+"Περιέχει τις πραγματικές σας διευθύνσεις: μην το δημοσιεύσετε."
+
+#: tests.py:537
+msgid "DNS SERVERS THAT ANSWER FOR YOU"
+msgstr "ΔΙΑΚΟΜΙΣΤΕΣ DNS ΠΟΥ ΑΠΑΝΤΟΥΝ ΓΙΑ ΕΣΑΣ"
+
+#: tests.py:538
+msgid ""
+"The DNS test uses the public service bash.ws, the address comes from "
+"ipinfo.io."
+msgstr ""
+"Η δοκιμή DNS χρησιμοποιεί τη δημόσια υπηρεσία bash.ws, η διεύθυνση έρχεται "
+"από το ipinfo.io."
+
+#: tests.py:552
+msgid ""
+"Only the sites of the list use this VPN: here you see which way each one "
+"takes."
+msgstr ""
+"Μόνο οι ιστότοποι της λίστας χρησιμοποιούν αυτό το VPN: εδώ βλέπεις από πού "
+"περνά ο καθένας."
+
+#: tests.py:564
+msgid ""
+"Cannot tell: disconnect the VPN once, repeat the test, then connect and test"
+" again."
+msgstr ""
+"Άγνωστο: αποσυνδέστε το VPN μία φορά, επαναλάβετε τη δοκιμή, μετά συνδέστε "
+"το και δοκιμάστε ξανά."
+
+#: tests.py:566
+msgid "VPN connected"
+msgstr "VPN συνδεδεμένο"
+
+#: tests.py:566
+msgid "The tunnel is active."
+msgstr "Η σήραγγα είναι ενεργή."
+
+#: tests.py:567
+msgid "The VPN is off: sites and provider see your normal line."
+msgstr ""
+"Το VPN είναι κλειστό: ιστοσελίδες και πάροχος βλέπουν την κανονική σας "
+"γραμμή."
+
+#: tests.py:568
+msgid "Hidden address"
+msgstr "Κρυμμένη διεύθυνση"
+
+#: tests.py:568
+msgid "Sites see the address of the VPN and not yours."
+msgstr "Οι ιστοσελίδες βλέπουν τη διεύθυνση του VPN και όχι τη δική σας."
+
+#: tests.py:569
+msgid "Sites see the address of your line."
+msgstr "Οι ιστοσελίδες βλέπουν τη διεύθυνση της γραμμής σας."
+
+#: tests.py:570
+msgid "Traffic in the tunnel"
+msgstr "Κίνηση στη σήραγγα"
+
+#: tests.py:570
+msgid "All the internet traffic goes through the VPN."
+msgstr "Όλη η κίνηση internet περνά από το VPN."
+
+#: tests.py:571
+msgid "The internet traffic does not go through the VPN."
+msgstr "Η κίνηση internet δεν περνά από το VPN."
+
+#: tests.py:572
+msgid "Protected DNS"
+msgstr "Προστατευμένο DNS"
+
+#: tests.py:572
+msgid "Your internet provider does not see the names of the sites you open."
+msgstr "Ο πάροχός σας δεν βλέπει τα ονόματα των σελίδων που ανοίγετε."
+
+#: tests.py:574
+msgid ""
+"Your internet provider can see the names of the sites you open. Settings > "
+"DNS servers."
+msgstr ""
+"Ο πάροχός σας μπορεί να δει τα ονόματα των σελίδων που ανοίγετε. Επιλογές > "
+"Διακομιστές DNS."
+
+#: tests.py:575
+msgid "No IPv6 address outside the VPN."
+msgstr "Καμία διεύθυνση IPv6 έξω από το VPN."
+
+#: tests.py:576
+msgid ""
+"An IPv6 address is active outside the VPN: turn IPv6 off in the network "
+"settings."
+msgstr ""
+"Υπάρχει ενεργή διεύθυνση IPv6 έξω από το VPN: κλείστε το IPv6 στις ρυθμίσεις"
+" δικτύου."
+
+#: tests.py:587
+msgid "It goes through the VPN."
+msgstr "Περνά από το VPN."
+
+#: tests.py:588
+msgid "It uses your normal line."
+msgstr "Χρησιμοποιεί την κανονική γραμμή."
+
+#: tests.py:592
+msgid "All the sites use the VPN"
+msgstr "Όλοι χρησιμοποιούν το VPN"
+
+#: tests.py:592
+msgid "Some sites do not use the VPN"
+msgstr "Κάποιοι δεν χρησιμοποιούν το VPN"
+
+#: tests.py:611
+msgid "Everything is protected"
+msgstr "Όλα είναι προστατευμένα"
+
+#: tests.py:611
+msgid "Some data is visible"
+msgstr "Κάποια δεδομένα είναι ορατά"
+
+#: tests.py:612
+msgid "No problem found, but a check is missing"
+msgstr "Δεν βρέθηκε πρόβλημα, αλλά λείπει ένας έλεγχος"
+
+#: tests.py:615
+msgid "The DNS test did not answer."
+msgstr "Η δοκιμή DNS δεν απάντησε."

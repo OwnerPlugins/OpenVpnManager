@@ -71,12 +71,6 @@ else
     echo "wget is available"
 fi
 
-# Remove an older version (settings and profiles stay in /etc/enigma2/openvpnmanager)
-if [ -d "$PLUGINPATH" ]; then
-    echo "Removing the previous version of OpenVpnManager..."
-    rm -rf "$PLUGINPATH"
-fi
-
 # Download and extract
 echo "Downloading OpenVpnManager..."
 wget --no-check-certificate 'https://github.com/Belfagor2005/OpenVpnManager/archive/refs/heads/main.tar.gz' -O "$FILEPATH"
@@ -92,6 +86,19 @@ if [ $? -ne 0 ]; then
     echo "Failed to extract OpenVpnManager package!"
     cleanup
     exit 1
+fi
+
+# The old version is removed only when the new one is complete
+if [ ! -f "$TMPPATH/OpenVpnManager-main/usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/plugin.py" ]; then
+    echo "The downloaded package is not complete: nothing has been changed. Try again later."
+    cleanup
+    exit 1
+fi
+
+# Remove an older version (settings and profiles stay in /etc/enigma2/openvpnmanager)
+if [ -d "$PLUGINPATH" ]; then
+    echo "Removing the previous version of OpenVpnManager..."
+    rm -rf "$PLUGINPATH"
 fi
 
 # Install plugin files
