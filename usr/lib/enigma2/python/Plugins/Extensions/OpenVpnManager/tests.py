@@ -490,7 +490,7 @@ class DetailsScreen(BaseScreen):
                  ("#", _("HOME NETWORK")), (_("Local address"), lan.get("ip")), (_("Subnet mask"), lan.get("mask")),
                  (_("Gateway"), lan.get("gateway")), (_("Interface"), lan.get("name")), ("MAC", lan.get("mac")),
                  (_("Link"), lan.get("speed")), (_("DNS in use"), ", ".join(engine.nameservers())),
-                 ("IPv6", _("active outside the VPN") if netinfo.ipv6_outside() else _("not active")),
+                 ("IPv6", _("active outside the VPN") if netinfo.ipv6_outside() else _("inside the VPN") if netinfo.outgoing6() else _("not active")),
                  ("#", _("BOX")), (_("Image"), netinfo.image()),
                  ("OpenVPN", ".".join(map(str, ver)) if ver else _("not installed"))]
         return out, right

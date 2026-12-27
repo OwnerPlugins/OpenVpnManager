@@ -172,6 +172,8 @@ Nombre del servidor no encontrado: el receptor no tiene internet o su DNS no res
 
 Certificado no válido: revisa la fecha y la hora del receptor y vuelve a descargar los archivos del proveedor.
 
+IPv6: con WireGuard va por la VPN cuando tu configuración tiene una dirección IPv6 y todo el tráfico usa la VPN. Un servidor solo con dirección IPv6 necesita IPv6 también en tu línea.
+
 Conectado pero lento: elige un servidor más cercano. El cifrado es pesado para receptores antiguos.
 
 Los canales o las tarjetas no funcionan con la VPN: el proveedor del servicio puede bloquear direcciones VPN. Desconecta y prueba de nuevo.

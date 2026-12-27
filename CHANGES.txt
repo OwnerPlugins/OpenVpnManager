@@ -1,3 +1,12 @@
+2.5 - IPv6 with WireGuard
+WireGuard: IPv6 goes into the VPN when the configuration has an IPv6 address and all the traffic uses the VPN
+WireGuard: servers with only an IPv6 address work too, if your line has IPv6
+The privacy test and the connection details tell whether IPv6 is inside or outside the VPN
+"Stop the internet if the VPN drops" also stops IPv6
+If another WireGuard of the box takes all the traffic (for example wg0), the plugin can turn it off: its file is renamed, not deleted
+Fixed: the VPN worked only until the reboot when another WireGuard started by itself
+The unused colour keys are not shown any more
+
 2.4 - Together with your VPN for remote access
 Another VPN, OpenVPN or WireGuard, used only to enter the box from outside stays on together with the one of the plugin
 If the other VPN takes all the traffic, the plugin asks: both on, with the other one only for remote access, or stop it

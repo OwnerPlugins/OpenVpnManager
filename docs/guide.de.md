@@ -172,6 +172,8 @@ Servername nicht gefunden: Die Box hat kein Internet oder ihr DNS antwortet nich
 
 Zertifikat ungültig: Prüfe Datum und Uhrzeit der Box und lade die Dateien dann erneut beim Anbieter herunter.
 
+IPv6: Mit WireGuard geht es ins VPN, wenn deine Konfiguration eine IPv6-Adresse hat und der ganze Verkehr das VPN nutzt. Ein Server nur mit IPv6-Adresse braucht IPv6 auch auf deiner Leitung.
+
 Verbunden, aber langsam: Wähle einen näheren Server. Verschlüsselung ist für ältere Boxen aufwendig.
 
 Sender oder Karten funktionieren mit VPN nicht: Der Dienstanbieter sperrt möglicherweise VPN-Adressen. Trenne das VPN und versuche es erneut.

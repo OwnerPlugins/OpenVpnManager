@@ -172,6 +172,8 @@ Název serveru nenalezen: přijímač nemá internet nebo jeho DNS neodpovídá.
 
 Neplatný certifikát: zkontrolujte datum a čas přijímače a stáhněte soubory od poskytovatele znovu.
 
+IPv6: s WireGuard jde do VPN, když má konfigurace adresu IPv6 a veškerý provoz používá VPN. Server jen s adresou IPv6 potřebuje IPv6 i na tvé lince.
+
 Připojeno, ale pomalé: vyberte bližší server. Šifrování je pro starší přijímače náročné.
 
 Kanály nebo karty s VPN nefungují: poskytovatel služby může adresy VPN blokovat. Odpojte VPN a zkuste to znovu.

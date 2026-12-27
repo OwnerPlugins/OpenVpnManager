@@ -8,6 +8,7 @@ No Enigma2 imports here.
 import ipaddress
 import os
 import re
+import shutil
 import socket
 import subprocess
 
@@ -129,7 +130,7 @@ def conflict():
     dev = takes_all()
     texts = _configs()
     if dev:
-        return bool(texts), dev
+        return bool(texts) or is_wireguard(dev), dev
     # still connecting: its configuration tells what it wants
     if any(_option("redirect-gateway", t) or re.search(r"(?mi)^\s*route\s+0\.0\.0\.0\b", t) for t in texts):
         return True, "OpenVPN"
@@ -144,6 +145,51 @@ def can_share():
     big = [(d, dest, mask) for d, dest, _gw, mask in netinfo.routes() if d == dev]
     return bool(wireguard.default_route()[0]) and (dev, "0.0.0.0", "0.0.0.0") not in big and any(
         (dest, mask) in HALVES for _d, dest, mask in big)
+
+
+# ---------------------------------------------------------------- another WireGuard
+WG_FOLDER = "/etc/wireguard/"
+
+
+def is_wireguard(dev):
+    return "DEVTYPE=wireguard" in engine.read_text("/sys/class/net/%s/uevent" % dev) or dev in [d for d, _end in _wg_peers()]
+
+
+def same_key(profile, dev):
+    """The same configuration started twice: the server answers now to one and now to the other, and neither works."""
+    if not profile.wireguard or not is_wireguard(dev) or not wireguard.tool():
+        return False
+    try:
+        key = subprocess.run([wireguard.tool(), "show", dev, "private-key"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             timeout=5).stdout.decode("ascii", "replace").strip()
+        return bool(key) and key == wireguard.parse(engine.read_text(os.path.join(profile.dir, profile.conf))).get("PrivateKey")
+    except (OSError, subprocess.SubprocessError, engine.VpnError):
+        return False
+
+
+def stop_wireguard(dev):
+    """Turns it off as who started it would do. Its file gets another name, so it does not come back at the next boot: nothing
+    is deleted. Returns the new name of the file, or an empty text."""
+    path, quick = WG_FOLDER + dev + ".conf", shutil.which("wg-quick", path="/usr/bin:/usr/sbin:/bin:/sbin")
+    if quick and os.path.isfile(path):
+        try:
+            subprocess.run([quick, "down", dev], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    if os.path.isdir("/sys/class/net/" + dev):
+        wireguard.ip("link", "del", "dev", dev)
+    if os.path.isdir("/sys/class/net/" + dev):
+        raise engine.VpnError("busy", dev)
+    log("other VPN: %s turned off" % dev)
+    if not os.path.isfile(path):
+        return ""
+    new, n = path + ".off", 1
+    while os.path.exists(new):
+        n += 1
+        new = "%s.off%d" % (path, n)
+    os.rename(path, new)
+    log("other VPN: %s is now %s" % (path, new))
+    return new
 
 
 def share():
@@ -186,7 +232,7 @@ def check(profile):
         found = conflict()
         if found:
             log("other VPN: %s takes all the traffic" % found[1])
-        if found and not (os.path.exists(SHARED) and can_share()):
+        if found and not (os.path.exists(SHARED) and can_share() and not same_key(profile, found[1])):
             raise engine.VpnError("busy", found[1])
     if needs_answer(profile):
         raise engine.VpnError("outside")

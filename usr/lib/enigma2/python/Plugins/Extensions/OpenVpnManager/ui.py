@@ -11,6 +11,7 @@ from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.MenuList import MenuList
 from Components.MultiContent import MultiContentEntryText
+from Components.Pixmap import Pixmap
 try:
     from Components.MultiContent import MultiContentEntryPixmapAlphaBlend as PixEntry
 except ImportError:
@@ -104,10 +105,10 @@ def frame(name, content, title_x=36, step=440):
     keys = ""
     for i, k in enumerate(("red", "green", "yellow", "blue")):
         x = 36 + i * step
-        keys += ('<ePixmap position="%d,934" size="34,34" pixmap="%s/key_%s.png" alphatest="blend" scale="1" zPosition="2" />'
+        keys += ('<widget name="dot_%s" position="%d,934" size="34,34" pixmap="%s/key_%s.png" alphatest="blend" scale="1" zPosition="2" />'
                  '<widget source="key_%s" render="Label" position="%d,922" size="%d,58" font="Regular;26" '
                  'valign="center" foregroundColor="#f2efec" backgroundColor="#121213" transparent="1" zPosition="3" />' %
-                 (x, IMG, k, k, x + 50, step - 60))
+                 (k, x, IMG, k, k, x + 50, step - 60))
     return _scale(
         '<screen name="%s" position="center,center" size="1800,1000" flags="wfNoBorder" backgroundColor="#0a0a0a">'
         '<eLabel position="0,0" size="1800,1000" backgroundColor="#45403c" zPosition="-2" />'
@@ -209,6 +210,19 @@ class State(object):
         self.gone = self.busy = False
 
 
+class KeyText(StaticText):
+    """The text of a colour key: without a text its dot is not shown either."""
+
+    def __init__(self, text, dot):
+        StaticText.__init__(self, text)
+        self.dot = dot
+        dot.setVisible(bool(text))
+
+    def setText(self, text):
+        StaticText.setText(self, text)
+        self.dot.setVisible(bool(text))
+
+
 class BaseScreen(Screen):
     """Title, colour keys, HELP on every screen, errors shown instead of crashing Enigma2."""
     page = "start"  # page of the guide opened by HELP / INFO
@@ -221,7 +235,8 @@ class BaseScreen(Screen):
         self["title"] = Label(title)
         self["headright"] = Label("")
         for k, txt in zip(("red", "green", "yellow", "blue"), keys):
-            self["key_" + k] = StaticText(txt)
+            self["dot_" + k] = Pixmap()
+            self["key_" + k] = KeyText(txt, self["dot_" + k])
         self._title, self._first = title, None
         self.state = State()
         self.onLayoutFinish.append(self._baseLayout)

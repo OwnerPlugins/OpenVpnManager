@@ -172,6 +172,8 @@ Server name not found: the box has no internet or its DNS does not answer. Disco
 
 Certificate not valid: check the date and time of the box, then download the files again from the provider.
 
+IPv6: with WireGuard it goes into the VPN when your configuration has an IPv6 address and all the traffic uses the VPN. A server with only an IPv6 address needs IPv6 on your line too.
+
 Connected but slow: choose a closer server. Encryption is heavy for older boxes.
 
 Channels or cards do not work with the VPN on: the provider of the service may block VPN addresses. Disconnect and try again.

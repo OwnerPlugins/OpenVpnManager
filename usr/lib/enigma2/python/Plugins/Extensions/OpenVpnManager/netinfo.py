@@ -129,11 +129,26 @@ def through_vpn(dev):
     return bool(dev) and any(d == dev and dest == "0.0.0.0" for d, dest, _gw, _m in routes())
 
 
+def outgoing6(address="2606:4700:4700::1111"):
+    """The same as outgoing, for IPv6; empty when nothing can go out."""
+    try:
+        s = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
+    except OSError:
+        return ""
+    try:
+        s.connect((address, 53))
+        ip = socket.inet_pton(socket.AF_INET6, s.getsockname()[0].split("%")[0]).hex()
+    except OSError:
+        return ""
+    finally:
+        s.close()
+    return next((p[5] for p in (line.split() for line in engine.read_text("/proc/net/if_inet6").split("\n")) if len(p) > 5 and p[0] == ip), "")
+
+
 def ipv6_outside():
-    """A global IPv6 address outside the tunnel: sites with IPv6 would see it."""
-    found = [line.split() for line in engine.read_text("/proc/net/if_inet6").split("\n") if line.strip()]
-    glob = [p for p in found if len(p) > 5 and p[3] == "00" and p[0][0] in "23"]
-    return bool(glob) and not any(is_tunnel(p[5]) for p in glob)
+    """Do the sites with IPv6 see the address of the normal line?"""
+    dev = outgoing6()
+    return bool(dev) and dev != "lo" and not is_tunnel(dev)
 
 
 def tunnel():
@@ -218,7 +233,8 @@ def tcp_ping(ip, port):
 
 def icmp_ping(ip):
     try:
-        out = subprocess.run(["ping", "-c", "3", "-W", "2", ip], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        six = ["-6"] if ":" in ip else []
+        out = subprocess.run(["ping"] + six + ["-c", "3", "-W", "2", ip], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                              timeout=9).stdout.decode("utf-8", "replace")
         m = re.search(r"= ([\d.]+)/", out)
         return float(m.group(1)) if m else None
@@ -232,7 +248,7 @@ def ping_server(host, proto):
     try:
         ip = socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
     except (OSError, IndexError):
-        return None
+        return icmp_ping(host) if ":" in host else None
     if "WireGuard" in proto:  # it never answers to who does not have a key
         return icmp_ping(ip)
     ms = tcp_ping(ip, int(port)) if kind == "TCP" else openvpn_ping(ip, int(port))

@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.4'
-changelog='Works together with a VPN for remote access, update notice, safer start'
+version='2.5'
+changelog='IPv6 with WireGuard, another WireGuard of the box can be turned off'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 

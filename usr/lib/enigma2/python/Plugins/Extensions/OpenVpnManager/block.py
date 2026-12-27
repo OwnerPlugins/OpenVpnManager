@@ -23,9 +23,11 @@ def on():
 
 
 def _add(family, *route):
-    if wireguard.ip(*(family + ("route", "add") + route), quiet=True):
+    done = wireguard.ip(*(family + ("route", "add") + route), quiet=True)
+    if done:
         with open(_file(), "a") as f:
             f.write(" ".join(family + ("route", "del") + route) + "\n")
+    return done
 
 
 def allow(hosts):
@@ -49,20 +51,35 @@ def allow(hosts):
 def _open(h, gateway, dev, first):
     if h:
         try:
-            found = [h] if engine.valid_ip(h) else sorted(set(
+            found = [h] if engine.valid_ip(h) else [] if wireguard.valid6(h) else sorted(set(
                 x[4][0] for x in socket.getaddrinfo(h, None, socket.AF_INET)))
         except (OSError, UnicodeError):
+            found = []
+        if not found:
+            _open6(h, first)
             return
-        if found:
-            first[h] = found[0]
+        first[h] = found[0]
         for a in found if gateway else ():
             _add((), a + "/32", "via", gateway, "dev", dev, "metric", "400")
+
+
+def _open6(h, first):
+    """A server that has only an IPv6 address."""
+    try:
+        a = h if wireguard.valid6(h) else socket.getaddrinfo(h, None, socket.AF_INET6)[0][4][0]
+    except (OSError, IndexError, UnicodeError):
+        return
+    gateway, dev = wireguard.default_route6()
+    if gateway:
+        first[h] = a
+        _add(("-6",), a + "/128", "via", gateway, "dev", dev, "metric", "400")
 
 
 def pin(text, addresses):
     """The names of the servers become addresses: while everything is stopped the names cannot be asked again."""
     for name, address in addresses.items():
-        text = re.sub(r"(?mi)^(\s*(?:remote\s+|Endpoint\s*=\s*))%s(?=[\s:]|$)" % re.escape(name), r"\g<1>" + address, text)
+        for key, new in ((r"remote\s+", address), (r"Endpoint\s*=\s*", wireguard.bracket(address))):
+            text = re.sub(r"(?mi)^(\s*%s)%s(?=[\s:]|$)" % (key, re.escape(name)), r"\g<1>" + new, text)
     return text
 
 
@@ -74,7 +91,9 @@ def start(server):
     allow([server])
     for half in ("0.0.0.0/1", "128.0.0.0/1"):
         _add((), half, "dev", "lo", "metric", METRIC)
-    _add(("-6",), "2000::/3", "dev", "lo", "metric", "50")  # the tunnel is IPv4: IPv6 would go around it
+    for half in ("::/1", "8000::/1"):  # the ones of the tunnel, when it carries IPv6, have a better metric
+        if not _add(("-6",), "unreachable", half, "metric", "4096"):
+            _add(("-6",), half, "dev", "lo", "metric", "4096")
     log("block: on")
 
 

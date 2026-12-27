@@ -172,6 +172,8 @@ Nome do servidor não encontrado: a box não tem internet ou o seu DNS não resp
 
 Certificado inválido: verifique a data e a hora da box e descarregue de novo os ficheiros do fornecedor.
 
+IPv6: com WireGuard vai pela VPN quando a configuração tem um endereço IPv6 e todo o tráfego usa a VPN. Um servidor só com endereço IPv6 precisa de IPv6 também na sua linha.
+
 Ligado mas lento: escolha um servidor mais próximo. A cifragem é pesada para boxes antigas.
 
 Canais ou cartões não funcionam com a VPN: o fornecedor do serviço pode bloquear endereços VPN. Desligue e tente de novo.

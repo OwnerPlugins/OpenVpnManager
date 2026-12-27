@@ -21,7 +21,7 @@ try:
 except ImportError:  # pragma: no cover
     from urllib2 import Request, urlopen
 
-from . import __version__
+from . import __build__, __version__
 
 REPO = "Belfagor2005/OpenVpnManager"
 BRANCH = "main"
@@ -53,7 +53,9 @@ def version_tuple(v):
 
 
 def is_newer(remote, local=__version__):
-    return version_tuple(remote) > version_tuple(local)
+    # who has a test build gets the release with the same number
+    return version_tuple(remote) > version_tuple(local) or bool(__build__) and local == __version__ and \
+        version_tuple(remote) == version_tuple(local)
 
 
 def _host(url):

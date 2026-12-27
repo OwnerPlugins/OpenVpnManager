@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.4-blue)
+![Version](https://img.shields.io/badge/version-2.5-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -61,6 +61,7 @@
 ## ✨ Features
 
 - **OpenVPN and WireGuard** in the same list. WireGuard needs no other package: the kernel module is used when the receiver has it, otherwise the official `wireguard-go` program included in the plugin (ARM and MIPS)
+- **IPv6 with WireGuard**: inside the VPN when your configuration has an IPv6 address and all the traffic uses the VPN; servers with only an IPv6 address work too, if your line has IPv6
 - **Other servers without other files**: with one configuration of CyberGhost, Proton, NordVPN, Surfshark, Mullvad or IVPN, choose country and server from the list; the ping puts the fastest on top
 - **Sites**: a VPN can carry all the traffic, only the sites you choose, or everything except them. Channels and EPG keep the full speed of the line, and if the VPN drops the chosen sites stop instead of using the normal line. It works with the DNS of the receiver: no `iptables` or other packages
 - **Find the sites of a video**: play it for half a minute and the plugin lists the sites it used. The list can be saved in a text file and shared
@@ -117,9 +118,10 @@ If you already have a VPN, for example your own OpenVPN server, only to enter th
 | Only some sites, or everything except some sites | Works |
 | Both private networks use the same addresses | Works |
 | The other VPN takes all the traffic | The plugin asks: use it only for remote access, so both stay on, or stop it |
+| Another WireGuard with the same configuration starts by itself, for example `wg0` | The plugin offers to turn it off: its file in `/etc/wireguard` is renamed, not deleted |
 | The box is itself a VPN server | The plugin tells you and asks for confirmation |
 
-- If the plugin asks, choose **Use it only to enter this box from outside: both stay on**. "Stop it" also removes the other OpenVPN from the startup.
+- If the plugin asks, choose **Use it only to enter this box from outside: both stay on**. "Stop it" also removes the other VPN from the startup.
 - Many servers send `redirect-gateway` to the client even if it is not in your files: in that case the plugin asks.
 - Keep only the configuration of the access VPN in `/etc/openvpn`: at startup the system tries to start every `.conf` file it finds there, also those of WireGuard. The plugin keeps its own copies in `/etc/enigma2/openvpnmanager`.
 - Make the first test from home, with the phone on mobile data.

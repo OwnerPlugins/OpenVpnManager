@@ -172,6 +172,8 @@ Nom du serveur introuvable : le décodeur n'a pas internet ou son DNS ne répond
 
 Certificat non valide : vérifiez la date et l'heure du décodeur, puis téléchargez à nouveau les fichiers chez le fournisseur.
 
+IPv6 : avec WireGuard il passe dans le VPN quand votre configuration a une adresse IPv6 et que tout le trafic utilise le VPN. Un serveur avec seulement une adresse IPv6 demande IPv6 aussi sur votre ligne.
+
 Connecté mais lent : choisissez un serveur plus proche. Le chiffrement est lourd pour les anciens décodeurs.
 
 Chaînes ou cartes ne fonctionnent pas avec le VPN : le fournisseur du service bloque peut-être les adresses VPN. Déconnectez et réessayez.

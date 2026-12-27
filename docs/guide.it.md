@@ -172,6 +172,8 @@ Nome del server non trovato: il decoder non ha internet o il suo DNS non rispond
 
 Certificato non valido: controlla data e ora del decoder, poi scarica di nuovo i file dal fornitore.
 
+IPv6: con WireGuard passa nella VPN quando la configurazione ha un indirizzo IPv6 e tutto il traffico usa la VPN. Un server con solo un indirizzo IPv6 richiede IPv6 anche sulla tua linea.
+
 Collegato ma lento: scegli un server più vicino. La cifratura è pesante per i decoder più vecchi.
 
 Canali o card non funzionano con la VPN attiva: il fornitore del servizio può bloccare gli indirizzi VPN. Scollega e riprova.

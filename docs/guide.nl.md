@@ -172,6 +172,8 @@ Servernaam niet gevonden: de box heeft geen internet of de DNS antwoordt niet. V
 
 Certificaat ongeldig: controleer datum en tijd van de box en download de bestanden opnieuw bij de aanbieder.
 
+IPv6: met WireGuard gaat het door de VPN als je configuratie een IPv6-adres heeft en al het verkeer de VPN gebruikt. Een server met alleen een IPv6-adres heeft ook IPv6 op je lijn nodig.
+
 Verbonden maar traag: kies een server dichterbij. Versleuteling is zwaar voor oudere boxen.
 
 Zenders of kaarten werken niet met de VPN: de dienst blokkeert mogelijk VPN-adressen. Verbreek de VPN en probeer opnieuw.

@@ -172,6 +172,8 @@ Nie znaleziono nazwy serwera: dekoder nie ma internetu lub jego DNS nie odpowiad
 
 Nieprawidłowy certyfikat: sprawdź datę i godzinę dekodera, a potem pobierz pliki od dostawcy ponownie.
 
+IPv6: z WireGuard idzie przez VPN, gdy konfiguracja ma adres IPv6 i cały ruch używa VPN. Serwer tylko z adresem IPv6 wymaga IPv6 także na Twoim łączu.
+
 Połączono, ale wolno: wybierz bliższy serwer. Szyfrowanie mocno obciąża starsze dekodery.
 
 Kanały lub karty nie działają z VPN: dostawca usługi może blokować adresy VPN. Rozłącz i spróbuj ponownie.

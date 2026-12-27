@@ -88,6 +88,7 @@ def problem_text(code, detail=""):
     text = {
         "auth": _("Login rejected by the server: check username and password (BLUE)."),
         "resolve": _("Server name not found: check the internet connection of the box."),
+        "only6": _("This server has only an IPv6 address, and your line does not have IPv6: ask your provider for one with IPv4."),
         "server": _("The server does not answer. Try another server or a TCP configuration."),
         "cert": _("Certificate not valid: check date and time of the box, or download the files again."),
         "keypass": _("The password of the private key is wrong."),
@@ -465,10 +466,11 @@ class VpnHome(LoginMixin, BaseScreen):
     def askOthers(self, name):
         """Another VPN takes all the traffic: both on, or only one? True when the question is on screen."""
         found = others.conflict()
-        if not found or os.path.exists(others.SHARED) and others.can_share():
+        sharing = bool(found) and others.can_share() and not others.same_key(engine.Profile(name), found[1])
+        if not found or os.path.exists(others.SHARED) and sharing:
             return False
         rows = []
-        if others.can_share():
+        if sharing:
             rows.append((_("Use it only to enter this box from outside: both stay on"), "share"))
         if found[0]:
             rows.append((_("Stop it and remove it from the startup"), "stop"))
@@ -480,13 +482,20 @@ class VpnHome(LoginMixin, BaseScreen):
                 others.share()
                 self.connect(name, True)
             elif choice and choice[1] == "stop":
-                self.stopOthers(name)
+                self.stopOthers(name, found[1])
         self.openCB(chosen, ChoiceBox, title=_("Another VPN takes all the traffic of this box: %s") % found[1],
                     list=rows + [(_("Do nothing"), None)])
         return True
 
-    def stopOthers(self, name):
-        self.run(engine.stop_others, lambda r: self.connect(name, True), self.failed)
+    def stopOthers(self, name, dev):
+        def done(renamed):
+            if renamed:
+                self.message(_("%s is off. To use it again give its file the old name: now it is %s") % (dev, renamed), timeout=15)
+            self.connect(name, True)
+        if others.is_wireguard(dev):
+            self.run(others.stop_wireguard, done, self.failed, dev)
+        else:
+            self.run(engine.stop_others, done, self.failed)
         self.showSelected()
 
     def finished(self, result):

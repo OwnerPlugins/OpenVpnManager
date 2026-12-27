@@ -125,6 +125,26 @@ def ipv4(items):
     return out
 
 
+def ipv6(items):
+    """The IPv6 addresses of a list, as interfaces."""
+    out = []
+    for x in items:
+        try:
+            i = ipaddress.ip_interface(x)
+        except ValueError:
+            continue
+        if i.version == 6:
+            out.append(i)
+    return out
+
+
+def valid6(text):
+    try:
+        return ipaddress.ip_address(text).version == 6
+    except ValueError:
+        return False
+
+
 def dump(conf):
     """The clean configuration kept in the profile."""
     out = ["[Interface]", "PrivateKey = " + conf["PrivateKey"], "Address = " + ", ".join(conf["Address"])]
@@ -214,6 +234,67 @@ def default_route():
                 not p[0].startswith(("tun", "tap", "wg", "awg")):
             return socket.inet_ntoa(struct.pack("<L", int(p[2], 16))), p[0]
     return "", ""
+
+
+def default_route6():
+    """The same for IPv6; empty when the line of the house does not have it."""
+    best = ()
+    for line in engine.read_text("/proc/net/ipv6_route", 400000).split("\n"):
+        p = line.split()
+        if len(p) > 9 and p[1] == "00" and p[0] == "0" * 32 and p[4] != "0" * 32 and p[9] != "lo" and \
+                not p[9].startswith(("tun", "tap", "wg", "awg")) and (not best or int(p[5], 16) < best[0]):
+            best = (int(p[5], 16), str(ipaddress.IPv6Address(int(p[4], 16))), p[9])
+    return best[1:] or ("", "")
+
+
+def ipv6_works():
+    """Has the box IPv6, and has nobody turned it off?"""
+    return os.path.exists("/proc/net/if_inet6") and engine.read_text("/proc/sys/net/ipv6/conf/all/disable_ipv6", 10).strip() != "1"
+
+
+def resolve(host):
+    """The address of a server: IPv4, or IPv6 when there is no other."""
+    try:
+        return socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
+    except (OSError, IndexError, UnicodeError):
+        pass
+    try:
+        found = host if valid6(host) else socket.getaddrinfo(host, None, socket.AF_INET6)[0][4][0]
+    except (OSError, IndexError, UnicodeError):
+        raise engine.VpnError("resolve")
+    if not default_route6()[0]:
+        raise engine.VpnError("only6")
+    return found
+
+
+def way(address, action):
+    """The route to a server, on the normal line. action: add or del."""
+    six = valid6(address)
+    gateway, dev = default_route6() if six else default_route()
+    family, net = (("-6",), "/128") if six else ((), "/32")
+    if action == "del":
+        return ip(*(family + ("route", "del", address + net) + (("metric", "256") if six else ())), quiet=True)
+    return ip(*(family + ("route", "add", address + net, "via", gateway, "dev", dev) + (("metric", "256") if six else ())))
+
+
+def bracket(address):
+    return "[%s]" % address if ":" in address else address
+
+
+def go_ipv6(conf):
+    """IPv6 inside the tunnel, when the provider gives an address. Returns the address; empty if it is not possible: IPv4 goes on."""
+    mine = ipv6(conf["Address"])
+    nets = [n for n in (ipaddress.ip_network(t, strict=False) for p in conf["peers"] for t in p["AllowedIPs"]) if n.version == 6]
+    if not mine or not nets or not ipv6_works():
+        return ""
+    for a in mine:
+        if not ip("-6", "addr", "add", str(a), "dev", IFACE):
+            return ""
+    good = True
+    for n in dict.fromkeys(nets):
+        for net in ("::/1", "8000::/1") if n.prefixlen == 0 else (str(n),):
+            good = ip("-6", "route", "add", net, "dev", IFACE, "metric", "512") and good
+    return str(mine[0].ip) if good else ""
 
 
 def tool():
@@ -318,7 +399,7 @@ def configure(conf, kernel):
             if p.get("PresharedKey"):
                 out.append("PresharedKey = " + p["PresharedKey"])
             if p.get("ip"):
-                out.append("Endpoint = %s:%d" % (p["ip"], p["port"]))
+                out.append("Endpoint = %s:%d" % (bracket(p["ip"]), p["port"]))
             out += ["AllowedIPs = " + ", ".join(p["AllowedIPs"] or ["0.0.0.0/0"]),
                     "PersistentKeepalive = %d" % p["keep"]]
         path = engine._run("wg.conf")
@@ -334,7 +415,7 @@ def configure(conf, kernel):
         if p.get("PresharedKey"):
             out.append("preshared_key=" + key_hex(p["PresharedKey"]))
         if p.get("ip"):
-            out.append("endpoint=%s:%d" % (p["ip"], p["port"]))
+            out.append("endpoint=%s:%d" % (bracket(p["ip"]), p["port"]))
         out += ["persistent_keepalive_interval=%d" % p["keep"], "replace_allowed_ips=true"]
         out += ["allowed_ip=%s" % ipaddress.ip_network(n, strict=False) for n in p["AllowedIPs"] or ["0.0.0.0/0"]]
     try:
@@ -369,14 +450,11 @@ def up(name, text, dns, servers, split_mode="all"):
         p["keep"] = int(keep) if keep.isdigit() and int(keep) else KEEPALIVE
         if p.get("Endpoint"):
             host, p["port"] = split_endpoint(p["Endpoint"])
-            try:
-                p["ip"] = socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
-            except (OSError, IndexError):
-                raise engine.VpnError("resolve")
+            p["ip"] = resolve(host)
     ends = [p["ip"] for p in conf["peers"] if p.get("ip")]
     active = {"name": name, "started": time.time(), "kind": "wireguard", "dev": IFACE, "ends": ends,
               "gateway": gateway, "address": str(ipv4(conf["Address"])[0].ip), "server": "%s:%d" % (
-                  ends[0], next(p["port"] for p in conf["peers"] if p.get("ip"))),
+                  bracket(ends[0]), next(p["port"] for p in conf["peers"] if p.get("ip"))),
               "dns": [d for d in conf["DNS"] if engine.valid_ip(d)], "mtu": conf.get("MTU") or "1420", "pid": 0, "split": split_mode if split_mode != "all" else ""}
 
     def remember():
@@ -388,7 +466,7 @@ def up(name, text, dns, servers, split_mode="all"):
             active["pid"] = go_start()
         active["module"] = kernel
         remember()
-        note("WireGuard %s, server port %s" % ("kernel module" if kernel else "wireguard-go", active["server"].split(":")[1]))
+        note("WireGuard %s, server port %s" % ("kernel module" if kernel else "wireguard-go", active["server"].rsplit(":", 1)[1]))
         configure(conf, kernel)
         for a in ipv4(conf["Address"]):
             ip("addr", "add", str(a), "dev", IFACE)
@@ -397,17 +475,22 @@ def up(name, text, dns, servers, split_mode="all"):
             raise engine.VpnError("wgengine", "ip link: " + LAST[0])
         # the packets of the tunnel itself must keep using the home network
         for e in ends:
-            ip("route", "del", e + "/32", quiet=True)
-            ip("route", "add", e + "/32", "via", gateway, "dev", dev)
+            way(e, "del")
+            way(e, "add")
         nets = networks(conf, split_mode == "only")
         for n in nets:
             add_route(n)
+        active["address6"] = go_ipv6(conf) if split_mode == "all" and int(mtu) >= 1280 else ""
+        if active["address6"] and not active["dns"]:
+            active["dns"] = [d for d in conf["DNS"] if valid6(d)]
+        remember()
         wanted = [s for s in servers if engine.valid_ip(s)] if dns == "custom" else active["dns"] if dns == "vpn" else []
         if split_mode != "all":
             split.tunnel_ready(IFACE, wanted)
         elif wanted:
             engine.write_dns(wanted)
         note("interface %s, address %s, MTU %s, networks: %s" % (IFACE, active["address"], mtu, ", ".join(nets) or "only the sites of the list"))
+        note("IPv6: %s" % ("inside the VPN, address " + active["address6"] if active["address6"] else "not in this VPN"))
         note("DNS: %s" % (", ".join(wanted) or "not changed"))
         note("waiting for the answer of the server...")
     except Exception:
@@ -436,7 +519,7 @@ def down(active):
     if exists():
         note("ERROR: the interface %s could not be removed" % IFACE)
     for e in active.get("ends") or []:
-        ip("route", "del", e + "/32", quiet=True)
+        way(e, "del")
     if not exists() and os.path.exists(SOCKET):
         try:
             os.remove(SOCKET)
