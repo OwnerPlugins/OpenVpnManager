@@ -41,8 +41,15 @@ def save(path, data):
 
 
 # ---------------------------------------------------------------- seen from the internet
+def on_the_line():
+    """Does this question go out on the normal line, without any VPN?"""
+    dev = outgoing()
+    return bool(dev) and not is_tunnel(dev) and not engine.active().get("name")
+
+
 def public_ip():
     """In a thread. ip, city, region, country, org, asn, timezone, host; or {}."""
+    outside = on_the_line()
     for url in ("https://ipinfo.io/json",
                 "http://ip-api.com/json?fields=status,country,regionName,city,timezone,isp,as,query,reverse"):
         try:
@@ -60,7 +67,7 @@ def public_ip():
                 "host": d.get("hostname") or d.get("reverse") or "",
                 "asn": m.group(1) if m else "", "org": (m.group(2) if m else org) or d.get("isp") or ""}
         info["place"] = ", ".join(x for x in (info["city"], info["country"]) if x)
-        if not engine.running():
+        if outside and on_the_line():  # the VPN may have been turned off while the answer was coming
             save(LINE_FILE, {"ip": ip, "asn": info["asn"], "org": info["org"]})
         return info
     return {}

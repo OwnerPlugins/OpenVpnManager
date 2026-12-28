@@ -1,13 +1,13 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenVpnManager 2.5\n"
+"Project-Id-Version: OpenVpnManager 2.6\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: channels.py:144 plugin.py:535
+#: channels.py:144 plugin.py:546
 msgid "Channels without VPN"
 msgstr "Канали без VPN"
 
@@ -15,9 +15,9 @@ msgstr "Канали без VPN"
 msgid "Channels"
 msgstr "Канали"
 
-#: channels.py:144 guide.py:201 phone.py:255 plugin.py:686 plugin.py:801
-#: plugin.py:869 plugin.py:920 plugin.py:1046 plugin.py:1091 plugin.py:1335
-#: plugin.py:1410 sites.py:42 sites.py:215 tests.py:223 tests.py:423
+#: channels.py:144 guide.py:203 phone.py:255 plugin.py:697 plugin.py:812
+#: plugin.py:880 plugin.py:931 plugin.py:1057 plugin.py:1102 plugin.py:1352
+#: plugin.py:1428 sites.py:42 sites.py:215 tests.py:223 tests.py:423
 #: tests.py:533
 msgid "Back"
 msgstr "Назад"
@@ -76,7 +76,7 @@ msgstr "VPN вимкнено"
 msgid "VPN on"
 msgstr "VPN увімкнено"
 
-#: channels.py:184 plugin.py:80
+#: channels.py:184 plugin.py:91
 msgid "Connecting..."
 msgstr "Підключення..."
 
@@ -110,9 +110,9 @@ msgstr "Цілий букет"
 msgid "Add the channel"
 msgstr "Додати канал"
 
-#: channels.py:212 phone.py:203 plugin.py:406 plugin.py:437 plugin.py:594
-#: plugin.py:643 plugin.py:695 plugin.py:1002 plugin.py:1273 plugin.py:1287
-#: plugin.py:1428 plugin.py:1443 sites.py:127 sites.py:172 sites.py:192
+#: channels.py:212 phone.py:203 plugin.py:417 plugin.py:448 plugin.py:605
+#: plugin.py:654 plugin.py:706 plugin.py:1013 plugin.py:1289 plugin.py:1303
+#: plugin.py:1446 plugin.py:1461 sites.py:127 sites.py:172 sites.py:192
 #: tests.py:313 tests.py:548
 msgid "Please wait..."
 msgstr "Зачекайте..."
@@ -238,7 +238,7 @@ msgstr ""
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: закриває це вікно, VPN залишається підключеною."
 
-#: guide.py:35 plugin.py:1157
+#: guide.py:35 plugin.py:1171
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: версія, оновлення та як підтримати проєкт."
 
@@ -297,7 +297,7 @@ msgstr ""
 "Сертифікати й ключі мають бути в тій самій папці, що й файл .ovpn, або в "
 "тому самому zip-архіві."
 
-#: guide.py:47 plugin.py:927
+#: guide.py:47 plugin.py:938
 msgid ""
 "To import the login too, add a text file named login.txt: username on the "
 "first line, password on the second."
@@ -528,11 +528,11 @@ msgstr ""
 "Навпаки: СИНЯ, Канали без VPN. Поки ви дивитеся один із цих каналів, VPN "
 "вимкнено для всього ресивера, потім він повертається."
 
-#: guide.py:99 plugin.py:135
+#: guide.py:99 plugin.py:146
 msgid "Settings"
 msgstr "Налаштування"
 
-#: guide.py:100 plugin.py:1107
+#: guide.py:100 plugin.py:1118
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
@@ -540,7 +540,7 @@ msgstr ""
 "Підключати під час запуску: після ввімкнення ресивера остання використана "
 "VPN підключиться сама."
 
-#: guide.py:101 plugin.py:1109
+#: guide.py:101 plugin.py:1120
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -550,7 +550,7 @@ msgstr ""
 " введені адреси. \"Не змінювати\" залишає сервери вашої мережі, і інтернет-"
 "провайдер бачить, які сайти ви відкриваєте."
 
-#: guide.py:103 plugin.py:1137
+#: guide.py:103 plugin.py:1151
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -558,11 +558,11 @@ msgstr ""
 "Показувати зовнішню адресу: запитує в ipinfo.io (або ip-api.com), яку адресу"
 " бачить інтернет. Вимкніть, якщо такий запит не потрібен."
 
-#: guide.py:105 plugin.py:1113
+#: guide.py:105 plugin.py:1124
 msgid "Changes to the DNS apply from the next connection."
 msgstr "Зміни DNS діють з наступного підключення."
 
-#: guide.py:106 plugin.py:1116
+#: guide.py:106 plugin.py:1127
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -580,11 +580,11 @@ msgstr ""
 " VPN не повернеться. Домашня мережа працює. Щоб знову відкрити інтернет: "
 "СИНЯ, перший рядок, або від'єднайте VPN."
 
-#: guide.py:110 plugin.py:1188
+#: guide.py:110 plugin.py:1202
 msgid "VPN at set hours"
 msgstr "VPN за розкладом"
 
-#: guide.py:110 plugin.py:1185
+#: guide.py:110 plugin.py:1199
 msgid ""
 "The VPN turns on and off by itself at these hours. LEFT / RIGHT: 15 minutes,"
 " OK: list of the hours. If you turn it off by hand it stays off until the "
@@ -594,7 +594,7 @@ msgstr ""
 " список годин. Вимкнений вручну лишається вимкненим до наступного разу; якщо"
 " він уже був увімкнений, наприкінці лишиться увімкненим."
 
-#: guide.py:112 plugin.py:1467
+#: guide.py:112 plugin.py:1485
 msgid ""
 "Turn off the VPN in standby: it goes off when the box goes to standby and "
 "comes back when you turn the box on. During recordings it stays on, and it "
@@ -605,7 +605,7 @@ msgstr ""
 "лишається увімкненим і готовий за хвилину до таймера. У режимі очікування "
 "використовується звичайна лінія."
 
-#: guide.py:114 plugin.py:1127
+#: guide.py:114 plugin.py:1141
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
@@ -613,7 +613,7 @@ msgstr ""
 "Сповіщення на екрані: під час перегляду ТБ повідомляє, якщо VPN обірвалася і"
 " коли вона повернулася."
 
-#: guide.py:115 plugin.py:1149
+#: guide.py:115 plugin.py:1163
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -621,7 +621,7 @@ msgstr ""
 "Журнал налагодження: записує все, що роблять плагін і OpenVPN. Вмикайте лише"
 " для пошуку проблеми. Імена та паролі ніколи не записуються."
 
-#: guide.py:117 plugin.py:1152
+#: guide.py:117 plugin.py:1166
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -655,7 +655,7 @@ msgstr ""
 msgid "Tests and details"
 msgstr "Тести та подробиці"
 
-#: guide.py:125 plugin.py:817
+#: guide.py:125 plugin.py:828
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -663,7 +663,7 @@ msgstr ""
 "Тест швидкості: ЗЕЛЕНА вимірює завантаження, віддачу та пінг. СИНЯ порівнює "
 "лінію без VPN і з VPN, а потім повертає все як було."
 
-#: guide.py:127 plugin.py:820
+#: guide.py:127 plugin.py:831
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -671,7 +671,7 @@ msgstr ""
 "Відомості про з'єднання: зовнішня та локальна адреса, тунель, шифрування, "
 "сертифікати, DNS і трафік, оновлення кожні 2 секунди."
 
-#: guide.py:129 plugin.py:823
+#: guide.py:129 plugin.py:834
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -681,7 +681,7 @@ msgstr ""
 "сервери та IPv6. Перший раз зробіть його без VPN: так плагін навчиться "
 "впізнавати вашого провайдера."
 
-#: guide.py:131 plugin.py:826
+#: guide.py:131 plugin.py:837
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -798,7 +798,18 @@ msgstr ""
 "весь трафік використовує VPN. Серверу лише з адресою IPv6 потрібен IPv6 і на"
 " вашій лінії."
 
-#: guide.py:157
+#: guide.py:157 plugin.py:1134
+msgid ""
+"IPv6 in the VPN: only for WireGuard. With \"No\" the VPN uses IPv6 only if "
+"your line has it, so nothing goes out unprotected. Choose \"Yes\" to have it"
+" also when your line does not. It applies from the next connection."
+msgstr ""
+"IPv6 у VPN: лише для WireGuard. За \"Ні\" VPN використовує IPv6, лише якщо "
+"він є на вашій лінії, тож нічого не виходить без захисту. Виберіть \"Так\", "
+"щоб мати його й тоді, коли на лінії його немає. Діє з наступного "
+"підключення."
+
+#: guide.py:159
 msgid ""
 "Connected but slow: choose a closer server. Encryption is heavy for older "
 "boxes."
@@ -806,7 +817,7 @@ msgstr ""
 "Підключено, але повільно: виберіть ближчий сервер. Шифрування важке для "
 "старих ресиверів."
 
-#: guide.py:158
+#: guide.py:160
 msgid ""
 "Channels or cards do not work with the VPN on: the provider of the service "
 "may block VPN addresses. Disconnect and try again."
@@ -814,7 +825,7 @@ msgstr ""
 "Канали або картки не працюють з VPN: постачальник послуги може блокувати "
 "адреси VPN. Відключіть і спробуйте знову."
 
-#: guide.py:160
+#: guide.py:162
 msgid ""
 "Tests > Logs and report: BLUE prepares a file without addresses and names, "
 "to ask for help on the forum."
@@ -822,11 +833,11 @@ msgstr ""
 "Тести > Журнали та звіт: СИНЯ готує файл без адрес та імен, щоб попросити "
 "допомоги на форумі."
 
-#: guide.py:201 plugin.py:212 plugin.py:1158
+#: guide.py:203 plugin.py:223 plugin.py:1172
 msgid "Guide"
 msgstr "Посібник"
 
-#: guide.py:202
+#: guide.py:204
 msgid "UP / DOWN: topic   LEFT / RIGHT: scroll"
 msgstr "ВГОРУ / ВНИЗ: тема   ВЛІВО / ВПРАВО: прокручування"
 
@@ -906,7 +917,7 @@ msgstr "Ресивер не відповідає: відкрийте вікно 
 msgid "Use this page only in your home network."
 msgstr "Користуйтеся цією сторінкою лише в домашній мережі."
 
-#: phone.py:255 plugin.py:960
+#: phone.py:255 plugin.py:971
 msgid "From the phone or the PC"
 msgstr "З телефону або ПК"
 
@@ -942,32 +953,32 @@ msgid ""
 msgstr ""
 "Сторінка відкрита, лише поки ви бачите це вікно, і лише в домашній мережі."
 
-#: plugin.py:80 tests.py:507
+#: plugin.py:91 tests.py:507
 msgid "Connected"
 msgstr "Підключено"
 
-#: plugin.py:80
+#: plugin.py:91
 msgid "Trying again..."
 msgstr "Нова спроба..."
 
-#: plugin.py:81
+#: plugin.py:92
 msgid "Not connected: error"
 msgstr "Не підключено: помилка"
 
-#: plugin.py:81
+#: plugin.py:92
 msgid "Not connected"
 msgstr "Не підключено"
 
-#: plugin.py:89
+#: plugin.py:100
 msgid "Login rejected by the server: check username and password (BLUE)."
 msgstr "Сервер відхилив вхід: перевірте ім'я та пароль (СИНЯ)."
 
-#: plugin.py:90
+#: plugin.py:101
 msgid "Server name not found: check the internet connection of the box."
 msgstr ""
 "Ім'я сервера не знайдено: перевірте підключення ресивера до інтернету."
 
-#: plugin.py:91
+#: plugin.py:102
 msgid ""
 "This server has only an IPv6 address, and your line does not have IPv6: ask "
 "your provider for one with IPv4."
@@ -975,11 +986,11 @@ msgstr ""
 "Цей сервер має лише адресу IPv6, а на вашій лінії немає IPv6: попросіть у "
 "провайдера сервер з IPv4."
 
-#: plugin.py:92
+#: plugin.py:103
 msgid "The server does not answer. Try another server or a TCP configuration."
 msgstr "Сервер не відповідає. Спробуйте інший сервер або конфігурацію TCP."
 
-#: plugin.py:93
+#: plugin.py:104
 msgid ""
 "Certificate not valid: check date and time of the box, or download the files"
 " again."
@@ -987,48 +998,48 @@ msgstr ""
 "Недійсний сертифікат: перевірте дату й час ресивера або завантажте файли "
 "знову."
 
-#: plugin.py:94
+#: plugin.py:105
 msgid "The password of the private key is wrong."
 msgstr "Неправильний пароль закритого ключа."
 
-#: plugin.py:95
+#: plugin.py:106
 msgid ""
 "The network driver \"tun\" is missing: install the package kernel-module-"
 "tun."
 msgstr "Немає мережевого драйвера \"tun\": встановіть пакет kernel-module-tun."
 
-#: plugin.py:96
+#: plugin.py:107
 msgid "The server uses an encryption that this OpenVPN does not support."
 msgstr "Сервер використовує шифрування, яке цей OpenVPN не підтримує."
 
-#: plugin.py:97
+#: plugin.py:108
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN не приймає параметр цієї конфігурації:"
 
-#: plugin.py:98 plugin.py:449
+#: plugin.py:109 plugin.py:460
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN не встановлено на цьому ресивері."
 
-#: plugin.py:99
+#: plugin.py:110
 msgid "Missing files, put them next to the configuration:"
 msgstr "Бракує файлів, покладіть їх поруч із конфігурацією:"
 
-#: plugin.py:100
+#: plugin.py:111
 msgid ""
 "The WireGuard server does not answer: the key may have expired, or the "
 "network blocks it."
 msgstr ""
 "Сервер WireGuard не відповідає: ключ міг закінчитися або мережа його блокує."
 
-#: plugin.py:101
+#: plugin.py:112
 msgid "WireGuard cannot start on this box:"
 msgstr "WireGuard не може запуститися на цьому ресивері:"
 
-#: plugin.py:102
+#: plugin.py:113
 msgid "Another VPN is already on, started by another plugin or by the system:"
 msgstr "Уже ввімкнено інший VPN, запущений іншим плагіном або системою:"
 
-#: plugin.py:103
+#: plugin.py:114
 msgid ""
 "This box has a VPN server, used to enter it from outside: connect this VPN "
 "once by hand to confirm."
@@ -1036,27 +1047,27 @@ msgstr ""
 "На цьому ресивері є VPN-сервер для входу ззовні: під'єднайте цей VPN один "
 "раз вручну для підтвердження."
 
-#: plugin.py:104 sites.py:177
+#: plugin.py:115 sites.py:177
 msgid "The list of sites cannot work on this box:"
 msgstr "Список сайтів не може працювати на цьому ресивері:"
 
-#: plugin.py:105
+#: plugin.py:116
 msgid "The box is not connected to the network."
 msgstr "Ресивер не підключено до мережі."
 
-#: plugin.py:106
+#: plugin.py:117
 msgid "The configuration is damaged or incomplete:"
 msgstr "Конфігурація пошкоджена або неповна:"
 
-#: plugin.py:107
+#: plugin.py:118
 msgid "This name already exists:"
 msgstr "Таке ім'я вже існує:"
 
-#: plugin.py:110
+#: plugin.py:121
 msgid "The VPN stopped: see the connection log (BLUE)."
 msgstr "VPN зупинено: дивіться журнал з'єднання (СИНЯ)."
 
-#: plugin.py:118 sites.py:99 sites.py:178 ui.py:254
+#: plugin.py:129 sites.py:99 sites.py:178 ui.py:269
 #, python-format
 msgid ""
 "Unexpected error:\n"
@@ -1065,142 +1076,142 @@ msgstr ""
 "Неочікувана помилка:\n"
 "%s"
 
-#: plugin.py:134
+#: plugin.py:145
 msgid "My VPNs"
 msgstr "Мої VPN"
 
-#: plugin.py:134 plugin.py:825
+#: plugin.py:145 plugin.py:836
 #, python-format
 msgid "Ready: %d"
 msgstr "Готово: %d"
 
-#: plugin.py:134 plugin.py:396 plugin.py:920
+#: plugin.py:145 plugin.py:407 plugin.py:931
 msgid "Import"
 msgstr "Імпорт"
 
-#: plugin.py:135
+#: plugin.py:146
 msgid "Tests"
 msgstr "Тести"
 
-#: plugin.py:135 plugin.py:816 tests.py:223
+#: plugin.py:146 plugin.py:827 tests.py:223
 msgid "Speed test"
 msgstr "Тест швидкості"
 
-#: plugin.py:135 plugin.py:1147
+#: plugin.py:146 plugin.py:1161
 msgid "LOG"
 msgstr "ЖУРНАЛ"
 
-#: plugin.py:144 tests.py:389
+#: plugin.py:155 tests.py:389
 msgid "does not answer"
 msgstr "не відповідає"
 
-#: plugin.py:156
+#: plugin.py:167
 msgid "Password of the VPN"
 msgstr "Пароль VPN"
 
-#: plugin.py:162
+#: plugin.py:173
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "Ім'я користувача VPN (не завжди як на сайті)"
 
-#: plugin.py:170
+#: plugin.py:181
 msgid "Password of the private key"
 msgstr "Пароль закритого ключа"
 
-#: plugin.py:208
+#: plugin.py:219
 msgid "Exit"
 msgstr "Вихід"
 
-#: plugin.py:208
+#: plugin.py:219
 msgid "Edit"
 msgstr "Змінити"
 
-#: plugin.py:218
+#: plugin.py:229
 msgid "SELECTED VPN"
 msgstr "ВИБРАНА VPN"
 
-#: plugin.py:268
+#: plugin.py:279
 #, python-format
 msgid "Version %s is available. Open the updates?"
 msgstr "Доступна версія %s. Відкрити оновлення?"
 
-#: plugin.py:361
+#: plugin.py:372
 msgid "Import your first VPN"
 msgstr "Імпортуйте першу VPN"
 
-#: plugin.py:362
+#: plugin.py:373
 msgid "From the phone, the PC, /tmp or USB: press OK"
 msgstr "З телефону, ПК, /tmp або USB: натисніть OK"
 
-#: plugin.py:370
+#: plugin.py:381
 msgid "The traffic goes through your normal line"
 msgstr "Трафік іде звичайною лінією"
 
-#: plugin.py:379 plugin.py:819 tests.py:486
+#: plugin.py:390 plugin.py:830 tests.py:486
 msgid "Public address"
 msgstr "Зовнішня адреса"
 
-#: plugin.py:379 tests.py:232 tests.py:487
+#: plugin.py:390 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "Місце"
 
-#: plugin.py:380 tests.py:488
+#: plugin.py:391 tests.py:488
 msgid "Provider"
 msgstr "Провайдер"
 
-#: plugin.py:380 tests.py:490
+#: plugin.py:391 tests.py:490
 msgid "Local address"
 msgstr "Локальна адреса"
 
-#: plugin.py:381
+#: plugin.py:392
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:383 tests.py:475
+#: plugin.py:394 tests.py:475
 msgid "VPN address"
 msgstr "Адреса VPN"
 
-#: plugin.py:383 tests.py:472
+#: plugin.py:394 tests.py:472
 msgid "Connected for"
 msgstr "У мережі"
 
-#: plugin.py:384 tests.py:473
+#: plugin.py:395 tests.py:473
 msgid "Received / sent"
 msgstr "Отримано / надіслано"
 
-#: plugin.py:397 plugin.py:1158
+#: plugin.py:408 plugin.py:1172
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr "Будь-коли натисніть HELP: посібник пояснює все крок за кроком."
 
-#: plugin.py:399
+#: plugin.py:410
 msgid "not needed"
 msgstr "не потрібен"
 
-#: plugin.py:399
+#: plugin.py:410
 msgid "missing"
 msgstr "відсутній"
 
-#: plugin.py:402
+#: plugin.py:413
 msgid "Login"
 msgstr "Логін"
 
-#: plugin.py:404
+#: plugin.py:415
 msgid "Disconnect"
 msgstr "Відключити"
 
-#: plugin.py:404
+#: plugin.py:415
 msgid "Connect"
 msgstr "Підключити"
 
-#: plugin.py:408 plugin.py:754 plugin.py:880
+#: plugin.py:419 plugin.py:765 plugin.py:891
 msgid "Measuring the ping of the servers..."
 msgstr "Вимірювання пінгу серверів..."
 
-#: plugin.py:412
+#: plugin.py:423
 #, python-format
 msgid "Pause: %s comes back in %d minutes. OK on it: at once."
 msgstr "Пауза: %s повернеться через %d хв. OK на ньому: одразу."
 
-#: plugin.py:414
+#: plugin.py:425
 msgid ""
 "The internet is stopped until the VPN comes back. To open it again: BLUE, "
 "first row."
@@ -1208,11 +1219,11 @@ msgstr ""
 "Інтернет зупинено, доки VPN не повернеться. Відкрити знову: СИНЯ, перший "
 "рядок."
 
-#: plugin.py:416
+#: plugin.py:427
 msgid "The VPN has dropped: it connects again by itself in a few seconds."
 msgstr "VPN обірвався: за кілька секунд він під'єднається сам."
 
-#: plugin.py:420
+#: plugin.py:431
 msgid ""
 "Only the sites of its list use this VPN. The address above is that of your "
 "normal line."
@@ -1220,19 +1231,19 @@ msgstr ""
 "Цю VPN використовують лише сайти зі списку. Адреса вище належить звичайній "
 "лінії."
 
-#: plugin.py:422
+#: plugin.py:433
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: відключити. Вікно можна закрити, VPN залишиться ввімкненою."
 
-#: plugin.py:424
+#: plugin.py:435
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "Підключення: зазвичай триває менше 20 секунд."
 
-#: plugin.py:426
+#: plugin.py:437
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: підключити. Буде запитано ім'я та пароль."
 
-#: plugin.py:428
+#: plugin.py:439
 msgid ""
 "OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
 "the other cards."
@@ -1240,11 +1251,11 @@ msgstr ""
 "OK: підключити. СИНЯ: інші сервери, сайти, логін, перейменувати, видалити. "
 "CH+ / CH-: інші картки."
 
-#: plugin.py:450
+#: plugin.py:461
 msgid "Install it now from the image feed?"
 msgstr "Встановити зараз із фіда образу?"
 
-#: plugin.py:457
+#: plugin.py:468
 msgid ""
 "This box has a VPN server, used to enter it from outside. With all the traffic in this VPN, who is outside may not get in any more.\n"
 "Connect anyway?"
@@ -1252,124 +1263,124 @@ msgstr ""
 "На цьому ресивері є VPN-сервер для входу ззовні. Якщо весь трафік піде через цей VPN, увійти ззовні може не вдатися.\n"
 "Усе одно під'єднати?"
 
-#: plugin.py:474
+#: plugin.py:485
 msgid "Use it only to enter this box from outside: both stay on"
 msgstr ""
 "Використовувати його лише для входу ззовні: обидва лишаються ввімкненими"
 
-#: plugin.py:476
+#: plugin.py:487
 msgid "Stop it and remove it from the startup"
 msgstr "Зупинити його й прибрати з автозапуску"
 
-#: plugin.py:486
+#: plugin.py:497
 #, python-format
 msgid "Another VPN takes all the traffic of this box: %s"
 msgstr "Інший VPN забирає весь трафік ресивера: %s"
 
-#: plugin.py:487
+#: plugin.py:498
 msgid "Do nothing"
 msgstr "Нічого не робити"
 
-#: plugin.py:493
+#: plugin.py:504
 #, python-format
 msgid "%s is off. To use it again give its file the old name: now it is %s"
 msgstr ""
 "%s вимкнено. Щоб знову ним користуватися, поверніть файлу стару назву: зараз"
 " це %s"
 
-#: plugin.py:516
+#: plugin.py:527
 msgid "Installing OpenVPN"
 msgstr "Встановлення OpenVPN"
 
-#: plugin.py:524
+#: plugin.py:535
 msgid "Choose another server"
 msgstr "Вибрати інший сервер"
 
-#: plugin.py:526
+#: plugin.py:537
 msgid "Disconnect and open the internet again"
 msgstr "Від'єднати й знову відкрити інтернет"
 
-#: plugin.py:528
+#: plugin.py:539
 msgid "End the pause and leave the VPN off"
 msgstr "Закінчити паузу й залишити VPN вимкненим"
 
-#: plugin.py:530 plugin.py:553
+#: plugin.py:541 plugin.py:564
 msgid "Pause the VPN"
 msgstr "Призупинити VPN"
 
-#: plugin.py:532
+#: plugin.py:543
 msgid "Connect the fastest VPN"
 msgstr "Під'єднати найшвидший VPN"
 
-#: plugin.py:533
+#: plugin.py:544
 msgid "Remove from the favourites"
 msgstr "Прибрати з обраних"
 
-#: plugin.py:533
+#: plugin.py:544
 msgid "Add to the favourites"
 msgstr "Додати до обраних"
 
-#: plugin.py:534
+#: plugin.py:545
 msgid "Sites that use this VPN"
 msgstr "Сайти для цієї VPN"
 
-#: plugin.py:534
+#: plugin.py:545
 msgid "Channels that turn on this VPN"
 msgstr "Канали, що вмикають цю VPN"
 
-#: plugin.py:537
+#: plugin.py:548
 msgid "Username and password"
 msgstr "Ім'я користувача та пароль"
 
-#: plugin.py:538
+#: plugin.py:549
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: plugin.py:538
+#: plugin.py:549
 msgid "Delete"
 msgstr "Видалити"
 
-#: plugin.py:538 plugin.py:828 plugin.py:1335
+#: plugin.py:549 plugin.py:839 plugin.py:1352
 msgid "Logs and report"
 msgstr "Журнали та звіт"
 
-#: plugin.py:553
+#: plugin.py:564
 #, python-format
 msgid "%d minutes"
 msgstr "%d хв"
 
-#: plugin.py:572
+#: plugin.py:583
 msgid "Disconnect this VPN first."
 msgstr "Спершу відключіть цю VPN."
 
-#: plugin.py:574
+#: plugin.py:585
 msgid "New name"
 msgstr "Нове ім'я"
 
-#: plugin.py:576
+#: plugin.py:587
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "Видалити %s разом із сертифікатами та логіном?"
 
-#: plugin.py:686
+#: plugin.py:697
 msgid "servers"
 msgstr "сервери"
 
-#: plugin.py:724
+#: plugin.py:735
 #, python-format
 msgid "servers: %d"
 msgstr "сервери: %d"
 
-#: plugin.py:726
+#: plugin.py:737
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "Виберіть країну. Нова VPN використає логін або ключ від %s."
 
-#: plugin.py:736
+#: plugin.py:747
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: створює VPN з цим сервером. Найшвидший угорі."
 
-#: plugin.py:737 plugin.py:889
+#: plugin.py:748 plugin.py:900
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -1377,74 +1388,74 @@ msgstr ""
 "З увімкненою VPN інші сервери вимірюються через тунель: для реальних значень"
 " відключіть її."
 
-#: plugin.py:742
+#: plugin.py:753
 msgid "All the servers"
 msgstr "Усі сервери"
 
-#: plugin.py:742
+#: plugin.py:753
 msgid "Only the free ones"
 msgstr "Лише безкоштовні"
 
-#: plugin.py:744
+#: plugin.py:755
 msgid "No server found."
 msgstr "Серверів не знайдено."
 
-#: plugin.py:801
+#: plugin.py:812
 msgid "Open"
 msgstr "Відкрити"
 
-#: plugin.py:815 tests.py:92 tests.py:175 tests.py:234
+#: plugin.py:826 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "Без VPN"
 
-#: plugin.py:815 tests.py:92 tests.py:179 tests.py:235
+#: plugin.py:826 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "З VPN"
 
-#: plugin.py:819 tests.py:423
+#: plugin.py:830 tests.py:423
 msgid "Connection details"
 msgstr "Відомості про з'єднання"
 
-#: plugin.py:819 tests.py:475
+#: plugin.py:830 tests.py:475
 msgid "TUNNEL"
 msgstr "ТУНЕЛЬ"
 
-#: plugin.py:822 tests.py:423 tests.py:533
+#: plugin.py:833 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "Тест приватності"
 
-#: plugin.py:825 plugin.py:869
+#: plugin.py:836 plugin.py:880
 msgid "Ping of the servers"
 msgstr "Пінг серверів"
 
-#: plugin.py:829 plugin.py:1154
+#: plugin.py:840 plugin.py:1168
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
 msgstr ""
 "Показує журнали. СИНЯ готує звіт без адрес та імен для публікації на форумі."
 
-#: plugin.py:869 tests.py:533
+#: plugin.py:880 tests.py:533
 msgid "Repeat"
 msgstr "Повторити"
 
-#: plugin.py:888
+#: plugin.py:899
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "Найшвидший сервер угорі. OK: перейти до цієї VPN."
 
-#: plugin.py:920
+#: plugin.py:931
 msgid "Mark all"
 msgstr "Позначити всі"
 
-#: plugin.py:920 plugin.py:1046
+#: plugin.py:931 plugin.py:1057
 msgid "Choose folder"
 msgstr "Вибрати папку"
 
-#: plugin.py:923
+#: plugin.py:934
 msgid "HOW TO DO IT"
 msgstr "ЯК ЦЕ ЗРОБИТИ"
 
-#: plugin.py:925
+#: plugin.py:936
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -1452,28 +1463,28 @@ msgstr ""
 "1. Скопіюйте файли провайдера в /tmp або на USB: .ovpn із сертифікатами, "
 ".conf для WireGuard або zip."
 
-#: plugin.py:926
+#: plugin.py:937
 msgid "2. OK marks the ones you want."
 msgstr "2. OK позначає потрібні."
 
-#: plugin.py:926
+#: plugin.py:937
 msgid "3. GREEN imports them."
 msgstr "3. ЗЕЛЕНА імпортує їх."
 
-#: plugin.py:928
+#: plugin.py:939
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr "Потім оригінали можна видалити: копія залишається в ресивері."
 
-#: plugin.py:941
+#: plugin.py:952
 msgid "Searching..."
 msgstr "Пошук..."
 
-#: plugin.py:955
+#: plugin.py:966
 #, python-format
 msgid "Configurations found: %d"
 msgstr "Знайдено конфігурацій: %d"
 
-#: plugin.py:956
+#: plugin.py:967
 msgid ""
 "Nothing found. Send the files from the phone with OK, or BLUE: choose their "
 "folder."
@@ -1481,76 +1492,76 @@ msgstr ""
 "Нічого не знайдено. Надішліть файли з телефону через OK або СИНЯ: вибір "
 "теки."
 
-#: plugin.py:961
+#: plugin.py:972
 msgid "Without USB and FTP: send the files and paste username and password"
 msgstr "Без USB і FTP: надішліть файли, вставте логін і пароль"
 
-#: plugin.py:968
+#: plugin.py:979
 msgid "already present"
 msgstr "вже є"
 
-#: plugin.py:1021
+#: plugin.py:1032
 #, python-format
 msgid "Imported: %d"
 msgstr "Імпортовано: %d"
 
-#: plugin.py:1030
+#: plugin.py:1041
 msgid "This VPN needs username and password. Type them now?"
 msgstr "Ця VPN потребує імені користувача та пароля. Ввести зараз?"
 
-#: plugin.py:1046
+#: plugin.py:1057
 msgid "Search here"
 msgstr "Шукати тут"
 
-#: plugin.py:1091
+#: plugin.py:1102
 msgid "Change"
 msgstr "Змінити"
 
-#: plugin.py:1103 plugin.py:1188
+#: plugin.py:1114 plugin.py:1202
 msgid "Yes"
 msgstr "Так"
 
-#: plugin.py:1103 plugin.py:1188
+#: plugin.py:1114 plugin.py:1202
 msgid "No"
 msgstr "Ні"
 
-#: plugin.py:1104
+#: plugin.py:1115
 msgid "From the VPN"
 msgstr "Від VPN"
 
-#: plugin.py:1104
+#: plugin.py:1115
 msgid "Custom"
 msgstr "Власні"
 
-#: plugin.py:1104
+#: plugin.py:1115
 msgid "Do not change"
 msgstr "Не змінювати"
 
-#: plugin.py:1105
+#: plugin.py:1116
 msgid "CONNECTION"
 msgstr "З'ЄДНАННЯ"
 
-#: plugin.py:1106
+#: plugin.py:1117
 msgid "Connect at startup"
 msgstr "Підключати під час запуску"
 
-#: plugin.py:1108
+#: plugin.py:1119
 msgid "DNS servers"
 msgstr "DNS-сервери"
 
-#: plugin.py:1114 tests.py:471 tests.py:486
+#: plugin.py:1125 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "Ім'я"
 
-#: plugin.py:1115
+#: plugin.py:1126
 msgid "Restart the streaming"
 msgstr "Перезапускати стримінг"
 
-#: plugin.py:1118
+#: plugin.py:1129
 msgid "Stop the internet if the VPN drops"
 msgstr "Зупинити інтернет, якщо VPN обірветься"
 
-#: plugin.py:1119
+#: plugin.py:1130
 msgid ""
 "Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n"
 "\n"
@@ -1560,15 +1571,19 @@ msgstr ""
 "\n"
 "З варіантом \"Лише ці сайти\" це не потрібно: ці сайти й так зупиняються самі."
 
-#: plugin.py:1122
+#: plugin.py:1133
+msgid "IPv6 in the VPN"
+msgstr "IPv6 у VPN"
+
+#: plugin.py:1136
 msgid "Turn off the VPN in standby"
 msgstr "Вимикати VPN у режимі очікування"
 
-#: plugin.py:1123
+#: plugin.py:1137
 msgid "Reserve server"
 msgstr "Запасний сервер"
 
-#: plugin.py:1124
+#: plugin.py:1138
 msgid ""
 "Reserve server: if the VPN drops and does not come back within a minute, "
 "another server of the same country is connected. During the change, for a "
@@ -1578,19 +1593,19 @@ msgstr ""
 "підключається інший сервер тієї самої країни. Під час зміни трафік кілька "
 "секунд іде через звичайну лінію."
 
-#: plugin.py:1126
+#: plugin.py:1140
 msgid "Notices on screen"
 msgstr "Сповіщення на екрані"
 
-#: plugin.py:1129
+#: plugin.py:1143
 msgid "OTHER"
 msgstr "ІНШЕ"
 
-#: plugin.py:1130
+#: plugin.py:1144
 msgid "Look for new versions"
 msgstr "Шукати нові версії"
 
-#: plugin.py:1131
+#: plugin.py:1145
 msgid ""
 "Look for new versions: once a day, when you open the plugin. If there is "
 "one, it asks before installing anything."
@@ -1598,11 +1613,11 @@ msgstr ""
 "Шукати нові версії: раз на день, коли відкриваєте плагін. Якщо вона є, перед"
 " установленням буде запитання."
 
-#: plugin.py:1132
+#: plugin.py:1146
 msgid "Larger text"
 msgstr "Більший текст"
 
-#: plugin.py:1132
+#: plugin.py:1146
 msgid ""
 "Larger text: the small writings are easier to read from far away. Long names"
 " may be cut."
@@ -1610,23 +1625,23 @@ msgstr ""
 "Більший текст: дрібні написи легше читати здалеку. Довгі назви можуть "
 "обрізатися."
 
-#: plugin.py:1134
+#: plugin.py:1148
 msgid "Order of the list"
 msgstr "Порядок списку"
 
-#: plugin.py:1135
+#: plugin.py:1149
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr "Порядок списку: за ім'ям або за пінгом, найшвидший сервер першим."
 
-#: plugin.py:1136
+#: plugin.py:1150
 msgid "Show public address"
 msgstr "Показувати зовнішню адресу"
 
-#: plugin.py:1139
+#: plugin.py:1153
 msgid "Show in the extensions menu"
 msgstr "Показувати в меню розширень"
 
-#: plugin.py:1140
+#: plugin.py:1154
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -1634,15 +1649,15 @@ msgstr ""
 "Відкриває OpenVpnManager з меню розширень (довге натискання СИНЬОЇ на "
 "багатьох ресиверах). Перезапустіть GUI для застосування."
 
-#: plugin.py:1141
+#: plugin.py:1155
 msgid "BACKUP"
 msgstr "РЕЗЕРВНА КОПІЯ"
 
-#: plugin.py:1142
+#: plugin.py:1156
 msgid "Save everything on USB"
 msgstr "Зберегти все на USB"
 
-#: plugin.py:1143
+#: plugin.py:1157
 msgid ""
 "Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n"
 "\n"
@@ -1652,11 +1667,11 @@ msgstr ""
 "\n"
 "Файл містить ваші паролі та ключі: зберігайте його в себе й ніколи не публікуйте."
 
-#: plugin.py:1145 plugin.py:1295
+#: plugin.py:1159 plugin.py:1311
 msgid "Put a backup back"
 msgstr "Повернути копію"
 
-#: plugin.py:1146
+#: plugin.py:1160
 msgid ""
 "Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are "
 "replaced, the others stay."
@@ -1664,63 +1679,63 @@ msgstr ""
 "Шукає копію на USB, диску і в /tmp. VPN з такою самою назвою замінюються, "
 "решта лишаються."
 
-#: plugin.py:1148 plugin.py:1335 plugin.py:1346
+#: plugin.py:1162 plugin.py:1352 plugin.py:1363
 msgid "Debug log"
 msgstr "Журнал налагодження"
 
-#: plugin.py:1151
+#: plugin.py:1165
 msgid "Log folder"
 msgstr "Папка журналів"
 
-#: plugin.py:1153
+#: plugin.py:1167
 msgid "View logs"
 msgstr "Показати журнали"
 
-#: plugin.py:1155 plugin.py:1156 plugin.py:1410
+#: plugin.py:1169 plugin.py:1170 plugin.py:1428
 msgid "Information and updates"
 msgstr "Інформація та оновлення"
 
-#: plugin.py:1187
+#: plugin.py:1201
 msgid "HOURS"
 msgstr "ГОДИНИ"
 
-#: plugin.py:1190
+#: plugin.py:1204
 msgid "Every day"
 msgstr "Щодня"
 
-#: plugin.py:1190
+#: plugin.py:1204
 msgid "Monday to Friday"
 msgstr "З понеділка до п'ятниці"
 
-#: plugin.py:1190
+#: plugin.py:1204
 msgid "Saturday and Sunday"
 msgstr "Субота й неділя"
 
-#: plugin.py:1191 plugin.py:1207
+#: plugin.py:1205 plugin.py:1221
 msgid "the last one used"
 msgstr "останній використаний"
 
-#: plugin.py:1192 plugin.py:1216
+#: plugin.py:1206 plugin.py:1230
 msgid "Turns on at"
 msgstr "Вмикається о"
 
-#: plugin.py:1193 plugin.py:1216
+#: plugin.py:1207 plugin.py:1230
 msgid "Turns off at"
 msgstr "Вимикається о"
 
-#: plugin.py:1194
+#: plugin.py:1208
 msgid "Days"
 msgstr "Дні"
 
-#: plugin.py:1248 plugin.py:1250
+#: plugin.py:1264 plugin.py:1266
 msgid "Use this folder"
 msgstr "Використати цю папку"
 
-#: plugin.py:1272 plugin.py:1313
+#: plugin.py:1288 plugin.py:1330
 msgid "This folder is read-only: choose another one."
 msgstr "Ця папка лише для читання: виберіть іншу."
 
-#: plugin.py:1274
+#: plugin.py:1290
 #, python-format
 msgid ""
 "Backup saved in %s\n"
@@ -1729,41 +1744,41 @@ msgstr ""
 "Копію збережено в %s\n"
 "Вона містить ваші паролі та ключі: зберігайте її в себе."
 
-#: plugin.py:1293
+#: plugin.py:1309
 msgid "No backup found on USB, hard disk or /tmp."
 msgstr "На USB, диску та в /tmp копію не знайдено."
 
-#: plugin.py:1307
+#: plugin.py:1324
 #, python-format
 msgid "VPNs put back: %d"
 msgstr "Повернуто VPN: %d"
 
-#: plugin.py:1325 sites.py:160
+#: plugin.py:1342 sites.py:160
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "Неприпустима адреса: %s"
 
-#: plugin.py:1335 sites.py:215 tests.py:423
+#: plugin.py:1352 sites.py:215 tests.py:423
 msgid "Refresh"
 msgstr "Оновити"
 
-#: plugin.py:1335
+#: plugin.py:1352
 msgid "Prepare report"
 msgstr "Створити звіт"
 
-#: plugin.py:1346
+#: plugin.py:1363
 msgid "Connection log"
 msgstr "Журнал з'єднання"
 
-#: plugin.py:1353
+#: plugin.py:1370
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "Журнал порожній. Увімкніть журнал налагодження в налаштуваннях."
 
-#: plugin.py:1354
+#: plugin.py:1371
 msgid "The log is empty: connect a VPN first."
 msgstr "Журнал порожній: спершу підключіть VPN."
 
-#: plugin.py:1390
+#: plugin.py:1408
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -1772,65 +1787,65 @@ msgstr ""
 "Звіт збережено в %s\n"
 "Адреси, імена та логіни приховано, але прочитайте його перед публікацією."
 
-#: plugin.py:1410
+#: plugin.py:1428
 msgid "Check for updates"
 msgstr "Перевірити оновлення"
 
-#: plugin.py:1415
+#: plugin.py:1433
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "Незалежний плагін, не пов'язаний з OpenVPN Inc."
 
-#: plugin.py:1416
+#: plugin.py:1434
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "Подобається плагін? Пригостіть мене кавою!"
 
-#: plugin.py:1418
+#: plugin.py:1436
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "ЗЕЛЕНА: шукає нову версію на GitHub."
 
-#: plugin.py:1433
+#: plugin.py:1451
 msgid "Install"
 msgstr "Встановити"
 
-#: plugin.py:1434
+#: plugin.py:1452
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "Доступна версія %s. ЖОВТА встановить її."
 
-#: plugin.py:1435
+#: plugin.py:1453
 msgid "You have the latest version."
 msgstr "У вас найновіша версія."
 
-#: plugin.py:1438
+#: plugin.py:1456
 #, python-format
 msgid "Update not possible: %s"
 msgstr "Оновлення не вдалося: %s"
 
-#: plugin.py:1450
+#: plugin.py:1468
 msgid "Update installed. Restart the GUI now?"
 msgstr "Оновлення встановлено. Перезапустити GUI зараз?"
 
-#: plugin.py:1644
+#: plugin.py:1670
 msgid ""
 "You turned it off by hand: it starts again when you come back to the "
 "channel."
 msgstr ""
 "Ви вимкнули її вручну: вона ввімкнеться знову, коли ви повернетеся на канал."
 
-#: plugin.py:1670
+#: plugin.py:1696
 msgid "This VPN is no longer here."
 msgstr "Цієї VPN більше немає."
 
-#: plugin.py:1671
+#: plugin.py:1697
 msgid "Username and password are missing: connect it once by hand."
 msgstr "Немає імені та пароля: підключіть її один раз вручну."
 
-#: plugin.py:1740
+#: plugin.py:1766
 #, python-format
 msgid "The VPN %s did not come back: now %s is used."
 msgstr "VPN %s не повернулася: тепер використовується %s."
 
-#: plugin.py:1806
+#: plugin.py:1832
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the sites of its list are stopped until it comes"
@@ -1838,23 +1853,31 @@ msgid ""
 msgstr ""
 "VPN %s перервано: сайти з її списку зупинено, доки вона не повернеться."
 
-#: plugin.py:1808
+#: plugin.py:1834
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the internet is stopped until it comes back."
 msgstr "VPN %s перервався: інтернет зупинено, доки він не повернеться."
 
-#: plugin.py:1809
+#: plugin.py:1835
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "VPN %s перервано: трафік може йти без захисту."
 
-#: plugin.py:1812
+#: plugin.py:1838
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "VPN %s знову підключена."
 
-#: plugin.py:1868
+#: plugin.py:1887
+msgid ""
+"The box was restarted twice soon after a connection. To be safe, this time "
+"the VPN does not connect by itself: open the plugin and press OK on a VPN."
+msgstr ""
+"Приймач двічі перезавантажився невдовзі після підключення. Для безпеки цього"
+" разу VPN не підключається сам: відкрийте плагін і натисніть OK на VPN."
+
+#: plugin.py:1909
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN і WireGuard — це просто"
 

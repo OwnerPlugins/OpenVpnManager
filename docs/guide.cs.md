@@ -174,6 +174,8 @@ Neplatný certifikát: zkontrolujte datum a čas přijímače a stáhněte soubo
 
 IPv6: s WireGuard jde do VPN, když má konfigurace adresu IPv6 a veškerý provoz používá VPN. Server jen s adresou IPv6 potřebuje IPv6 i na tvé lince.
 
+IPv6 ve VPN: jen pro WireGuard. Při "Ne" VPN používá IPv6 jen tehdy, když ho má vaše linka, takže nic neodchází bez ochrany. Zvolte "Ano", chcete-li ho mít i tehdy, když ho linka nemá. Platí od příštího připojení.
+
 Připojeno, ale pomalé: vyberte bližší server. Šifrování je pro starší přijímače náročné.
 
 Kanály nebo karty s VPN nefungují: poskytovatel služby může adresy VPN blokovat. Odpojte VPN a zkuste to znovu.

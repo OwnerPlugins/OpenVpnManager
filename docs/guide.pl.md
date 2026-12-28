@@ -174,6 +174,8 @@ Nieprawidłowy certyfikat: sprawdź datę i godzinę dekodera, a potem pobierz p
 
 IPv6: z WireGuard idzie przez VPN, gdy konfiguracja ma adres IPv6 i cały ruch używa VPN. Serwer tylko z adresem IPv6 wymaga IPv6 także na Twoim łączu.
 
+IPv6 w VPN: tylko dla WireGuard. Przy "Nie" VPN używa IPv6 tylko wtedy, gdy ma go twoje łącze, więc nic nie wychodzi bez ochrony. Wybierz "Tak", aby mieć go także wtedy, gdy łącze go nie ma. Działa od następnego połączenia.
+
 Połączono, ale wolno: wybierz bliższy serwer. Szyfrowanie mocno obciąża starsze dekodery.
 
 Kanały lub karty nie działają z VPN: dostawca usługi może blokować adresy VPN. Rozłącz i spróbuj ponownie.

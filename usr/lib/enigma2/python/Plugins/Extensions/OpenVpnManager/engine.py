@@ -590,22 +590,74 @@ def stop_others():
 
 def restore_dns():
     """Same as dns.sh down: also used when OpenVPN was killed or the box lost power."""
-    backup = RESOLV + ".openvpnmanager"
-    if os.path.isfile(backup):
-        if read_text(RESOLV).startswith("# OpenVpnManager"):
-            with open(RESOLV, "w") as f:
-                f.write(read_text(backup))
-        os.remove(backup)
+    text, saved = read_text(RESOLV), read_text(BACKUP)
+    if text.startswith(MARK) or left_by_us(text):
+        if not dns_of(saved):  # after a power cut the copy may be empty or missing: better the router than nothing
+            gateway = wireguard.default_route()[0]
+            saved = "nameserver %s\n" % gateway if gateway else ""
+        if saved:
+            write_safe(RESOLV, saved)
+    for path in (BACKUP, _run(WRITTEN)):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+BACKUP, MARK, WRITTEN = RESOLV + ".openvpnmanager", "# OpenVpnManager", "resolv.ours"
+
+
+def dns_of(text):
+    return re.findall(r"^\s*nameserver\s+(\S+)", text, re.M)
+
+
+def left_by_us(text):
+    """Without our mark, but with the DNS servers of the VPN: the network settings of the image were saved while it was on."""
+    return bool(dns_of(text)) and dns_of(text) == dns_of(read_text(_run(WRITTEN)))
+
+
+def write_safe(path, text):
+    """On the disk for real: a power cut must not leave an empty file. The file is not replaced, it may be a link."""
+    with open(path, "w") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
 
 
 def write_dns(servers):
     """Same as dns.sh up, for WireGuard."""
     restore_dns()
-    old = read_text(RESOLV)
-    with open(RESOLV + ".openvpnmanager", "w") as f:
-        f.write(old)
-    with open(RESOLV, "w") as f:
-        f.write("# OpenVpnManager\n" + "".join("nameserver %s\n" % s for s in servers))
+    write_safe(BACKUP, read_text(RESOLV))
+    text = MARK + "\noptions timeout:2 attempts:2\n" + "".join("nameserver %s\n" % s for s in servers)
+    write_private(_run(WRITTEN), text)
+    write_safe(RESOLV, text)
+
+
+def guard_dns():
+    """The router or the network settings of the image write their DNS servers again while the VPN is on: ours come back, and
+    theirs are kept for later. With a list of sites the service does the same."""
+    ours = read_text(_run(WRITTEN))
+    if not ours or active().get("split") or not _LOCK.acquire(False):  # busy: next time
+        return
+    try:
+        text = read_text(RESOLV)
+        if running() and not text.startswith(MARK):
+            if dns_of(text) and not left_by_us(text):
+                write_safe(BACKUP, text)
+            write_safe(RESOLV, ours)
+            log("dns: written again by the box, the one of the VPN is back")
+    finally:
+        _LOCK.release()
+
+
+def trim_log(limit=2 * 1024 * 1024):
+    """The log is in memory: a VPN that tries again for days must not fill it. The beginning is kept: it tells the encryption used."""
+    path = _run("openvpn.log")
+    try:
+        if os.path.getsize(path) > limit:
+            os.truncate(path, 200000)
+    except OSError:
+        pass
 
 
 def valid_ip(text):
@@ -614,6 +666,7 @@ def valid_ip(text):
 
 
 _LOCK = threading.RLock()
+CLOSING = threading.Event()
 
 
 def one_at_a_time(fn):
@@ -633,6 +686,7 @@ def connect(name, dns="vpn", servers=(), automatic=False):
     if not b and not profile.wireguard:
         raise VpnError("no_openvpn")
     others.check(profile)
+    unfinished()
     # with the block on, nothing goes out also while one VPN takes the place of another
     disconnect(manual=False, keep_block=True)
     private_dir(RUN_DIR)
@@ -675,10 +729,15 @@ def _connect(profile, b, dns, servers, addresses):
     write_private(_run("dns.conf"), " ".join(s for s in servers if valid_ip(s)) if dns == "custom" else "")
     write_private(_run("openvpn.log"), "")
     cmd = [b, "--cd", profile.dir, "--config", _run("active.ovpn"), "--daemon", "openvpnmanager",
-           "--writepid", _run("openvpn.pid"), "--log", _run("openvpn.log"), "--verb", "4" if debug_state["on"] else "3"]
+           "--writepid", _run("openvpn.pid"), "--log-append", _run("openvpn.log"), "--verb", "4" if debug_state["on"] else "3"]
     if mode == "only":
         for option in ("redirect-gateway", "redirect-private", "route 0.0.0.0", "route 128.0.0.0", "route-ipv6"):
             cmd += ["--pull-filter", "ignore", option]
+    if mode != "only" and not wireguard.IPV6[0] and not wireguard.default_route6()[0]:
+        # some servers send the IPv6 routes without an address: without IPv6 at home, programs would only wait for nothing.
+        # With IPv6 at home they stay: they keep it from going out unprotected
+        for net in ("2000::/3", "::/0", "::/1", "8000::/1"):
+            cmd += ["--pull-filter", "ignore", "route-ipv6 " + net]
     if dns != "keep" or mode != "all":
         hook = os.path.join(PLUGIN_DIR, "dns.sh")
         cmd += ["--script-security", "2", "--up", "/bin/sh " + hook, "--down", "/bin/sh " + hook]
@@ -799,6 +858,7 @@ class Monitor(object):
             self.key = key
         try:
             with open(_run("openvpn.log"), "rb") as f:
+                self.pos = min(self.pos, f.seek(0, 2))  # see trim_log
                 f.seek(self.pos)
                 data = f.read()
             self.pos += len(data)
@@ -861,6 +921,44 @@ def keep_others():
         others.keep(carries_all())
 
 
+# ---------------------------------------------------------------- a box that does not start any more
+STARTS = "/etc/enigma2/openvpnmanager/starts"  # how many times in a row the box went down soon after a connection
+_THIS = {"since": 0}
+
+
+def unfinished():
+    """Written before a connection, removed when the box has worked with it for some minutes."""
+    if not _THIS["since"]:
+        _THIS["since"] = time.monotonic()
+        n = read_text(STARTS, 10).strip()
+        try:
+            private_dir(os.path.dirname(STARTS))
+            write_private(STARTS, str(int(n) + 1 if n.isdigit() else 1))
+        except OSError:
+            pass
+
+
+def finished(now=False):
+    if _THIS["since"] and (now or time.monotonic() - _THIS["since"] > 180):
+        _THIS["since"] = 0 if now else float("inf")
+        try:
+            os.remove(STARTS)
+        except OSError:
+            pass
+
+
+def is_safe_start():
+    """True after two starts that went wrong: this time nothing connects by itself."""
+    n = read_text(STARTS, 10).strip()
+    if not n.isdigit() or int(n) < 2:
+        return False
+    try:
+        os.remove(STARTS)
+    except OSError:
+        pass
+    return True
+
+
 def autostart(name, dns, servers):
     """At the start of the GUI: tidy up after a power cut, then connect."""
     if running():
@@ -879,7 +977,8 @@ def autostart(name, dns, servers):
             # OpenVPN waits for the network by itself, WireGuard does not
             if not p.wireguard or e.code not in ("network", "resolve", "wgengine", "busy"):
                 raise
-            time.sleep(5)
+            if CLOSING.wait(5):  # the GUI is closing: it would wait for this thread
+                break
         if os.path.exists(_run("manual_off")) or running():
             break
     return False

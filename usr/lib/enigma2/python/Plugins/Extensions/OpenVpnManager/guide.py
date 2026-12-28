@@ -154,6 +154,8 @@ def pages():
               "provider."),
             _("IPv6: with WireGuard it goes into the VPN when your configuration has an IPv6 address and all the traffic uses the VPN. A server "
               "with only an IPv6 address needs IPv6 on your line too."),
+            _("IPv6 in the VPN: only for WireGuard. With \"No\" the VPN uses IPv6 only if your line has it, so nothing goes out "
+              "unprotected. Choose \"Yes\" to have it also when your line does not. It applies from the next connection."),
             _("Connected but slow: choose a closer server. Encryption is heavy for older boxes."),
             _("Channels or cards do not work with the VPN on: the provider of the service may block VPN addresses. "
               "Disconnect and try again."),

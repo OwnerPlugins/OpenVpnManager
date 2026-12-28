@@ -90,7 +90,9 @@ def start(server):
     engine.write_private(_file(), "")
     allow([server])
     for half in ("0.0.0.0/1", "128.0.0.0/1"):
-        _add((), half, "dev", "lo", "metric", METRIC)
+        # "unreachable" answers at once; into "lo" the programs would wait, and the television with them
+        if not _add((), "unreachable", half, "metric", METRIC):
+            _add((), half, "dev", "lo", "metric", METRIC)
     for half in ("::/1", "8000::/1"):  # the ones of the tunnel, when it carries IPv6, have a better metric
         if not _add(("-6",), "unreachable", half, "metric", "4096"):
             _add(("-6",), half, "dev", "lo", "metric", "4096")

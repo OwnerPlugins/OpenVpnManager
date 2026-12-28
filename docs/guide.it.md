@@ -174,6 +174,8 @@ Certificato non valido: controlla data e ora del decoder, poi scarica di nuovo i
 
 IPv6: con WireGuard passa nella VPN quando la configurazione ha un indirizzo IPv6 e tutto il traffico usa la VPN. Un server con solo un indirizzo IPv6 richiede IPv6 anche sulla tua linea.
 
+IPv6 nella VPN: solo per WireGuard. Con "No" la VPN usa IPv6 solo se la tua linea lo ha, così niente esce senza protezione. Scegli "Sì" per averlo anche quando la tua linea non lo ha. Vale dal prossimo collegamento.
+
 Collegato ma lento: scegli un server più vicino. La cifratura è pesante per i decoder più vecchi.
 
 Canali o card non funzionano con la VPN attiva: il fornitore del servizio può bloccare gli indirizzi VPN. Scollega e riprova.

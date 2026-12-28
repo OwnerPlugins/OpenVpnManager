@@ -10,14 +10,21 @@ BACKUP="$RESOLV.openvpnmanager"
 CUSTOM="$(dirname "$config")/dns.conf"
 MARK="# OpenVpnManager"
 RUN="$(dirname "$config")"
+WRITTEN="$RUN/resolv.ours"
+
+names() { sed -n 's/^nameserver *//p' "$1" 2>/dev/null; }
+same() { [ -n "$(names "$WRITTEN")" ] && [ "$(names "$RESOLV")" = "$(names "$WRITTEN")" ]; }
 
 restore() {
-	[ -f "$BACKUP" ] || return 0
-	# if someone else rewrote the file (DHCP, network setup) that version wins
-	if grep -q "^$MARK" "$RESOLV" 2>/dev/null; then
-		cat "$BACKUP" > "$RESOLV"
+	# if someone else rewrote the file (DHCP, network setup) that version wins, unless it holds the servers of the VPN
+	if grep -q "^$MARK" "$RESOLV" 2>/dev/null || same; then
+		if grep -q "^nameserver" "$BACKUP" 2>/dev/null; then
+			cat "$BACKUP" > "$RESOLV"
+		elif [ -n "$route_net_gateway" ]; then
+			echo "nameserver $route_net_gateway" > "$RESOLV"
+		fi
 	fi
-	rm -f "$BACKUP"
+	rm -f "$BACKUP" "$WRITTEN"
 }
 
 case "$script_type" in
@@ -56,9 +63,12 @@ up)
 	cat "$RESOLV" > "$BACKUP" 2>/dev/null
 	{
 		echo "$MARK"
+		echo "options timeout:2 attempts:2"
 		[ -n "$search" ] && echo "search $search"
 		for s in $servers; do echo "nameserver $s"; done
-	} > "$RESOLV"
+	} > "$WRITTEN"
+	cat "$WRITTEN" > "$RESOLV"
+	sync
 	;;
 down)
 	# with a list of sites the service goes on during a reconnection: the sites must not use the normal line

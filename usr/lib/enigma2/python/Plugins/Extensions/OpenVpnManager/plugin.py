@@ -52,6 +52,8 @@ cfg.standby = ConfigYesNo(default=False)
 cfg.updates = ConfigYesNo(default=True)
 cfg.skipped = ConfigText(default="", fixed_size=False)  # version refused: not asked again
 cfg.block = ConfigYesNo(default=False)
+cfg.ipv6 = ConfigYesNo(default=False)
+wireguard.IPV6[0] = cfg.ipv6.value
 cfg.big = ConfigYesNo(default=False)
 cfg.clock = ConfigYesNo(default=False)
 cfg.clock_vpn = ConfigText(default="", fixed_size=False)  # empty: the last one used
@@ -70,6 +72,15 @@ def save(element, value):
     element.value = value
     element.save()
     configfile.save()
+
+
+def memory():
+    """For the report: free memory of the box, and what the VPN uses."""
+    found = dict(re.findall(r"(\w+):\s+(\d+) kB", engine.read_text("/proc/meminfo", 4000)))
+    pid = engine.active().get("pid") or engine.our_pid() or 0
+    used = re.search(r"VmRSS:\s+(\d+)", engine.read_text("/proc/%s/status" % pid, 4000))
+    return "total %d MB, free %d MB, VPN %s" % (int(found.get("MemTotal", 0)) // 1024, int(found.get(
+        "MemAvailable", found.get("MemFree", 0))) // 1024, "%d MB" % (int(used.group(1)) // 1024) if used else "-")
 
 
 def dns_servers():
@@ -1119,6 +1130,9 @@ class SettingsScreen(BaseScreen):
                  _("Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect "
                    "it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n\nWith \"Only these sites\" it is not "
                    "needed: those sites already stop by themselves.")),
+                ("ipv6", _("IPv6 in the VPN"), yes[cfg.ipv6.value],
+                 _("IPv6 in the VPN: only for WireGuard. With \"No\" the VPN uses IPv6 only if your line has it, so nothing goes out "
+                   "unprotected. Choose \"Yes\" to have it also when your line does not. It applies from the next connection.")),
                 ("standby", _("Turn off the VPN in standby"), yes[cfg.standby.value], standby_text()),
                 ("reserve", _("Reserve server"), yes[cfg.reserve.value],
                  _("Reserve server: if the VPN drops and does not come back within a minute, another server of the same country is "
@@ -1225,12 +1239,14 @@ class SettingsScreen(BaseScreen):
         if key and key.startswith("clock_"):
             return self.changeClock(key, step)
         step = step or 1
-        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "reserve", "block", "standby", "debug", "clock", "big", "updates"):
+        if key in ("autostart", "show_ip", "ext_menu", "notices", "restart_stream", "reserve", "block", "standby", "debug", "clock", "big", "updates", "ipv6"):
             element = getattr(cfg, key)
             save(element, not element.value)
             if key == "big":
                 ui.BIG[0] = cfg.big.value
                 return self.close(3)  # drawn again with the new size
+            if key == "ipv6":
+                wireguard.IPV6[0] = cfg.ipv6.value
             if key == "block" and WATCH:
                 WATCH[0].guardLine(engine.Monitor().poll())
             if key == "show_ip" and self.home:
@@ -1263,7 +1279,7 @@ class SettingsScreen(BaseScreen):
 
     # ------------------------------------------------------------ backup
     SAVED = ("last", "autostart", "dns", "dns1", "dns2", "show_ip", "ext_menu", "sort", "notices", "restart_stream", "reserve", "block",
-             "standby", "big", "updates", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
+             "standby", "ipv6", "big", "updates", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
 
     def saveBackup(self, path=None):
         if not path or not os.path.isdir(path) or self.busy:
@@ -1303,6 +1319,7 @@ class SettingsScreen(BaseScreen):
                 element.value = settings[k]
                 element.save()
         configfile.save()
+        wireguard.IPV6[0] = cfg.ipv6.value
         self.draw()
         self.message(_("VPNs put back: %d") % count)
 
@@ -1383,6 +1400,7 @@ class LogScreen(BaseScreen):
         info = ["OpenVpnManager %s %s" % (__version__, __build__), "Python %s" % sys.version.split()[0], netinfo.image(),
                 "OpenVPN %s" % (engine.version(),),
                 "WireGuard: tool %s, module %s" % (bool(wireguard.tool()), os.path.isdir("/sys/module/wireguard")), "tun: %s" % os.path.exists("/dev/net/tun"),
+                "kernel: %s" % " ".join(os.uname()[2::2]), "memory: %s" % memory(),
                 "DNS: %s, %s" % (cfg.dns.value, ", ".join(engine.nameservers())),
                 "routes: %s" % netinfo.routes(), "autostart: %s" % cfg.autostart.value]
         path = debug.report([("BOX", "\n".join(info)), ("CONFIGURATIONS", "\n".join(confs)),
@@ -1484,6 +1502,7 @@ class Watcher(object):
         self.slept, self.since = None, 0  # VPN turned off by the standby: see asleep
         self.auto, self.tried = {}, None  # VPN turned on by a channel; the last one tried
         self.why, self.errors, self.retry = "", 0, 0  # why the VPN of a channel is off; attempts gone wrong, time of the next one
+        self.safe = False  # after two bad starts nothing connects by itself: see engine.is_safe_start
         self.zap = Timer(self.channel)
         self.leaving = 0
         try:
@@ -1495,6 +1514,13 @@ class Watcher(object):
 
     def tick(self):
         try:
+            engine.finished()
+            engine.guard_dns()
+            engine.trim_log()
+            if self.safe:
+                if not engine.active().get("name"):
+                    return
+                self.safe = False  # connected by hand
             if self.paused() or self.asleep():
                 return
             self.hours()
@@ -1615,7 +1641,7 @@ class Watcher(object):
 
     def channel(self):
         rules = channels.load()
-        if (not rules and not self.auto) or self.working or speed_running():
+        if self.safe or (not rules and not self.auto) or self.working or speed_running():
             return
         ref = self.session.nav.getCurrentlyPlayingServiceReference()
         if not ref:
@@ -1853,6 +1879,14 @@ def sessionstart(reason, session=None, **kwargs):
     def go():
         for old in ("hd", "fhd", "wqhd"):  # images of version 1.x, no longer used
             shutil.rmtree(os.path.join(IMG, old), ignore_errors=True)
+        if not engine.running() and engine.is_safe_start():
+            debug.error("start", "the box went down twice soon after a connection: this time nothing connects by itself")
+            engine.restore_dns()
+            if WATCH:
+                WATCH[0].safe = True
+                WATCH[0].notice(_("The box was restarted twice soon after a connection. To be safe, this time the VPN does not connect "
+                                  "by itself: open the plugin and press OK on a VPN."))
+            return
         name = cfg.last.value if cfg.autostart.value else ""
         d = deferToThread(engine.autostart, name, cfg.dns.value, dns_servers())
         d.addErrback(notStarted, name)
@@ -1864,11 +1898,19 @@ def sessionstart(reason, session=None, **kwargs):
     _START[0].start(5000, True)
 
 
+def closing(reason, **kwargs):
+    """The GUI is closing in the normal way."""
+    if reason == 1:
+        engine.CLOSING.set()
+        engine.finished(True)
+
+
 def Plugins(**kwargs):
     desc = _("OpenVPN and WireGuard, made simple")
     out = [PluginDescriptor(name=PLUGIN_NAME, description=desc, icon="images/plugin.png",
                             where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main),
-           PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart)]
+           PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart),
+           PluginDescriptor(where=PluginDescriptor.WHERE_AUTOSTART, fnc=closing)]
     if cfg.ext_menu.value:
         out.append(PluginDescriptor(name=PLUGIN_NAME, description=desc,
                                     where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=main))

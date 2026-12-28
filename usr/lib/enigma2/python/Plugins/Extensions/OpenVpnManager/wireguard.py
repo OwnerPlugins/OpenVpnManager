@@ -15,6 +15,7 @@ import shutil
 import socket
 import struct
 import subprocess
+import threading
 import time
 
 from . import engine, split
@@ -168,6 +169,7 @@ def server_of(text):
 
 
 # ---------------------------------------------------------------- system
+IPV6 = [False]  # the user wants IPv6 in the VPN also when the line of the house does not have it
 LAST = [""]  # the last error of the ip command
 
 
@@ -287,6 +289,8 @@ def go_ipv6(conf):
     nets = [n for n in (ipaddress.ip_network(t, strict=False) for p in conf["peers"] for t in p["AllowedIPs"]) if n.version == 6]
     if not mine or not nets or not ipv6_works():
         return ""
+    if not IPV6[0] and not default_route6()[0]:
+        return ""  # without IPv6 at home there is nothing to protect, and sites would be tried with IPv6 first
     for a in mine:
         if not ip("-6", "addr", "add", str(a), "dev", IFACE):
             return ""
@@ -312,13 +316,12 @@ def machine():
 
 def program():
     """Path of wireguard-go, unpacked the first time; None if there is none for this processor."""
-    installed = shutil.which("wireguard-go", path="/usr/bin:/usr/sbin")
-    if installed:
-        return installed
+    # ours comes first: it uses little memory, the original has no limit and can fill a whole box
     packed = os.path.join(engine.PLUGIN_DIR, "bin", "wireguard-go.%s.gz" % machine())
     if not os.path.isfile(packed):
-        return None
-    target = engine._run("wireguard-go")
+        return shutil.which("wireguard-go", path="/usr/bin:/usr/sbin")
+    # the size is in the name: after an update the old one is not used again
+    target = engine._run("wireguard-go-%d" % os.path.getsize(packed))
     if not os.path.isfile(target):
         with gzip.open(packed, "rb") as src:
             engine.write_private(target, src.read())
@@ -338,6 +341,12 @@ def kernel_start():
     return ip("link", "add", IFACE, "type", "wireguard", quiet=True)
 
 
+def gently():
+    """Television and remote control come before the VPN."""
+    nice = shutil.which("nice", path="/usr/bin:/bin")
+    return [nice, "-n", "5"] if nice else []
+
+
 def go_start():
     """Starts wireguard-go; returns its pid."""
     path = program()
@@ -350,12 +359,17 @@ def go_start():
     os.makedirs(os.path.dirname(SOCKET), exist_ok=True)
     out = open(engine._run("wireguard-go.log"), "wb")
     try:
-        p = subprocess.Popen([path, "-f", IFACE], stdin=subprocess.DEVNULL, stdout=out, stderr=out, close_fds=True,
-                             start_new_session=True, env={"LOG_LEVEL": "error", "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"})
+        p = subprocess.Popen(gently() + [path, "-f", IFACE], stdin=subprocess.DEVNULL, stdout=out, stderr=out, close_fds=True,
+                             start_new_session=True, env={"LOG_LEVEL": "error", "GOMEMLIMIT": "64MiB", "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"})
     except OSError as e:
         raise engine.VpnError("wgengine", str(e))
     finally:
         out.close()
+    try:  # if the memory of the box runs out, the VPN is closed and not Enigma2
+        with open("/proc/%d/oom_score_adj" % p.pid, "w") as f:
+            f.write("1000")
+    except OSError:
+        pass
     end = time.time() + 10
     while time.time() < end and not (exists() and os.path.exists(SOCKET)):
         if p.poll() is not None:
@@ -571,6 +585,27 @@ def numbers(active):
 
 
 _SEEN = {}
+_NUMBERS = {"key": None, "value": (0, 0, 0), "thread": None, "begun": 0}
+
+
+def numbers_now(active):
+    """numbers() is asked in a thread: if WireGuard does not answer, the television must not wait for it.
+    Returns the last numbers known; None if there are none yet."""
+    key, thread = active.get("started", 0), _NUMBERS["thread"]
+    if thread is None or not thread.is_alive():
+        def ask():
+            try:
+                value = numbers(active)
+            except (OSError, ValueError):
+                value = (0, 0, 0)
+            _NUMBERS.update(key=key, value=value)
+        thread = threading.Thread(target=ask, daemon=True)
+        _NUMBERS.update(thread=thread, begun=time.monotonic())
+        thread.start()
+        thread.join(0.3)  # normally it takes a few milliseconds
+    if _NUMBERS["key"] == key:
+        return _NUMBERS["value"]
+    return None if time.monotonic() - _NUMBERS["begun"] < 10 else (0, 0, 0)
 
 
 def poll(active):
@@ -582,10 +617,11 @@ def poll(active):
         if "module" not in active and time.time() - started < 30:
             out.update(state="connecting", problem=None)  # up() is still working
         return out
-    try:
-        hand, out["rx"], out["tx"] = numbers(active)
-    except (OSError, ValueError):
-        hand = 0
+    found = numbers_now(active)
+    if found is None:
+        out.update(state="connecting", problem=None)
+        return out
+    hand, out["rx"], out["tx"] = found
     age = time.time() - hand
     if hand and _SEEN.get("key") != started:
         _SEEN.update(key=started, since=time.time())

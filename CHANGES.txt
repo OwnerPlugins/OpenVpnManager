@@ -1,3 +1,14 @@
+2.6 - Stability
+WireGuard: the program included in the plugin uses about 60 MB at most; before, under load, it could take more than 500 MB and block the box
+WireGuard: fixed errors on MIPS boxes
+Fixed: if WireGuard did not answer, the whole interface stopped for some seconds again and again
+Fixed: the DNS servers of the VPN were lost when the box wrote its own again, and sometimes those of the VPN stayed after it was off
+Fixed: the privacy test could take the address of the VPN for the one of your line
+IPv6 goes into the VPN only if your line has it; to have it always: Settings, "IPv6 in the VPN"
+Safe start: if the box restarts twice soon after a connection, the next time the VPN does not connect by itself
+"Stop the internet if the VPN drops": programs get an answer at once and do not wait
+The report for the forum tells the kernel and the memory, and hides the name of the server
+
 2.5 - IPv6 with WireGuard
 WireGuard: IPv6 goes into the VPN when the configuration has an IPv6 address and all the traffic uses the VPN
 WireGuard: servers with only an IPv6 address work too, if your line has IPv6

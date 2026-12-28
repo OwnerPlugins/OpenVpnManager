@@ -174,6 +174,8 @@ Certificaat ongeldig: controleer datum en tijd van de box en download de bestand
 
 IPv6: met WireGuard gaat het door de VPN als je configuratie een IPv6-adres heeft en al het verkeer de VPN gebruikt. Een server met alleen een IPv6-adres heeft ook IPv6 op je lijn nodig.
 
+IPv6 in de VPN: alleen voor WireGuard. Met "Nee" gebruikt de VPN IPv6 alleen als je lijn het heeft, zo gaat er niets onbeschermd naar buiten. Kies "Ja" om het ook te hebben als je lijn het niet heeft. Geldt vanaf de volgende verbinding.
+
 Verbonden maar traag: kies een server dichterbij. Versleuteling is zwaar voor oudere boxen.
 
 Zenders of kaarten werken niet met de VPN: de dienst blokkeert mogelijk VPN-adressen. Verbreek de VPN en probeer opnieuw.

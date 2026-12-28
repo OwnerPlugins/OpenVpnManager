@@ -174,6 +174,8 @@ Sertifika geçersiz: cihazın tarih ve saatini kontrol edin, sonra dosyaları sa
 
 IPv6: WireGuard ile, yapılandırmanızda IPv6 adresi varsa ve tüm trafik VPN kullanıyorsa VPN'den geçer. Yalnızca IPv6 adresi olan bir sunucu için hattınızda da IPv6 gerekir.
 
+VPN içinde IPv6: yalnızca WireGuard için. "Hayır" ile VPN, IPv6'yı yalnızca hattınızda varsa kullanır, böylece hiçbir şey korumasız çıkmaz. Hattınızda olmasa da kullanmak için "Evet" seçin. Sonraki bağlantıdan itibaren geçerlidir.
+
 Bağlı ama yavaş: daha yakın bir sunucu seçin. Şifreleme eski cihazlar için ağırdır.
 
 VPN açıkken kanallar veya kartlar çalışmıyor: hizmet sağlayıcı VPN adreslerini engelliyor olabilir. Bağlantıyı kesip yeniden deneyin.

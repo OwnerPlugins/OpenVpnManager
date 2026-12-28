@@ -174,6 +174,8 @@ Certificado inválido: verifique a data e a hora da box e descarregue de novo os
 
 IPv6: com WireGuard vai pela VPN quando a configuração tem um endereço IPv6 e todo o tráfego usa a VPN. Um servidor só com endereço IPv6 precisa de IPv6 também na sua linha.
 
+IPv6 na VPN: só para WireGuard. Com "Não" a VPN usa IPv6 apenas se a sua linha o tiver, assim nada sai sem proteção. Escolha "Sim" para o ter também quando a sua linha não o tem. Vale a partir da próxima ligação.
+
 Ligado mas lento: escolha um servidor mais próximo. A cifragem é pesada para boxes antigas.
 
 Canais ou cartões não funcionam com a VPN: o fornecedor do serviço pode bloquear endereços VPN. Desligue e tente de novo.

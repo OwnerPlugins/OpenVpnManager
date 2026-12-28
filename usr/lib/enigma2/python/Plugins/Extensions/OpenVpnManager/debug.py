@@ -87,6 +87,7 @@ def mask(text, words=()):
     text = re.sub(r"\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b", "<mac>", text)
     text = re.sub(r"\b(?:[0-9a-fA-F]{1,4}:){3,7}[0-9a-fA-F:]*", "<ipv6>", text)
     text = re.sub(r"(?m)(seen from )[^\n]*, ([A-Z]{2})$", r"\1\2", text)  # version 2.0 wrote the town too
+    text = re.sub(r"\[[^\]\s]+\](?= Peer Connection Initiated)", "[<hidden>]", text)
     return re.sub(r"CN ?= ?[^,\s]+", "CN=<hidden>", text)
 
 

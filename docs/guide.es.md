@@ -174,6 +174,8 @@ Certificado no válido: revisa la fecha y la hora del receptor y vuelve a descar
 
 IPv6: con WireGuard va por la VPN cuando tu configuración tiene una dirección IPv6 y todo el tráfico usa la VPN. Un servidor solo con dirección IPv6 necesita IPv6 también en tu línea.
 
+IPv6 en la VPN: solo para WireGuard. Con "No" la VPN usa IPv6 solo si tu línea lo tiene, así nada sale sin protección. Elige "Sí" para tenerlo también cuando tu línea no lo tiene. Vale desde la próxima conexión.
+
 Conectado pero lento: elige un servidor más cercano. El cifrado es pesado para receptores antiguos.
 
 Los canales o las tarjetas no funcionan con la VPN: el proveedor del servicio puede bloquear direcciones VPN. Desconecta y prueba de nuevo.
