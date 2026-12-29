@@ -1121,7 +1121,7 @@ msgstr "Hasło klucza prywatnego"
 
 #: plugin.py:219
 msgid "Exit"
-msgstr "Wyjście"
+msgstr "Wyjdź"
 
 #: plugin.py:219
 msgid "Edit"
