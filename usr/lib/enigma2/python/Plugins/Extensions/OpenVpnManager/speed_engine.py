@@ -359,9 +359,12 @@ def select_server(servers=None, stop=None, count=3):
     return None, results
 
 
+CLEARLY = 1.3  # 30% faster than the closest one
+
+
 def pick_server(stop=None):
-    """The fastest of the closest servers, one for each company (a company may be slow on all its servers
-    through a VPN).
+    """The closest server, unless one of another company is clearly faster (a company may be slow on all its servers
+    through a VPN). A small difference in such a short test means nothing.
     Returns (server, {label: PingResult})"""
     best, results = select_server(stop=stop)
     near = [s for s in SERVERS if s.get('type') == 'librespeed' and server_label(s) in results
@@ -370,14 +373,14 @@ def pick_server(stop=None):
     first = {}
     for s in near:
         first.setdefault(s['sponsor'], s)
-    top = 0.0
+    top = 0.0  # speed to beat
     for srv in sorted(first.values(), key=near.index)[:4]:
         if stop and stop():
             break
         # all the streams run after 1 s; the farther servers need a moment more to reach their speed
         r = measure_download(srv, duration=1.5, warmup=2.0, stop=stop)
         if r.ok and r.mbps > top:
-            best, top = srv, r.mbps
+            best, top = srv, r.mbps * (1.0 if top else CLEARLY)
     return best, results
 
 

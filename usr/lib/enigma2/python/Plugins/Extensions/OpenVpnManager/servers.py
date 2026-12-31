@@ -47,6 +47,30 @@ def provider_of(profile):
     return None
 
 
+def authority(profile):
+    """The certificate of the provider: the servers of the same one share it."""
+    text = engine.read_text(os.path.join(profile.dir, profile.conf))
+    for kind, name, value in engine.walk(text):
+        if name == "ca":
+            if kind == "opt":
+                value = engine.read_text(os.path.join(profile.dir, os.path.basename(engine.first_arg(value)[0])))
+            found = re.search(r"BEGIN CERTIFICATE-+(.+?)-+END", value, re.S)
+            if found:
+                return "".join(found.group(1).split())
+    return ""
+
+
+def without_login(name):
+    """Names of the other VPNs of the same provider that still have no username and password. A login is never proposed
+    for a server of somebody else."""
+    waiting = [p for p in engine.profiles() if p.name != name and p.needs_login()]
+    if not waiting:
+        return []
+    mine = engine.Profile(name)
+    key, ca = provider_of(mine), authority(mine)
+    return [p.name for p in waiting if (key and provider_of(p) == key) or (ca and authority(p) == ca)]
+
+
 def compact(rows, kind):
     """Only what is needed: country, city, name, host, address, key, free, protocols."""
     out = []

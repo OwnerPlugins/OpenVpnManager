@@ -167,9 +167,17 @@ class LoginMixin(object):
                             title=_("Password of the VPN"), text="")
 
         def store(user, password):
-            for n in names:
-                engine.Profile(n).set_login(user.strip(), password)
-            done()
+            def save_all(which):
+                for n in which:
+                    engine.Profile(n).set_login(user.strip(), password)
+
+            save_all(names)
+            more = servers.without_login(names[0])
+            if not more:
+                return done()
+            self.openCB(lambda yes=None: (yes and save_all(more), done()), MessageBox,
+                        _("%d other VPNs of the same provider have no username and password. Use these for them too?") % len(more),
+                        MessageBox.TYPE_YESNO)
         self.openCB(user_typed, VirtualKeyBoard, title=_("Username of the VPN (not always the one of the website)"),
                     text=engine.Profile(names[0]).username())
 
@@ -932,11 +940,13 @@ class ImportScreen(LoginMixin, BaseScreen):
         self.setupTabs(tab_texts())
         self["list"] = Rows(84, (28, 20))
         self["helphead"] = Label(_("HOW TO DO IT"))
-        self["help"] = Label("\n\n".join([
+        self["help"] = Label("")
+        self.steps = "\n\n".join([
             _("1. Copy the files of the provider to /tmp or USB: .ovpn with its certificates, WireGuard .conf, or the zip."),
             _("2. OK marks the ones you want."), _("3. GREEN imports them."),
             _("To import the login too, add a text file named login.txt: username on the first line, password on the second."),
-            _("Then you can delete the originals: the copy stays inside the box.")]))
+            _("Then you can delete the originals: the copy stays inside the box.")])
+        self["help"].setText(self.steps)
         self["hint"] = Label("")
         self.found, self.marked, self.first = [], set(), None
         self.actions({"ok": self.mark, "green": self.doImport, "yellow": self.markAll, "blue": self.browse,
@@ -963,6 +973,10 @@ class ImportScreen(LoginMixin, BaseScreen):
     def results(self, found):
         self.found, self.marked = found, set()
         self.draw(1 if found else 0)
+        self["help"].setText(self.steps if found or engine.profiles() else _(
+            "You need a VPN service: the plugin does not contain one.\n\n1. On the PC open the website of your VPN and log in. "
+            "A free one is protonvpn.com.\n\n2. Download the WireGuard file (.conf) or the OpenVPN one (.ovpn).\n\n3. Come back here "
+            "and send it with the first row, or copy it to a USB stick.\n\nUsername and password of the box (root) are not used here."))
         self["hint"].setText(_("Configurations found: %d") % len(found) if found else
                              _("Nothing found. Send the files from the phone with OK, or BLUE: choose their folder."))
 

@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.6-blue)
+![Version](https://img.shields.io/badge/version-2.7-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -77,8 +77,8 @@
 - **Four cards** moved with CH+ / CH-: My VPNs, Import, Tests, Settings
 - **Flags** of the countries, also for the place you come out from
 - **Import from the phone or the PC**: scan the QR code on TV, choose the files, paste username and password. The page is open only while its window is on TV, only in the home network and only with the code shown (it uses plain HTTP)
-- **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates. Username and password can be in a text file `login.txt`, on two lines, next to them
-- **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN, on the fastest server nearby
+- **Import** of `.ovpn`, `.conf` and `.zip` files found on /tmp, USB and hard disk, with their certificates. Username and password can be in a text file `login.txt`, on two lines, next to them or next to the zip. A login you type can be used for all the VPNs of the same provider
+- **Speed test** (public LibreSpeed servers) that compares the line without VPN and with the VPN, on the closest server, or on another one if it is clearly faster
 - **Large network buffers** for OpenVPN: no packets lost on fast lines
 - **Connection details**: public, local and VPN address, tunnel, encryption, certificates, DNS and live traffic
 - **Safe start**: if the box restarts twice soon after a connection, the next time the VPN does not connect by itself

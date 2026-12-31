@@ -1,3 +1,10 @@
+2.7 - Easier first steps
+Speed test: "automatic" uses the closest server; another one only if it is at least 30% faster (thanks to Pr2)
+Username and password typed for one VPN can be used also for the others of the same provider that have none
+Import: login.txt is read also when it is next to the zip, not only inside
+Import: who has no VPN yet reads what is needed and where to download the file
+Installer: Enigma2 closes in the normal way and saves its settings; name and version of OpenPLi are shown (thanks to Pr2)
+
 2.6 - Stability
 WireGuard: the program included in the plugin uses about 60 MB at most; before, under load, it could take more than 500 MB and block the box
 WireGuard: fixed errors on MIPS boxes

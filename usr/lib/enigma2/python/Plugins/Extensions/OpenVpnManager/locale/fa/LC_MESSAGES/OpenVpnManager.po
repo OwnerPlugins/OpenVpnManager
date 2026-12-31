@@ -1,13 +1,13 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenVpnManager 2.6\n"
+"Project-Id-Version: OpenVpnManager 2.7\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: channels.py:144 plugin.py:546
+#: channels.py:144 plugin.py:554
 msgid "Channels without VPN"
 msgstr "کانال‌های بدون VPN"
 
@@ -15,9 +15,9 @@ msgstr "کانال‌های بدون VPN"
 msgid "Channels"
 msgstr "کانال‌ها"
 
-#: channels.py:144 guide.py:203 phone.py:255 plugin.py:697 plugin.py:812
-#: plugin.py:880 plugin.py:931 plugin.py:1057 plugin.py:1102 plugin.py:1352
-#: plugin.py:1428 sites.py:42 sites.py:215 tests.py:223 tests.py:423
+#: channels.py:144 guide.py:203 phone.py:255 plugin.py:705 plugin.py:820
+#: plugin.py:888 plugin.py:939 plugin.py:1071 plugin.py:1116 plugin.py:1366
+#: plugin.py:1442 sites.py:42 sites.py:215 tests.py:223 tests.py:423
 #: tests.py:533
 msgid "Back"
 msgstr "بازگشت"
@@ -111,9 +111,9 @@ msgstr "یک بوکه کامل"
 msgid "Add the channel"
 msgstr "افزودن کانال"
 
-#: channels.py:212 phone.py:203 plugin.py:417 plugin.py:448 plugin.py:605
-#: plugin.py:654 plugin.py:706 plugin.py:1013 plugin.py:1289 plugin.py:1303
-#: plugin.py:1446 plugin.py:1461 sites.py:127 sites.py:172 sites.py:192
+#: channels.py:212 phone.py:203 plugin.py:425 plugin.py:456 plugin.py:613
+#: plugin.py:662 plugin.py:714 plugin.py:1027 plugin.py:1303 plugin.py:1317
+#: plugin.py:1460 plugin.py:1475 sites.py:127 sites.py:172 sites.py:192
 #: tests.py:313 tests.py:548
 msgid "Please wait..."
 msgstr "لطفا صبر کنید..."
@@ -239,7 +239,7 @@ msgstr ""
 msgid "EXIT: closes this window, the VPN stays connected."
 msgstr "EXIT: این پنجره را می‌بندد و VPN متصل می‌ماند."
 
-#: guide.py:35 plugin.py:1171
+#: guide.py:35 plugin.py:1185
 msgid "INFO: version, updates and how to support the project."
 msgstr "INFO: نسخه، به‌روزرسانی‌ها و روش حمایت از پروژه."
 
@@ -296,7 +296,7 @@ msgid ""
 msgstr ""
 "گواهی‌ها و کلیدها باید در همان پوشه فایل .ovpn یا در همان فایل zip باشند."
 
-#: guide.py:47 plugin.py:938
+#: guide.py:47 plugin.py:947
 msgid ""
 "To import the login too, add a text file named login.txt: username on the "
 "first line, password on the second."
@@ -529,7 +529,7 @@ msgstr ""
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: guide.py:100 plugin.py:1118
+#: guide.py:100 plugin.py:1132
 msgid ""
 "Connect at startup: when the box starts, the last VPN used connects by "
 "itself."
@@ -537,7 +537,7 @@ msgstr ""
 "اتصال هنگام روشن شدن: با روشن شدن دستگاه، آخرین VPN استفاده‌شده خودکار متصل "
 "می‌شود."
 
-#: guide.py:101 plugin.py:1120
+#: guide.py:101 plugin.py:1134
 msgid ""
 "DNS servers: \"From the VPN\" is the safest choice. \"Custom\" uses the two "
 "addresses you type. \"Do not change\" keeps those of your network, and your "
@@ -547,7 +547,7 @@ msgstr ""
 "نوشته‌شده استفاده می‌کند. \"بدون تغییر\" سرورهای شبکه شما را نگه می‌دارد و "
 "ارائه‌دهنده اینترنت می‌بیند چه سایت‌هایی را باز می‌کنید."
 
-#: guide.py:103 plugin.py:1151
+#: guide.py:103 plugin.py:1165
 msgid ""
 "Show public address: asks ipinfo.io (or ip-api.com) which address the "
 "internet sees. Turn it off if you do not want this request."
@@ -555,11 +555,11 @@ msgstr ""
 "نمایش نشانی عمومی: از ipinfo.io (یا ip-api.com) می‌پرسد اینترنت چه نشانی‌ای "
 "می‌بیند. اگر این درخواست را نمی‌خواهید خاموشش کنید."
 
-#: guide.py:105 plugin.py:1124
+#: guide.py:105 plugin.py:1138
 msgid "Changes to the DNS apply from the next connection."
 msgstr "تغییرات DNS از اتصال بعدی اعمال می‌شود."
 
-#: guide.py:106 plugin.py:1127
+#: guide.py:106 plugin.py:1141
 msgid ""
 "Restart the streaming: when the VPN connects or disconnects, an internet "
 "channel being watched starts again by itself, with the new address."
@@ -577,11 +577,11 @@ msgstr ""
 "شبکه خانگی کار می‌کند. برای باز کردن اینترنت: آبی، سطر اول، یا VPN را قطع "
 "کنید."
 
-#: guide.py:110 plugin.py:1202
+#: guide.py:110 plugin.py:1216
 msgid "VPN at set hours"
 msgstr "VPN در ساعت‌های معین"
 
-#: guide.py:110 plugin.py:1199
+#: guide.py:110 plugin.py:1213
 msgid ""
 "The VPN turns on and off by itself at these hours. LEFT / RIGHT: 15 minutes,"
 " OK: list of the hours. If you turn it off by hand it stays off until the "
@@ -591,7 +591,7 @@ msgstr ""
 "ساعت‌ها. اگر با دست خاموشش کنید تا بار بعد خاموش می‌ماند؛ اگر از قبل روشن "
 "بوده، در پایان روشن می‌ماند."
 
-#: guide.py:112 plugin.py:1485
+#: guide.py:112 plugin.py:1499
 msgid ""
 "Turn off the VPN in standby: it goes off when the box goes to standby and "
 "comes back when you turn the box on. During recordings it stays on, and it "
@@ -601,7 +601,7 @@ msgstr ""
 " روشن کردن برمی‌گردد. هنگام ضبط روشن می‌ماند و یک دقیقه پیش از تایمر آماده "
 "است. در آماده‌باش دستگاه از خط عادی استفاده می‌کند."
 
-#: guide.py:114 plugin.py:1141
+#: guide.py:114 plugin.py:1155
 msgid ""
 "Notices on screen: while you watch TV, tells you if the VPN drops and when "
 "it comes back."
@@ -609,7 +609,7 @@ msgstr ""
 "اعلان‌های روی صفحه: هنگام تماشای تلویزیون، قطع شدن و بازگشت VPN را خبر "
 "می‌دهد."
 
-#: guide.py:115 plugin.py:1163
+#: guide.py:115 plugin.py:1177
 msgid ""
 "Debug log: writes everything the plugin and OpenVPN do. Turn it on only to "
 "look for a problem. Usernames and passwords are never written."
@@ -617,7 +617,7 @@ msgstr ""
 "گزارش اشکال‌زدایی: هر کاری را که افزونه و OpenVPN انجام می‌دهند می‌نویسد. "
 "فقط برای یافتن مشکل روشن کنید. نام کاربری و رمز هرگز نوشته نمی‌شود."
 
-#: guide.py:117 plugin.py:1166
+#: guide.py:117 plugin.py:1180
 msgid ""
 "Log folder: where logs and reports are saved. If the drive is missing, /tmp "
 "is used."
@@ -649,7 +649,7 @@ msgstr ""
 msgid "Tests and details"
 msgstr "آزمون‌ها و جزئیات"
 
-#: guide.py:125 plugin.py:828
+#: guide.py:125 plugin.py:836
 msgid ""
 "Speed test: GREEN measures download, upload and ping. BLUE compares the line"
 " without VPN and with the VPN, then puts everything back as it was."
@@ -657,7 +657,7 @@ msgstr ""
 "آزمون سرعت: سبز دانلود، آپلود و پینگ را می‌سنجد. آبی خط را بدون VPN و با VPN"
 " مقایسه می‌کند و سپس همه چیز را برمی‌گرداند."
 
-#: guide.py:127 plugin.py:831
+#: guide.py:127 plugin.py:839
 msgid ""
 "Connection details: public and local address, tunnel, encryption, "
 "certificates, DNS and traffic, updated every 2 seconds."
@@ -665,7 +665,7 @@ msgstr ""
 "جزئیات اتصال: نشانی عمومی و محلی، تونل، رمزگذاری، گواهی‌ها، DNS و ترافیک؛ هر"
 " 2 ثانیه به‌روز می‌شود."
 
-#: guide.py:129 plugin.py:834
+#: guide.py:129 plugin.py:842
 msgid ""
 "Privacy test: checks the address seen by the sites, the path of the traffic,"
 " the DNS servers and IPv6. The first time do it once without VPN: this is "
@@ -675,7 +675,7 @@ msgstr ""
 "IPv6 را بررسی می‌کند. بار اول بدون VPN انجام دهید: افزونه این‌گونه "
 "ارائه‌دهنده شما را می‌شناسد."
 
-#: guide.py:131 plugin.py:837
+#: guide.py:131 plugin.py:845
 msgid ""
 "Ping: when possible it is measured with a real OpenVPN packet. No number "
 "means that the server does not answer to tests, but it may work."
@@ -788,7 +788,7 @@ msgstr ""
 "VPN برود، وارد VPN می‌شود. سروری که فقط نشانی IPv6 دارد به IPv6 روی خط شما "
 "هم نیاز دارد."
 
-#: guide.py:157 plugin.py:1134
+#: guide.py:157 plugin.py:1148
 msgid ""
 "IPv6 in the VPN: only for WireGuard. With \"No\" the VPN uses IPv6 only if "
 "your line has it, so nothing goes out unprotected. Choose \"Yes\" to have it"
@@ -822,7 +822,7 @@ msgstr ""
 "آزمایش‌ها > گزارش‌ها: آبی فایلی بدون نشانی و نام برای کمک گرفتن در انجمن "
 "می‌سازد."
 
-#: guide.py:203 plugin.py:223 plugin.py:1172
+#: guide.py:203 plugin.py:231 plugin.py:1186
 msgid "Guide"
 msgstr "راهنما"
 
@@ -906,7 +906,7 @@ msgstr "دستگاه پاسخ نمی‌دهد: پنجره را روی تلویز
 msgid "Use this page only in your home network."
 msgstr "از این صفحه فقط در شبکه خانگی استفاده کنید."
 
-#: phone.py:255 plugin.py:971
+#: phone.py:255 plugin.py:985
 msgid "From the phone or the PC"
 msgstr "از تلفن یا رایانه"
 
@@ -1003,7 +1003,7 @@ msgstr "سرور از رمزگذاری‌ای استفاده می‌کند که 
 msgid "OpenVPN does not accept an option of this configuration:"
 msgstr "OpenVPN یکی از گزینه‌های این پیکربندی را نمی‌پذیرد:"
 
-#: plugin.py:109 plugin.py:460
+#: plugin.py:109 plugin.py:468
 msgid "OpenVPN is not installed on this box."
 msgstr "OpenVPN روی این دستگاه نصب نیست."
 
@@ -1067,12 +1067,12 @@ msgstr ""
 msgid "My VPNs"
 msgstr "VPN های من"
 
-#: plugin.py:145 plugin.py:836
+#: plugin.py:145 plugin.py:844
 #, python-format
 msgid "Ready: %d"
 msgstr "آماده: %d"
 
-#: plugin.py:145 plugin.py:407 plugin.py:931
+#: plugin.py:145 plugin.py:415 plugin.py:939
 msgid "Import"
 msgstr "وارد کردن"
 
@@ -1080,11 +1080,11 @@ msgstr "وارد کردن"
 msgid "Tests"
 msgstr "آزمایش‌ها"
 
-#: plugin.py:146 plugin.py:827 tests.py:223
+#: plugin.py:146 plugin.py:835 tests.py:223
 msgid "Speed test"
 msgstr "آزمون سرعت"
 
-#: plugin.py:146 plugin.py:1161
+#: plugin.py:146 plugin.py:1175
 msgid "LOG"
 msgstr "گزارش"
 
@@ -1096,119 +1096,128 @@ msgstr "پاسخ نمی‌دهد"
 msgid "Password of the VPN"
 msgstr "رمز عبور VPN"
 
-#: plugin.py:173
+#: plugin.py:179
+#, python-format
+msgid ""
+"%d other VPNs of the same provider have no username and password. Use these "
+"for them too?"
+msgstr ""
+"%d VPN دیگر از همین سرویس‌دهنده نام کاربری و رمز ندارند. از همین‌ها برای "
+"آن‌ها هم استفاده شود؟"
+
+#: plugin.py:181
 msgid "Username of the VPN (not always the one of the website)"
 msgstr "نام کاربری VPN (همیشه همان نام وب‌سایت نیست)"
 
-#: plugin.py:181
+#: plugin.py:189
 msgid "Password of the private key"
 msgstr "رمز کلید خصوصی"
 
-#: plugin.py:219
+#: plugin.py:227
 msgid "Exit"
 msgstr "خروج"
 
-#: plugin.py:219
+#: plugin.py:227
 msgid "Edit"
 msgstr "ویرایش"
 
-#: plugin.py:229
+#: plugin.py:237
 msgid "SELECTED VPN"
 msgstr "VPN انتخاب‌شده"
 
-#: plugin.py:279
+#: plugin.py:287
 #, python-format
 msgid "Version %s is available. Open the updates?"
 msgstr "نسخه %s آماده است. به‌روزرسانی‌ها باز شود؟"
 
-#: plugin.py:372
+#: plugin.py:380
 msgid "Import your first VPN"
 msgstr "اولین VPN خود را وارد کنید"
 
-#: plugin.py:373
+#: plugin.py:381
 msgid "From the phone, the PC, /tmp or USB: press OK"
 msgstr "از تلفن، رایانه، /tmp یا USB: OK را بزنید"
 
-#: plugin.py:381
+#: plugin.py:389
 msgid "The traffic goes through your normal line"
 msgstr "ترافیک از خط عادی شما می‌گذرد"
 
-#: plugin.py:390 plugin.py:830 tests.py:486
+#: plugin.py:398 plugin.py:838 tests.py:486
 msgid "Public address"
 msgstr "نشانی عمومی"
 
-#: plugin.py:390 tests.py:232 tests.py:487
+#: plugin.py:398 tests.py:232 tests.py:487
 msgid "Place"
 msgstr "مکان"
 
-#: plugin.py:391 tests.py:488
+#: plugin.py:399 tests.py:488
 msgid "Provider"
 msgstr "ارائه‌دهنده"
 
-#: plugin.py:391 tests.py:490
+#: plugin.py:399 tests.py:490
 msgid "Local address"
 msgstr "نشانی محلی"
 
-#: plugin.py:392
+#: plugin.py:400
 msgid "DNS"
 msgstr "DNS"
 
-#: plugin.py:394 tests.py:475
+#: plugin.py:402 tests.py:475
 msgid "VPN address"
 msgstr "نشانی VPN"
 
-#: plugin.py:394 tests.py:472
+#: plugin.py:402 tests.py:472
 msgid "Connected for"
 msgstr "مدت اتصال"
 
-#: plugin.py:395 tests.py:473
+#: plugin.py:403 tests.py:473
 msgid "Received / sent"
 msgstr "دریافت / ارسال"
 
-#: plugin.py:408 plugin.py:1172
+#: plugin.py:416 plugin.py:1186
 msgid "Press HELP at any time: the guide explains everything step by step."
 msgstr "هر زمان HELP را بزنید: راهنما همه چیز را گام به گام توضیح می‌دهد."
 
-#: plugin.py:410
+#: plugin.py:418
 msgid "not needed"
 msgstr "لازم نیست"
 
-#: plugin.py:410
+#: plugin.py:418
 msgid "missing"
 msgstr "وارد نشده"
 
-#: plugin.py:413
+#: plugin.py:421
 msgid "Login"
 msgstr "ورود"
 
-#: plugin.py:415
+#: plugin.py:423
 msgid "Disconnect"
 msgstr "قطع اتصال"
 
-#: plugin.py:415
+#: plugin.py:423
 msgid "Connect"
 msgstr "اتصال"
 
-#: plugin.py:419 plugin.py:765 plugin.py:891
+#: plugin.py:427 plugin.py:773 plugin.py:899
 msgid "Measuring the ping of the servers..."
 msgstr "در حال سنجش پینگ سرورها..."
 
-#: plugin.py:423
+#: plugin.py:431
 #, python-format
 msgid "Pause: %s comes back in %d minutes. OK on it: at once."
 msgstr "مکث: %s تا %d دقیقه دیگر برمی‌گردد. OK روی آن: همین حالا."
 
-#: plugin.py:425
+#: plugin.py:433
 msgid ""
 "The internet is stopped until the VPN comes back. To open it again: BLUE, "
 "first row."
 msgstr "اینترنت تا بازگشت VPN متوقف است. برای باز کردن: آبی، سطر اول."
 
-#: plugin.py:427
+#: plugin.py:435
 msgid "The VPN has dropped: it connects again by itself in a few seconds."
 msgstr "VPN قطع شد: چند ثانیه دیگر خودش دوباره وصل می‌شود."
 
-#: plugin.py:431
+#: plugin.py:439
 msgid ""
 "Only the sites of its list use this VPN. The address above is that of your "
 "normal line."
@@ -1216,19 +1225,19 @@ msgstr ""
 "فقط سایت‌های فهرست از این VPN استفاده می‌کنند. نشانی بالا مربوط به خط عادی "
 "شماست."
 
-#: plugin.py:433
+#: plugin.py:441
 msgid "OK: disconnect. You can close this window, the VPN stays on."
 msgstr "OK: قطع اتصال. می‌توانید این پنجره را ببندید، VPN روشن می‌ماند."
 
-#: plugin.py:435
+#: plugin.py:443
 msgid "Connecting: it usually takes less than 20 seconds."
 msgstr "در حال اتصال: معمولا کمتر از 20 ثانیه طول می‌کشد."
 
-#: plugin.py:437
+#: plugin.py:445
 msgid "OK: connect. Username and password will be asked."
 msgstr "OK: اتصال. نام کاربری و رمز عبور پرسیده می‌شود."
 
-#: plugin.py:439
+#: plugin.py:447
 msgid ""
 "OK: connect. BLUE: other servers, sites, login, rename, delete. CH+ / CH-: "
 "the other cards."
@@ -1236,11 +1245,11 @@ msgstr ""
 "OK: اتصال. آبی: سرورهای دیگر، سایت‌ها، ورود، تغییر نام، حذف. CH+ / CH-: "
 "کارت‌های دیگر."
 
-#: plugin.py:461
+#: plugin.py:469
 msgid "Install it now from the image feed?"
 msgstr "اکنون از مخزن ایمیج نصب شود؟"
 
-#: plugin.py:468
+#: plugin.py:476
 msgid ""
 "This box has a VPN server, used to enter it from outside. With all the traffic in this VPN, who is outside may not get in any more.\n"
 "Connect anyway?"
@@ -1248,122 +1257,122 @@ msgstr ""
 "این دستگاه سرور VPN برای ورود از بیرون دارد. با عبور همه ترافیک از این VPN شاید دیگر نتوان از بیرون وارد شد.\n"
 "با این حال وصل شود؟"
 
-#: plugin.py:485
+#: plugin.py:493
 msgid "Use it only to enter this box from outside: both stay on"
 msgstr "فقط برای ورود از بیرون: هر دو روشن می‌مانند"
 
-#: plugin.py:487
+#: plugin.py:495
 msgid "Stop it and remove it from the startup"
 msgstr "متوقف کردن و حذف از راه‌اندازی"
 
-#: plugin.py:497
+#: plugin.py:505
 #, python-format
 msgid "Another VPN takes all the traffic of this box: %s"
 msgstr "VPN دیگری همه ترافیک این دستگاه را می‌گیرد: %s"
 
-#: plugin.py:498
+#: plugin.py:506
 msgid "Do nothing"
 msgstr "هیچ کاری نکن"
 
-#: plugin.py:504
+#: plugin.py:512
 #, python-format
 msgid "%s is off. To use it again give its file the old name: now it is %s"
 msgstr ""
 "%s خاموش است. برای استفاده دوباره نام قدیمی فایل را برگردانید: اکنون %s است"
 
-#: plugin.py:527
+#: plugin.py:535
 msgid "Installing OpenVPN"
 msgstr "نصب OpenVPN"
 
-#: plugin.py:535
+#: plugin.py:543
 msgid "Choose another server"
 msgstr "انتخاب سرور دیگر"
 
-#: plugin.py:537
+#: plugin.py:545
 msgid "Disconnect and open the internet again"
 msgstr "قطع و باز کردن دوباره اینترنت"
 
-#: plugin.py:539
+#: plugin.py:547
 msgid "End the pause and leave the VPN off"
 msgstr "پایان مکث، VPN خاموش بماند"
 
-#: plugin.py:541 plugin.py:564
+#: plugin.py:549 plugin.py:572
 msgid "Pause the VPN"
 msgstr "مکث VPN"
 
-#: plugin.py:543
+#: plugin.py:551
 msgid "Connect the fastest VPN"
 msgstr "وصل کردن سریع‌ترین VPN"
 
-#: plugin.py:544
+#: plugin.py:552
 msgid "Remove from the favourites"
 msgstr "حذف از برگزیده‌ها"
 
-#: plugin.py:544
+#: plugin.py:552
 msgid "Add to the favourites"
 msgstr "افزودن به برگزیده‌ها"
 
-#: plugin.py:545
+#: plugin.py:553
 msgid "Sites that use this VPN"
 msgstr "سایت‌های این VPN"
 
-#: plugin.py:545
+#: plugin.py:553
 msgid "Channels that turn on this VPN"
 msgstr "کانال‌هایی که این VPN را روشن می‌کنند"
 
-#: plugin.py:548
+#: plugin.py:556
 msgid "Username and password"
 msgstr "نام کاربری و رمز عبور"
 
-#: plugin.py:549
+#: plugin.py:557
 msgid "Rename"
 msgstr "تغییر نام"
 
-#: plugin.py:549
+#: plugin.py:557
 msgid "Delete"
 msgstr "حذف"
 
-#: plugin.py:549 plugin.py:839 plugin.py:1352
+#: plugin.py:557 plugin.py:847 plugin.py:1366
 msgid "Logs and report"
 msgstr "گزارش‌ها"
 
-#: plugin.py:564
+#: plugin.py:572
 #, python-format
 msgid "%d minutes"
 msgstr "%d دقیقه"
 
-#: plugin.py:583
+#: plugin.py:591
 msgid "Disconnect this VPN first."
 msgstr "ابتدا این VPN را قطع کنید."
 
-#: plugin.py:585
+#: plugin.py:593
 msgid "New name"
 msgstr "نام جدید"
 
-#: plugin.py:587
+#: plugin.py:595
 #, python-format
 msgid "Delete %s with its certificates and login?"
 msgstr "%s همراه با گواهی‌ها و اطلاعات ورود حذف شود؟"
 
-#: plugin.py:697
+#: plugin.py:705
 msgid "servers"
 msgstr "سرورها"
 
-#: plugin.py:735
+#: plugin.py:743
 #, python-format
 msgid "servers: %d"
 msgstr "سرورها: %d"
 
-#: plugin.py:737
+#: plugin.py:745
 #, python-format
 msgid "Choose a country. The new VPN uses the login or the key of %s."
 msgstr "یک کشور انتخاب کنید. VPN تازه از ورود یا کلید %s استفاده می‌کند."
 
-#: plugin.py:747
+#: plugin.py:755
 msgid "OK: creates the VPN with this server. The fastest is on top."
 msgstr "OK: با این سرور VPN می‌سازد. سریع‌ترین در بالاست."
 
-#: plugin.py:748 plugin.py:900
+#: plugin.py:756 plugin.py:908
 msgid ""
 "With the VPN on, the other servers are measured through the tunnel: "
 "disconnect for the real values."
@@ -1371,47 +1380,47 @@ msgstr ""
 "با روشن بودن VPN، سرورهای دیگر از داخل تونل سنجیده می‌شوند: برای مقدار واقعی"
 " قطع کنید."
 
-#: plugin.py:753
+#: plugin.py:761
 msgid "All the servers"
 msgstr "همه سرورها"
 
-#: plugin.py:753
+#: plugin.py:761
 msgid "Only the free ones"
 msgstr "فقط رایگان‌ها"
 
-#: plugin.py:755
+#: plugin.py:763
 msgid "No server found."
 msgstr "سروری پیدا نشد."
 
-#: plugin.py:812
+#: plugin.py:820
 msgid "Open"
 msgstr "باز کردن"
 
-#: plugin.py:826 tests.py:92 tests.py:175 tests.py:234
+#: plugin.py:834 tests.py:92 tests.py:175 tests.py:234
 msgid "Without VPN"
 msgstr "بدون VPN"
 
-#: plugin.py:826 tests.py:92 tests.py:179 tests.py:235
+#: plugin.py:834 tests.py:92 tests.py:179 tests.py:235
 msgid "With VPN"
 msgstr "با VPN"
 
-#: plugin.py:830 tests.py:423
+#: plugin.py:838 tests.py:423
 msgid "Connection details"
 msgstr "جزئیات اتصال"
 
-#: plugin.py:830 tests.py:475
+#: plugin.py:838 tests.py:475
 msgid "TUNNEL"
 msgstr "تونل"
 
-#: plugin.py:833 tests.py:423 tests.py:533
+#: plugin.py:841 tests.py:423 tests.py:533
 msgid "Privacy test"
 msgstr "آزمون حریم خصوصی"
 
-#: plugin.py:836 plugin.py:880
+#: plugin.py:844 plugin.py:888
 msgid "Ping of the servers"
 msgstr "پینگ سرورها"
 
-#: plugin.py:840 plugin.py:1168
+#: plugin.py:848 plugin.py:1182
 msgid ""
 "Shows the logs. BLUE prepares a report without addresses and names, to "
 "publish on the forum."
@@ -1419,27 +1428,27 @@ msgstr ""
 "گزارش‌ها را نشان می‌دهد. آبی گزارشی بدون نشانی و نام برای انتشار در انجمن "
 "آماده می‌کند."
 
-#: plugin.py:880 tests.py:533
+#: plugin.py:888 tests.py:533
 msgid "Repeat"
 msgstr "تکرار"
 
-#: plugin.py:899
+#: plugin.py:907
 msgid "The fastest server is on top. OK: go to that VPN."
 msgstr "سریع‌ترین سرور در بالاست. OK: رفتن به آن VPN."
 
-#: plugin.py:931
+#: plugin.py:939
 msgid "Mark all"
 msgstr "علامت زدن همه"
 
-#: plugin.py:931 plugin.py:1057
+#: plugin.py:939 plugin.py:1071
 msgid "Choose folder"
 msgstr "انتخاب پوشه"
 
-#: plugin.py:934
+#: plugin.py:942
 msgid "HOW TO DO IT"
 msgstr "روش کار"
 
-#: plugin.py:936
+#: plugin.py:945
 msgid ""
 "1. Copy the files of the provider to /tmp or USB: .ovpn with its "
 "certificates, WireGuard .conf, or the zip."
@@ -1447,105 +1456,127 @@ msgstr ""
 "1. فایل‌های ارائه‌دهنده را در /tmp یا USB کپی کنید: .ovpn با گواهی‌ها، .conf"
 " مربوط به WireGuard یا zip."
 
-#: plugin.py:937
+#: plugin.py:946
 msgid "2. OK marks the ones you want."
 msgstr "2. OK موارد دلخواه را علامت می‌زند."
 
-#: plugin.py:937
+#: plugin.py:946
 msgid "3. GREEN imports them."
 msgstr "3. سبز آن‌ها را وارد می‌کند."
 
-#: plugin.py:939
+#: plugin.py:948
 msgid "Then you can delete the originals: the copy stays inside the box."
 msgstr ""
 "سپس می‌توانید فایل‌های اصلی را پاک کنید: نسخه کپی داخل دستگاه می‌ماند."
 
-#: plugin.py:952
+#: plugin.py:962
 msgid "Searching..."
 msgstr "در حال جستجو..."
 
-#: plugin.py:966
+#: plugin.py:977
+msgid ""
+"You need a VPN service: the plugin does not contain one.\n"
+"\n"
+"1. On the PC open the website of your VPN and log in. A free one is protonvpn.com.\n"
+"\n"
+"2. Download the WireGuard file (.conf) or the OpenVPN one (.ovpn).\n"
+"\n"
+"3. Come back here and send it with the first row, or copy it to a USB stick.\n"
+"\n"
+"Username and password of the box (root) are not used here."
+msgstr ""
+"به یک سرویس VPN نیاز دارید: افزونه شامل آن نیست.\n"
+"\n"
+"1. در رایانه سایت VPN خود را باز کنید و وارد شوید. رایگان: protonvpn.com.\n"
+"\n"
+"2. فایل WireGuard (.conf) یا OpenVPN (.ovpn) را دانلود کنید.\n"
+"\n"
+"3. به اینجا برگردید و آن را با ردیف اول بفرستید یا روی USB کپی کنید.\n"
+"\n"
+"نام کاربری و رمز دستگاه (root) اینجا کاربرد ندارد."
+
+#: plugin.py:980
 #, python-format
 msgid "Configurations found: %d"
 msgstr "پیکربندی‌های پیداشده: %d"
 
-#: plugin.py:967
+#: plugin.py:981
 msgid ""
 "Nothing found. Send the files from the phone with OK, or BLUE: choose their "
 "folder."
 msgstr ""
 "چیزی پیدا نشد. با OK فایل‌ها را از تلفن بفرستید یا آبی: پوشه را انتخاب کنید."
 
-#: plugin.py:972
+#: plugin.py:986
 msgid "Without USB and FTP: send the files and paste username and password"
 msgstr "بدون USB و FTP: فایل‌ها را بفرستید و نام کاربری و رمز را بچسبانید"
 
-#: plugin.py:979
+#: plugin.py:993
 msgid "already present"
 msgstr "از قبل موجود"
 
-#: plugin.py:1032
+#: plugin.py:1046
 #, python-format
 msgid "Imported: %d"
 msgstr "واردشده: %d"
 
-#: plugin.py:1041
+#: plugin.py:1055
 msgid "This VPN needs username and password. Type them now?"
 msgstr "این VPN به نام کاربری و رمز عبور نیاز دارد. اکنون می‌نویسید؟"
 
-#: plugin.py:1057
+#: plugin.py:1071
 msgid "Search here"
 msgstr "جستجو در اینجا"
 
-#: plugin.py:1102
+#: plugin.py:1116
 msgid "Change"
 msgstr "تغییر"
 
-#: plugin.py:1114 plugin.py:1202
+#: plugin.py:1128 plugin.py:1216
 msgid "Yes"
 msgstr "بله"
 
-#: plugin.py:1114 plugin.py:1202
+#: plugin.py:1128 plugin.py:1216
 msgid "No"
 msgstr "خیر"
 
-#: plugin.py:1115
+#: plugin.py:1129
 msgid "From the VPN"
 msgstr "از VPN"
 
-#: plugin.py:1115
+#: plugin.py:1129
 msgid "Custom"
 msgstr "دلخواه"
 
-#: plugin.py:1115
+#: plugin.py:1129
 msgid "Do not change"
 msgstr "بدون تغییر"
 
-#: plugin.py:1116
+#: plugin.py:1130
 msgid "CONNECTION"
 msgstr "اتصال"
 
-#: plugin.py:1117
+#: plugin.py:1131
 msgid "Connect at startup"
 msgstr "اتصال هنگام روشن شدن"
 
-#: plugin.py:1119
+#: plugin.py:1133
 msgid "DNS servers"
 msgstr "سرورهای DNS"
 
-#: plugin.py:1125 tests.py:471 tests.py:486
+#: plugin.py:1139 tests.py:471 tests.py:486
 msgid "Name"
 msgstr "نام"
 
-#: plugin.py:1126
+#: plugin.py:1140
 msgid "Restart the streaming"
 msgstr "راه‌اندازی دوباره پخش"
 
-#: plugin.py:1129
+#: plugin.py:1143
 msgid "Stop the internet if the VPN drops"
 msgstr "توقف اینترنت هنگام قطع VPN"
 
-#: plugin.py:1130
+#: plugin.py:1144
 msgid ""
 "Stop the internet if the VPN drops: nothing goes out on your normal line until the VPN comes back or you disconnect it. The home network keeps working. It also turns off IPv6 while the VPN is on.\n"
 "\n"
@@ -1555,19 +1586,19 @@ msgstr ""
 "\n"
 "با \"فقط این سایت‌ها\" لازم نیست: آن سایت‌ها خودشان متوقف می‌شوند."
 
-#: plugin.py:1133
+#: plugin.py:1147
 msgid "IPv6 in the VPN"
 msgstr "IPv6 در VPN"
 
-#: plugin.py:1136
+#: plugin.py:1150
 msgid "Turn off the VPN in standby"
 msgstr "خاموش کردن VPN در آماده‌باش"
 
-#: plugin.py:1137
+#: plugin.py:1151
 msgid "Reserve server"
 msgstr "سرور ذخیره"
 
-#: plugin.py:1138
+#: plugin.py:1152
 msgid ""
 "Reserve server: if the VPN drops and does not come back within a minute, "
 "another server of the same country is connected. During the change, for a "
@@ -1576,19 +1607,19 @@ msgstr ""
 "سرور ذخیره: اگر VPN قطع شود و تا یک دقیقه برنگردد، سرور دیگری از همان کشور "
 "وصل می‌شود. هنگام تعویض، چند ثانیه ترافیک از خط عادی می‌رود."
 
-#: plugin.py:1140
+#: plugin.py:1154
 msgid "Notices on screen"
 msgstr "اعلان‌های روی صفحه"
 
-#: plugin.py:1143
+#: plugin.py:1157
 msgid "OTHER"
 msgstr "سایر"
 
-#: plugin.py:1144
+#: plugin.py:1158
 msgid "Look for new versions"
 msgstr "جستجوی نسخه‌های جدید"
 
-#: plugin.py:1145
+#: plugin.py:1159
 msgid ""
 "Look for new versions: once a day, when you open the plugin. If there is "
 "one, it asks before installing anything."
@@ -1596,11 +1627,11 @@ msgstr ""
 "جستجوی نسخه‌های جدید: روزی یک بار، هنگام باز کردن افزونه. اگر نسخه‌ای باشد "
 "پیش از نصب می‌پرسد."
 
-#: plugin.py:1146
+#: plugin.py:1160
 msgid "Larger text"
 msgstr "متن بزرگ‌تر"
 
-#: plugin.py:1146
+#: plugin.py:1160
 msgid ""
 "Larger text: the small writings are easier to read from far away. Long names"
 " may be cut."
@@ -1608,23 +1639,23 @@ msgstr ""
 "متن بزرگ‌تر: نوشته‌های کوچک از دور راحت‌تر خوانده می‌شوند. نام‌های بلند ممکن"
 " است کوتاه شوند."
 
-#: plugin.py:1148
+#: plugin.py:1162
 msgid "Order of the list"
 msgstr "ترتیب فهرست"
 
-#: plugin.py:1149
+#: plugin.py:1163
 msgid "Order of the list: by name, or by ping with the fastest server first."
 msgstr "ترتیب فهرست: بر اساس نام یا پینگ، با سریع‌ترین سرور در ابتدا."
 
-#: plugin.py:1150
+#: plugin.py:1164
 msgid "Show public address"
 msgstr "نمایش نشانی عمومی"
 
-#: plugin.py:1153
+#: plugin.py:1167
 msgid "Show in the extensions menu"
 msgstr "نمایش در منوی افزونه‌ها"
 
-#: plugin.py:1154
+#: plugin.py:1168
 msgid ""
 "Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes)."
 " Restart the GUI to apply."
@@ -1632,15 +1663,15 @@ msgstr ""
 "OpenVpnManager را از منوی افزونه‌ها باز می‌کند (فشار طولانی آبی در بسیاری از"
 " دستگاه‌ها). برای اعمال، GUI را دوباره راه‌اندازی کنید."
 
-#: plugin.py:1155
+#: plugin.py:1169
 msgid "BACKUP"
 msgstr "پشتیبان"
 
-#: plugin.py:1156
+#: plugin.py:1170
 msgid "Save everything on USB"
 msgstr "ذخیره همه چیز روی USB"
 
-#: plugin.py:1157
+#: plugin.py:1171
 msgid ""
 "Saves VPNs, logins, sites, channels and settings in one file, for a new image or another box.\n"
 "\n"
@@ -1650,11 +1681,11 @@ msgstr ""
 "\n"
 "این فایل رمزها و کلیدهای شما را دارد: نزد خود نگه دارید و هرگز منتشر نکنید."
 
-#: plugin.py:1159 plugin.py:1311
+#: plugin.py:1173 plugin.py:1325
 msgid "Put a backup back"
 msgstr "بازگرداندن پشتیبان"
 
-#: plugin.py:1160
+#: plugin.py:1174
 msgid ""
 "Looks for a backup on USB, hard disk and /tmp. VPNs with the same name are "
 "replaced, the others stay."
@@ -1662,63 +1693,63 @@ msgstr ""
 "در USB، دیسک و /tmp دنبال پشتیبان می‌گردد. VPN های هم‌نام جایگزین می‌شوند و "
 "بقیه می‌مانند."
 
-#: plugin.py:1162 plugin.py:1352 plugin.py:1363
+#: plugin.py:1176 plugin.py:1366 plugin.py:1377
 msgid "Debug log"
 msgstr "گزارش اشکال‌زدایی"
 
-#: plugin.py:1165
+#: plugin.py:1179
 msgid "Log folder"
 msgstr "پوشه گزارش‌ها"
 
-#: plugin.py:1167
+#: plugin.py:1181
 msgid "View logs"
 msgstr "نمایش گزارش‌ها"
 
-#: plugin.py:1169 plugin.py:1170 plugin.py:1428
+#: plugin.py:1183 plugin.py:1184 plugin.py:1442
 msgid "Information and updates"
 msgstr "اطلاعات و به‌روزرسانی"
 
-#: plugin.py:1201
+#: plugin.py:1215
 msgid "HOURS"
 msgstr "ساعت‌ها"
 
-#: plugin.py:1204
+#: plugin.py:1218
 msgid "Every day"
 msgstr "هر روز"
 
-#: plugin.py:1204
+#: plugin.py:1218
 msgid "Monday to Friday"
 msgstr "دوشنبه تا جمعه"
 
-#: plugin.py:1204
+#: plugin.py:1218
 msgid "Saturday and Sunday"
 msgstr "شنبه و یکشنبه"
 
-#: plugin.py:1205 plugin.py:1221
+#: plugin.py:1219 plugin.py:1235
 msgid "the last one used"
 msgstr "آخرین استفاده‌شده"
 
-#: plugin.py:1206 plugin.py:1230
+#: plugin.py:1220 plugin.py:1244
 msgid "Turns on at"
 msgstr "روشن شدن در"
 
-#: plugin.py:1207 plugin.py:1230
+#: plugin.py:1221 plugin.py:1244
 msgid "Turns off at"
 msgstr "خاموش شدن در"
 
-#: plugin.py:1208
+#: plugin.py:1222
 msgid "Days"
 msgstr "روزها"
 
-#: plugin.py:1264 plugin.py:1266
+#: plugin.py:1278 plugin.py:1280
 msgid "Use this folder"
 msgstr "استفاده از این پوشه"
 
-#: plugin.py:1288 plugin.py:1330
+#: plugin.py:1302 plugin.py:1344
 msgid "This folder is read-only: choose another one."
 msgstr "این پوشه فقط خواندنی است: پوشه دیگری انتخاب کنید."
 
-#: plugin.py:1290
+#: plugin.py:1304
 #, python-format
 msgid ""
 "Backup saved in %s\n"
@@ -1727,41 +1758,41 @@ msgstr ""
 "پشتیبان در %s ذخیره شد\n"
 "رمزها و کلیدهای شما را دارد: نزد خود نگه دارید."
 
-#: plugin.py:1309
+#: plugin.py:1323
 msgid "No backup found on USB, hard disk or /tmp."
 msgstr "پشتیبانی در USB، دیسک یا /tmp پیدا نشد."
 
-#: plugin.py:1324
+#: plugin.py:1338
 #, python-format
 msgid "VPNs put back: %d"
 msgstr "VPN های بازگشته: %d"
 
-#: plugin.py:1342 sites.py:160
+#: plugin.py:1356 sites.py:160
 #, python-format
 msgid "This is not a valid address: %s"
 msgstr "این نشانی معتبر نیست: %s"
 
-#: plugin.py:1352 sites.py:215 tests.py:423
+#: plugin.py:1366 sites.py:215 tests.py:423
 msgid "Refresh"
 msgstr "تازه‌سازی"
 
-#: plugin.py:1352
+#: plugin.py:1366
 msgid "Prepare report"
 msgstr "تهیه گزارش"
 
-#: plugin.py:1363
+#: plugin.py:1377
 msgid "Connection log"
 msgstr "گزارش اتصال"
 
-#: plugin.py:1370
+#: plugin.py:1384
 msgid "The log is empty. Turn on the debug log in the settings."
 msgstr "گزارش خالی است. گزارش اشکال‌زدایی را در تنظیمات روشن کنید."
 
-#: plugin.py:1371
+#: plugin.py:1385
 msgid "The log is empty: connect a VPN first."
 msgstr "گزارش خالی است: ابتدا یک VPN را متصل کنید."
 
-#: plugin.py:1408
+#: plugin.py:1422
 #, python-format
 msgid ""
 "Report saved in %s\n"
@@ -1770,87 +1801,87 @@ msgstr ""
 "گزارش در %s ذخیره شد\n"
 "نشانی‌ها، نام‌ها و اطلاعات ورود پنهان شده‌اند، ولی پیش از انتشار آن را بخوانید."
 
-#: plugin.py:1428
+#: plugin.py:1442
 msgid "Check for updates"
 msgstr "بررسی به‌روزرسانی"
 
-#: plugin.py:1433
+#: plugin.py:1447
 msgid "Independent plugin, not affiliated with OpenVPN Inc."
 msgstr "افزونه مستقل، بدون وابستگی به OpenVPN Inc."
 
-#: plugin.py:1434
+#: plugin.py:1448
 msgid "Do you like this plugin? Offer me a coffee!"
 msgstr "این افزونه را دوست دارید؟ مرا به یک قهوه مهمان کنید!"
 
-#: plugin.py:1436
+#: plugin.py:1450
 msgid "GREEN: looks for a new version on GitHub."
 msgstr "سبز: نسخه جدید را در GitHub جستجو می‌کند."
 
-#: plugin.py:1451
+#: plugin.py:1465
 msgid "Install"
 msgstr "نصب"
 
-#: plugin.py:1452
+#: plugin.py:1466
 #, python-format
 msgid "Version %s is available. YELLOW installs it."
 msgstr "نسخه %s موجود است. زرد آن را نصب می‌کند."
 
-#: plugin.py:1453
+#: plugin.py:1467
 msgid "You have the latest version."
 msgstr "شما آخرین نسخه را دارید."
 
-#: plugin.py:1456
+#: plugin.py:1470
 #, python-format
 msgid "Update not possible: %s"
 msgstr "به‌روزرسانی ممکن نشد: %s"
 
-#: plugin.py:1468
+#: plugin.py:1482
 msgid "Update installed. Restart the GUI now?"
 msgstr "به‌روزرسانی نصب شد. GUI اکنون دوباره راه‌اندازی شود؟"
 
-#: plugin.py:1670
+#: plugin.py:1684
 msgid ""
 "You turned it off by hand: it starts again when you come back to the "
 "channel."
 msgstr "با دست خاموشش کردید: وقتی به کانال برگردید دوباره روشن می‌شود."
 
-#: plugin.py:1696
+#: plugin.py:1710
 msgid "This VPN is no longer here."
 msgstr "این VPN دیگر وجود ندارد."
 
-#: plugin.py:1697
+#: plugin.py:1711
 msgid "Username and password are missing: connect it once by hand."
 msgstr "نام کاربری و رمز ندارد: یک بار با دست وصلش کنید."
 
-#: plugin.py:1766
+#: plugin.py:1780
 #, python-format
 msgid "The VPN %s did not come back: now %s is used."
 msgstr "VPN %s برنگشت: اکنون از %s استفاده می‌شود."
 
-#: plugin.py:1832
+#: plugin.py:1846
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the sites of its list are stopped until it comes"
 " back."
 msgstr "VPN %s قطع شد: سایت‌های فهرست آن تا بازگشتش متوقف‌اند."
 
-#: plugin.py:1834
+#: plugin.py:1848
 #, python-format
 msgid ""
 "The VPN %s was interrupted: the internet is stopped until it comes back."
 msgstr "VPN %s قطع شد: اینترنت تا بازگشت آن متوقف است."
 
-#: plugin.py:1835
+#: plugin.py:1849
 #, python-format
 msgid "The VPN %s was interrupted: the traffic may go out without protection."
 msgstr "VPN %s قطع شد: ترافیک شاید بدون محافظت خارج شود."
 
-#: plugin.py:1838
+#: plugin.py:1852
 #, python-format
 msgid "The VPN %s is connected again."
 msgstr "VPN %s دوباره متصل شد."
 
-#: plugin.py:1887
+#: plugin.py:1901
 msgid ""
 "The box was restarted twice soon after a connection. To be safe, this time "
 "the VPN does not connect by itself: open the plugin and press OK on a VPN."
@@ -1858,7 +1889,7 @@ msgstr ""
 "دستگاه دو بار کمی پس از اتصال دوباره راه‌اندازی شد. برای اطمینان این بار VPN"
 " خودکار وصل نمی‌شود: افزونه را باز کنید و روی یک VPN دکمه OK را بزنید."
 
-#: plugin.py:1909
+#: plugin.py:1923
 msgid "OpenVPN and WireGuard, made simple"
 msgstr "OpenVPN و WireGuard به‌سادگی"
 

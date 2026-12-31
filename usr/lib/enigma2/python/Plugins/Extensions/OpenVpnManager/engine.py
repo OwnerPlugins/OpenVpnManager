@@ -405,6 +405,8 @@ def import_found(found):
                     login = login_pair(to_text(source.read(path))) if path else None
                     if login:
                         break
+                if not login and isinstance(source, Zip):  # next to the zip, not inside
+                    login = login_pair(read_text(os.path.join(os.path.dirname(source.path), LOGIN)))
                 continue
             if name == "askpass":
                 has_askpass = True

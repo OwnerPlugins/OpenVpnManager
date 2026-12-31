@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.6'
-changelog='Stability: much less memory with WireGuard, DNS always put back, safe start'
+version='2.7'
+changelog='Speed test on the closest server, one login for all the VPNs of a provider, first steps explained'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 
@@ -144,7 +144,11 @@ FILE="/etc/image-version"
 box_type=$(head -n 1 /etc/hostname 2>/dev/null || echo "Unknown")
 distro_value=$(grep '^distro=' "$FILE" 2>/dev/null | awk -F '=' '{print $2}')
 distro_version=$(grep '^version=' "$FILE" 2>/dev/null | awk -F '=' '{print $2}')
-python_vers=$(python --version 2>&1)
+if [ -z "$distro_value" ]; then # OpenPLi: "openpli 10.0-release \n \l"
+    distro_value=$(awk 'NF {print $1; exit}' /etc/issue 2>/dev/null)
+    distro_version=$(awk 'NF {print $2; exit}' /etc/issue 2>/dev/null)
+fi
+python_vers=$(python3 --version 2>/dev/null || python --version 2>&1)
 
 cat <<EOT
 
@@ -166,5 +170,14 @@ CHANGES: $changelog
 EOT
 
 sleep 3
-killall -9 enigma2 > /dev/null 2>&1
+# Enigma2 saves its settings before it closes. In a new session: this script may have been started by Enigma2 itself
+if command -v init >/dev/null 2>&1; then
+    if command -v setsid >/dev/null 2>&1; then
+        setsid sh -c 'init 4; sleep 8; init 3' > /dev/null 2>&1 < /dev/null &
+    else
+        nohup sh -c 'init 4; sleep 8; init 3' > /dev/null 2>&1 < /dev/null &
+    fi
+else
+    killall enigma2 > /dev/null 2>&1
+fi
 exit 0
