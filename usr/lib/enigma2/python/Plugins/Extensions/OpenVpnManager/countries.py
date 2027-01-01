@@ -48,15 +48,13 @@ HINTS = (r"^\d+-\d+-([a-z]{2})\.cg-dialup\.net$", r"^([a-z]{2})\d+\.nordvpn\.com
 
 
 def of_profile(profile):
-    code = valid(engine.read_text(os.path.join(profile.dir, FILE), 8))
-    if code:
-        return code
     for rx in HINTS:
         m = re.search(rx, profile.server.lower())
         if m and valid(m.group(1)):
             return valid(m.group(1))
     m = re.search(r"(?:^|[^A-Za-z])([A-Z]{2})(?:-FREE)?[-#]\d+", profile.name)  # Proton: NL-FREE-230
-    return valid(m.group(1)) if m else ""
+    # what the provider declares comes first, then what was seen from the internet
+    return m and valid(m.group(1)) or valid(engine.read_text(os.path.join(profile.dir, FILE), 8))
 
 
 def remember(profile, code):

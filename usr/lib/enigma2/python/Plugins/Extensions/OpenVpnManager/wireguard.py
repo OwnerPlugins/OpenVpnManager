@@ -352,10 +352,8 @@ def go_start():
     path = program()
     if not path:
         raise engine.VpnError("wgengine", platform.machine())
-    if not os.path.exists("/dev/net/tun"):
-        subprocess.run(["modprobe", "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
-        if not os.path.exists("/dev/net/tun"):
-            raise engine.VpnError("tun")
+    if not engine.load_tun():
+        raise engine.VpnError("tun")
     os.makedirs(os.path.dirname(SOCKET), exist_ok=True)
     out = open(engine._run("wireguard-go.log"), "wb")
     try:

@@ -8,9 +8,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 inherit allarch gitpkgv
 
 SRCREV = "${AUTOREV}"
-PV = "2.7+git${SRCPV}"
-PKGV = "2.7+git${GITPKGV}"
-VER = "2.7"
+PV = "2.8+git${SRCPV}"
+PKGV = "2.8+git${GITPKGV}"
+VER = "2.8"
 PR = "r0"
 
 SRC_URI = "git://github.com/Belfagor2005/OpenVpnManager.git;protocol=https;branch=main"

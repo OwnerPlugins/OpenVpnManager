@@ -3,6 +3,7 @@
 import fcntl
 import json
 import os
+import random
 import re
 import socket
 import ssl
@@ -47,9 +48,23 @@ def on_the_line():
     return bool(dev) and not is_tunnel(dev) and not engine.active().get("name")
 
 
+def in_the_vpn():
+    """(name, start) of our VPN if this question goes out through it, or None."""
+    now = engine.active()
+    return (now["name"], now.get("started")) if now.get("name") and is_tunnel(outgoing()) else None
+
+
 def public_ip():
     """In a thread. ip, city, region, country, org, asn, timezone, host; or {}."""
-    outside = on_the_line()
+    info = _public_ip()
+    if not info:  # right after a change of the VPN the network may need a moment
+        time.sleep(2)
+        info = _public_ip()
+    return info
+
+
+def _public_ip():
+    outside, vpn = on_the_line(), in_the_vpn()
     for url in ("https://ipinfo.io/json",
                 "http://ip-api.com/json?fields=status,country,regionName,city,timezone,isp,as,query,reverse"):
         try:
@@ -67,6 +82,8 @@ def public_ip():
                 "host": d.get("hostname") or d.get("reverse") or "",
                 "asn": m.group(1) if m else "", "org": (m.group(2) if m else org) or d.get("isp") or ""}
         info["place"] = ", ".join(x for x in (info["city"], info["country"]) if x)
+        if vpn and in_the_vpn() == vpn and ip != load(LINE_FILE).get("ip"):
+            info["vpn"] = vpn[0]  # this is really the exit of that VPN: see countries.remember
         if outside and on_the_line():  # the VPN may have been turned off while the answer was coming
             save(LINE_FILE, {"ip": ip, "asn": info["asn"], "org": info["org"]})
         return info
@@ -270,12 +287,17 @@ def ping_all(items):
 
 
 # ---------------------------------------------------------------- privacy test
-def dns_test():
-    """Which DNS servers answer for this box: unique names are looked up, bash.ws tells who asked for them."""
-    ident = urlopen(Request("https://bash.ws/id", headers={"User-Agent": "Mozilla/5.0"}), timeout=10,
-                    context=ssl.create_default_context()).read(64).decode("ascii", "ignore").strip()
+def dns_test(seen=None):
+    """Which DNS servers answer for this box: unique names are looked up, bash.ws tells who asked for them.
+    seen: a dict that receives the public address too, when the service tells it."""
+    try:
+        ident = urlopen(Request("https://bash.ws/id", headers={"User-Agent": "Mozilla/5.0"}), timeout=10,
+                        context=ssl.create_default_context()).read(64).decode("ascii", "ignore").strip()
+    except OSError as e:
+        log("dns test, number: %s" % e)
+        ident = ""
     if not re.match(r"^\w+$", ident):
-        raise ValueError("bash.ws: no test number")
+        ident = str(random.randint(1000000, 9999999))  # the service accepts also a number chosen here
 
     def look(n):
         try:
@@ -284,9 +306,37 @@ def dns_test():
             pass
     with ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(look, range(1, 13)))
-    rows = get_json("https://bash.ws/dnsleak/test/%s?json=2" % ident, 15)
-    return [{"ip": r.get("ip", ""), "country": r.get("country_name") or "", "org": r.get("asn") or ""}
-            for r in rows if r.get("type") == "dns"]
+    problem = None
+    for wait in (0, 1, 2):  # the answer may need a moment, and an address shared by many people may be refused for a while
+        time.sleep(wait)
+        try:
+            rows = get_json("https://bash.ws/dnsleak/test/%s?json=2" % ident, 10)
+        except (OSError, ValueError) as e:
+            problem = e
+            continue
+        found = [{"ip": r.get("ip", ""), "country": r.get("country_name") or "", "org": r.get("asn") or ""}
+                 for r in rows if r.get("type") == "dns"]
+        if seen is not None:
+            seen.update(next((r for r in rows if r.get("type") == "ip"), {}))
+        if found:
+            return found
+        problem = "no DNS server seen"
+    raise ValueError("bash.ws: %s" % problem)
+
+
+def dns_who():
+    """Second way: this name has as its address the one of the DNS server that asks for it."""
+    ip = socket.getaddrinfo("whoami.akamai.net", None, socket.AF_INET)[0][4][0]
+    try:
+        d = get_json("http://ip-api.com/json/%s?fields=country,as" % ip)
+    except (OSError, ValueError):
+        d = {}
+    return [{"ip": ip, "country": d.get("country") or "", "org": d.get("as") or ""}]
+
+
+def dns_way():
+    """[(DNS server in use, interface used to reach it)]: asked to the kernel, no service is needed."""
+    return [(s, outgoing(s)) for s in engine.nameservers() if engine.valid_ip(s)]
 
 
 def _asn(text):
@@ -298,27 +348,44 @@ def privacy():
     """In a thread. {"checks": [(key, True/False/None, detail)], "servers": [...]}; None = cannot tell."""
     on = engine.running()
     line = load(LINE_FILE)
+    problems, seen, servers = [], {}, []
     me = public_ip()
+    if not me:
+        problems.append("public address: no answer")
     t = tunnel() if on else {}
-    checks = [("vpn", on, me.get("place", "") if on else "")]
-    ip = me.get("ip", "")
-    checks.append(("ip", None if not ip or not line.get("ip") else ip != line["ip"] if on else False, ip))
-    checks.append(("route", bool(t.get("all_traffic")) if on else False, t.get("dev", "")))
-    try:
-        servers = dns_test()
-    except Exception as e:
-        log("dns test: %s" % e)
-        servers = []
-    line_asn = _asn(line.get("asn"))
-    if not servers:
-        ok = None
-    elif not on:
+    inside = bool(t.get("all_traffic"))
+    way = dns_way()
+    for test in (lambda: dns_test(seen), dns_who):
+        try:
+            servers = test()
+            break
+        except Exception as e:
+            problems.append("dns: %s" % e)
+    ip = me.get("ip") or seen.get("ip", "")
+    place = me.get("place") or seen.get("country_name", "")
+    checks = [("vpn", on, place if on else "")]
+    if not on:
         ok = False
-    elif not line_asn:
+    elif not ip:
         ok = None
+    elif line.get("ip"):
+        ok = ip != line["ip"]
+    else:  # the line was never seen without VPN: the way of the traffic is enough
+        ok = True if inside else None
+    checks.append(("ip", ok, ip))
+    checks.append(("route", inside, t.get("dev", "")))
+    line_asn = _asn(line.get("asn"))
+    if not on or any(dev and dev != "lo" and not is_tunnel(dev) for _s, dev in way):
+        ok = False  # the questions go out on the normal line
+    elif line_asn and any(_asn(s["org"]) == line_asn for s in servers):
+        ok = False  # in the tunnel, but the provider of the line answers
+    elif way and all(is_tunnel(dev) for _s, dev in way):
+        ok = True
     else:
-        ok = all(_asn(s["org"]) != line_asn for s in servers)
+        ok = True if line_asn and servers and all(_asn(s["org"]) for s in servers) else None
     checks.append(("dns", ok, str(len(servers)) if servers else ""))
     checks.append(("ipv6", not ipv6_outside(), ""))
-    log("privacy: %s; dns: %s" % (checks, servers))
-    return {"on": on, "checks": checks, "servers": servers}
+    log("privacy: %s; dns: %s; way: %s; problems: %s" % (checks, servers, way, problems))
+    save(engine._run("privacy.json"), {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "checks": [(k, v) for k, v, _d in checks],
+                                       "way": way, "servers": [s["org"] for s in servers], "problems": problems})
+    return {"on": on, "checks": checks, "servers": servers or [{"ip": s, "country": "", "org": dev} for s, dev in way]}

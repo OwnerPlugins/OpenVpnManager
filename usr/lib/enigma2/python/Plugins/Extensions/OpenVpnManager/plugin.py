@@ -78,9 +78,43 @@ def memory():
     """For the report: free memory of the box, and what the VPN uses."""
     found = dict(re.findall(r"(\w+):\s+(\d+) kB", engine.read_text("/proc/meminfo", 4000)))
     pid = engine.active().get("pid") or engine.our_pid() or 0
-    used = re.search(r"VmRSS:\s+(\d+)", engine.read_text("/proc/%s/status" % pid, 4000))
+    status = engine.read_text("/proc/%s/status" % pid, 4000)
+    used, most = [re.search(r"%s:\s+(\d+)" % k, status) for k in ("VmRSS", "VmHWM")]
     return "total %d MB, free %d MB, VPN %s" % (int(found.get("MemTotal", 0)) // 1024, int(found.get(
-        "MemAvailable", found.get("MemFree", 0))) // 1024, "%d MB" % (int(used.group(1)) // 1024) if used else "-")
+        "MemAvailable", found.get("MemFree", 0))) // 1024, "%d MB (at most %d MB)" % (int(used.group(1)) // 1024, int((most or used).group(1)) // 1024) if used else "-")
+
+
+def box_model():
+    """For the report. A single file is not enough: on some boxes it only tells the brand."""
+    found = []
+    try:
+        from Components.SystemInfo import BoxInfo
+        found = [BoxInfo.getItem(k) for k in ("model", "machinebuild")]
+    except Exception:  # images without it
+        pass
+    found += [engine.read_text(p, 60).strip() for p in ("/etc/enigma2/boxtype", "/proc/stb/info/vumodel", "/proc/stb/info/boxtype")]
+    if not any(found):  # often not true: some drivers say dm8000 for every box
+        found = [engine.read_text("/proc/stb/info/model", 60).strip()]
+    names = []
+    for name in found:
+        if name and str(name) not in names:
+            names.append(str(name))
+    return ", ".join(names) or "?"
+
+
+def without_parameters(text):
+    """With the debug log on, OpenVPN writes two hundred lines of settings before it starts: they hide the useful ones."""
+    return re.sub(r"(?m)^\S+ \S+ us=\d+ (?:  .*|Current Parameter Settings:|Connection profiles.*)\n", "", text)
+
+
+def privacy_text():
+    """For the report: the last privacy test, and why something did not answer."""
+    last = netinfo.load(engine._run("privacy.json"))
+    if not last:
+        return "(not done)"
+    return "\n".join(["%s - %s" % (last.get("time"), ", ".join("%s %s" % (k, {True: "ok", False: "NO"}.get(v, "?")) for k, v in last["checks"])),
+                      "DNS servers in use: %s" % ", ".join("%s on %s" % tuple(w) for w in last["way"]),
+                      "seen from outside: %s" % (", ".join(last["servers"]) or "-"), "problems: %s" % ("; ".join(last["problems"]) or "none")])
 
 
 def dns_servers():
@@ -340,15 +374,21 @@ class VpnHome(LoginMixin, BaseScreen):
                 self.ip = info
                 self.drawStatus()
                 p = next((x for x in self.profiles if x.name == self.status["name"]), None)
-                if p and self.status["state"] == "connected" and engine.carries_all() and countries.remember(p, info.get("country")):
+                if p and info.get("vpn") == p.name and engine.carries_all() and countries.remember(p, info.get("country")):
                     now = self.current()
                     self.reload(now.name if now else None)
         deferToThread(netinfo.public_ip).addCallbacks(got, lambda f: None)
 
     def measurePing(self):
         items, state = ping_items(engine.profiles()), self.state
+        vpn = engine.active().get("started")
 
         def got(ms):
+            if ms and vpn != engine.active().get("started"):  # the VPN has changed in the meantime: these values are wrong
+                self.pinging = False
+                if not state.gone:
+                    self.measurePing()
+                return
             PINGS.update(time=time.time(), ms=ms)
             debug.log("ping: %s" % ms)
             if not state.gone:
@@ -1412,13 +1452,14 @@ class LogScreen(BaseScreen):
         line = netinfo.load(netinfo.LINE_FILE)
         words.append(line.get("org"))
         info = ["OpenVpnManager %s %s" % (__version__, __build__), "Python %s" % sys.version.split()[0], netinfo.image(),
-                "OpenVPN %s" % (engine.version(),),
-                "WireGuard: tool %s, module %s" % (bool(wireguard.tool()), os.path.isdir("/sys/module/wireguard")), "tun: %s" % os.path.exists("/dev/net/tun"),
+                "box: %s" % box_model(),
+                "OpenVPN %s" % (".".join(map(str, engine.version())) if engine.binary() else "not installed"),
+                "WireGuard: tool %s, module %s" % (bool(wireguard.tool()), os.path.isdir("/sys/module/wireguard")), "tun: %s" % engine.tun_ready(),
                 "kernel: %s" % " ".join(os.uname()[2::2]), "memory: %s" % memory(),
                 "DNS: %s, %s" % (cfg.dns.value, ", ".join(engine.nameservers())),
                 "routes: %s" % netinfo.routes(), "autostart: %s" % cfg.autostart.value]
         path = debug.report([("BOX", "\n".join(info)), ("CONFIGURATIONS", "\n".join(confs)),
-                             ("OPENVPN", engine.log_text()), ("DEBUG", debug.tail(debug.path()))], words)
+                             ("PRIVACY TEST", privacy_text()), ("OPENVPN", without_parameters(engine.log_text())), ("DEBUG", debug.tail(debug.path()) or "(the debug log is empty: it is needed only if something does not work)")], words)
         self.message(_("Report saved in %s\nAddresses, names and logins are hidden, but read it before you publish it.")
                      % path)
 

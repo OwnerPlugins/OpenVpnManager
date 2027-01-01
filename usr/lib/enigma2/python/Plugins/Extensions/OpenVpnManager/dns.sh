@@ -1,6 +1,6 @@
 #!/bin/sh
 # OpenVpnManager - run by OpenVPN when the tunnel goes up and down.
-# up:   saves /etc/resolv.conf and writes the DNS servers of the VPN (or the custom ones)
+# route-up: (the routes are ready, before that the DNS servers of the VPN cannot answer) saves /etc/resolv.conf and writes the DNS servers of the VPN (or the custom ones)
 # down: puts the saved file back
 # OpenVPN runs scripts with an empty environment
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -28,7 +28,7 @@ restore() {
 }
 
 case "$script_type" in
-up)
+up|route-up)
 	servers=""
 	search=""
 	if [ -s "$CUSTOM" ]; then
@@ -56,6 +56,7 @@ up)
 			for s in $servers; do echo "dns $s"; done
 		} > "$RUN/split.up"
 		servers="127.0.0.77 $(cat "$RUN/split.home")"
+		wait="timeout:5 attempts:2" # see PATIENCE in splitdns.py
 		search=""
 	fi
 	[ -n "$servers" ] || exit 0
@@ -63,11 +64,12 @@ up)
 	cat "$RESOLV" > "$BACKUP" 2>/dev/null
 	{
 		echo "$MARK"
-		echo "options timeout:2 attempts:2"
+		echo "options ${wait:-timeout:2 attempts:3}"
 		[ -n "$search" ] && echo "search $search"
 		for s in $servers; do echo "nameserver $s"; done
-	} > "$WRITTEN"
-	cat "$WRITTEN" > "$RESOLV"
+	} > "$WRITTEN.new"
+	cat "$WRITTEN.new" > "$RESOLV"
+	mv "$WRITTEN.new" "$WRITTEN"
 	sync
 	;;
 down)

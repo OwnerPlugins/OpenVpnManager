@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.7'
-changelog='Speed test on the closest server, one login for all the VPNs of a provider, first steps explained'
+version='2.8'
+changelog='DNS of the VPN always reachable, privacy test that does not depend on one site, network driver tun'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 

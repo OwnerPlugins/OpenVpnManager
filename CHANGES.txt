@@ -1,3 +1,14 @@
+2.8 - DNS and privacy
+Fixed: with "Stop the internet if the VPN drops" the names of the sites were not found for some seconds after every connection (OpenVPN, servers given by name)
+Fixed: with OpenVPN the DNS servers of the VPN were used before the way to reach them was ready
+Fixed: the internet could stay stopped if the VPN was turned off while the block was starting
+Fixed: with a list of sites, a lost packet was enough to say that a site does not exist
+Privacy test: the DNS is checked also on the box itself, so it works when the public service does not answer; the report tells why
+The driver "tun" is loaded by the plugin when the image does not do it after a restart
+Ping: values measured while the VPN was changing are not kept
+Flags: the country written in the name of the server comes first
+Report: model of the box, highest memory used by the VPN, last privacy test, and no more long lists of settings
+
 2.7 - Easier first steps
 Speed test: "automatic" uses the closest server; another one only if it is at least 30% faster (thanks to Pr2)
 Username and password typed for one VPN can be used also for the others of the same provider that have none

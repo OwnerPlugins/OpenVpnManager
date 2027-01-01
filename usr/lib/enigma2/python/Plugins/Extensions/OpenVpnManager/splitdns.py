@@ -285,11 +285,20 @@ class Service(object):
 
     @staticmethod
     def forward(servers, data, tcp):
-        for server in servers:
-            try:
-                return ask(server, data, tcp)
-            except (OSError, ValueError):
-                continue
+        """Three rounds: a packet may get lost, above all when the tunnel has just come up. In all less than the time the box
+        waits for this service (see PATIENCE), or it would ask the normal DNS about a site of the list."""
+        end = time.monotonic() + PATIENCE - 0.8
+        for wait in (1.4, 1.4, 1.4):
+            for server in servers:
+                left = end - time.monotonic()
+                if left < 0.2:
+                    return None
+                try:
+                    return ask(server, data, tcp, min(wait, left))
+                except socket.timeout:
+                    continue
+                except (OSError, ValueError):
+                    time.sleep(0.1)
         return None
 
     def serve(self, data, reply, tcp=False):
@@ -382,9 +391,12 @@ class Service(object):
                 self.keep_resolv()
 
 
+PATIENCE = 5  # seconds the box waits for this service
+
+
 def resolv_text(home):
     """This service first; the DNS of the network only if it ever stops answering."""
-    return MARK + "\n" + "".join("nameserver %s\n" % s for s in [LISTEN] + home[:2])
+    return MARK + "\noptions timeout:%d attempts:2\n" % PATIENCE + "".join("nameserver %s\n" % s for s in [LISTEN] + home[:2])
 
 
 if __name__ == "__main__":

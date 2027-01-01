@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import threading
 import time
@@ -463,6 +464,38 @@ def binary():
 _VERSION = {}
 
 
+TUN = "/dev/net/tun"
+
+
+def tun_ready():
+    """The file alone is not enough: some images create it also when the driver is not loaded."""
+    return os.path.exists(TUN) and bool(re.search(r"^\s*\d+ tun$", read_text("/proc/misc"), re.M))
+
+
+def load_tun():
+    """Loads the network driver: some images do not do it after a restart. Returns True if it is there."""
+    if tun_ready():
+        return True
+    for command in ("modprobe", "/sbin/modprobe", "/usr/sbin/modprobe"):
+        try:
+            if not subprocess.run([command, "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15).returncode:
+                break
+        except (OSError, subprocess.SubprocessError):
+            pass
+    end = time.monotonic() + 3  # the file may appear a moment later
+    while time.monotonic() < end and not tun_ready():
+        time.sleep(0.1)
+    if not os.path.exists(TUN) and re.search(r"^\s*200 tun$", read_text("/proc/misc"), re.M):
+        try:  # the driver is there, only its file is missing
+            private_dir(os.path.dirname(TUN))
+            os.chmod(os.path.dirname(TUN), 0o755)
+            os.mknod(TUN, 0o600 | stat.S_IFCHR, os.makedev(10, 200))
+        except OSError:
+            pass
+    log("tun: driver loaded now: %s" % tun_ready())
+    return os.path.exists(TUN)
+
+
 def version():
     b = binary()
     if b and b not in _VERSION:
@@ -630,9 +663,13 @@ def write_dns(servers):
     """Same as dns.sh up, for WireGuard."""
     restore_dns()
     write_safe(BACKUP, read_text(RESOLV))
-    text = MARK + "\noptions timeout:2 attempts:2\n" + "".join("nameserver %s\n" % s for s in servers)
+    wait = "timeout:5 attempts:2" if "127.0.0.77" in servers else "timeout:2 attempts:3"  # see splitdns.PATIENCE
+    text = MARK + "\noptions %s\n" % wait + "".join("nameserver %s\n" % s for s in servers)
     write_private(_run(WRITTEN), text)
     write_safe(RESOLV, text)
+
+
+_CHANGED = [None]
 
 
 def guard_dns():
@@ -643,11 +680,15 @@ def guard_dns():
         return
     try:
         text = read_text(RESOLV)
-        if running() and not text.startswith(MARK):
+        changed = running() and not text.startswith(MARK)
+        # seen twice, some seconds apart: once may be the moment when OpenVPN itself is writing or putting back the file
+        if changed and _CHANGED[0] == text:
             if dns_of(text) and not left_by_us(text):
                 write_safe(BACKUP, text)
             write_safe(RESOLV, ours)
             log("dns: written again by the box, the one of the VPN is back")
+            changed = False
+        _CHANGED[0] = text if changed else None
     finally:
         _LOCK.release()
 
@@ -669,6 +710,10 @@ def valid_ip(text):
 
 _LOCK = threading.RLock()
 CLOSING = threading.Event()
+
+
+def one_change():
+    return _LOCK
 
 
 def one_at_a_time(fn):
@@ -715,11 +760,7 @@ def _connect(profile, b, dns, servers, addresses):
             split.stop()
             restore_dns()
             raise
-    if not os.path.exists("/dev/net/tun"):
-        try:
-            subprocess.run(["modprobe", "tun"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
-        except (OSError, subprocess.SubprocessError):
-            pass
+    load_tun()
     ver = version()
     mode = split.start(profile, dns, servers)
     text = block.pin(runtime_config(read_text(os.path.join(profile.dir, CONF)), ver), addresses)
@@ -742,7 +783,7 @@ def _connect(profile, b, dns, servers, addresses):
             cmd += ["--pull-filter", "ignore", "route-ipv6 " + net]
     if dns != "keep" or mode != "all":
         hook = os.path.join(PLUGIN_DIR, "dns.sh")
-        cmd += ["--script-security", "2", "--up", "/bin/sh " + hook, "--down", "/bin/sh " + hook]
+        cmd += ["--script-security", "2", "--route-up", "/bin/sh " + hook, "--down", "/bin/sh " + hook]
     if ver >= (2, 7):
         cmd += ["--dns-updown", "disable"]
     log("connect %s: OpenVPN %s, dns %s, %s" % (name, ".".join(map(str, ver)), dns, " ".join(cmd)))

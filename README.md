@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.7-blue)
+![Version](https://img.shields.io/badge/version-2.8-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -152,7 +152,7 @@ If you already have a VPN, for example your own OpenVPN server, only to enter th
 
 ## 🌐 Services used
 
-The public address comes from [ipinfo.io](https://ipinfo.io) (or ip-api.com), the DNS test from [bash.ws](https://bash.ws), the speed test from public [LibreSpeed](https://github.com/librespeed/speedtest) servers. The address request can be turned off in the settings. The lists of the servers come from [gluetun-servers](https://github.com/qdm12/gluetun-servers) and are downloaded only when you open the choice of the server.
+The public address comes from [ipinfo.io](https://ipinfo.io) (or ip-api.com), the DNS test from [bash.ws](https://bash.ws) (if it does not answer, from the name whoami.akamai.net), the speed test from public [LibreSpeed](https://github.com/librespeed/speedtest) servers. The address request can be turned off in the settings. The lists of the servers come from [gluetun-servers](https://github.com/qdm12/gluetun-servers) and are downloaded only when you open the choice of the server.
 
 ## 🙏 Credits
 

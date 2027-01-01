@@ -30,13 +30,19 @@ def _add(family, *route):
     return done
 
 
+def in_tunnel(address):
+    from . import netinfo
+    return netinfo.is_tunnel(netinfo.outgoing(address))
+
+
 def allow(hosts):
     """The servers of the VPN are reached outside the tunnel, or it could never come back. Returns {name: address}."""
     gateway, dev = wireguard.default_route()
     names, first = [], {}
     if gateway and on() and not all(engine.valid_ip(h) for h in hosts):
         # only for these questions the DNS servers of the normal line are open
-        names = [n + "/32" for n in engine.nameservers() if engine.valid_ip(n) and not n.startswith("127.")]
+        # (not the ones of a working VPN: they answer only inside the tunnel)
+        names = [n + "/32" for n in engine.nameservers() if engine.valid_ip(n) and not n.startswith("127.") and not in_tunnel(n)]
         for n in names:
             wireguard.ip("route", "add", n, "via", gateway, "dev", dev, "metric", "401", quiet=True)
     try:
@@ -84,9 +90,14 @@ def pin(text, addresses):
 
 
 def start(server):
-    """In a thread, when the VPN is connected."""
-    if on():
-        return
+    """In a thread, when the VPN is connected. Meanwhile it may be turned off: one change at a time."""
+    with engine.one_change():
+        name = engine.active().get("name")
+        if not on() and name and engine.running() and engine.Profile(name).server == server:
+            _start(server)
+
+
+def _start(server):
     engine.write_private(_file(), "")
     allow([server])
     for half in ("0.0.0.0/1", "128.0.0.0/1"):
