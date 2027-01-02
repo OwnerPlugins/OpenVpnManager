@@ -6,7 +6,7 @@ import os
 
 __author__ = "Lululla"
 __license__ = "GPL-3.0"
-__version__ = "2.8"
+__version__ = "2.9"
 __build__ = ""  # shown next to the version; empty for the release
 
 PluginLanguageDomain = "OpenVpnManager"

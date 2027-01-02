@@ -58,6 +58,8 @@ Wybierz kraj, potem serwer: najszybszy jest na górze. Zostanie dodana nowa VPN 
 
 Działa z CyberGhost, Proton, NordVPN, Surfshark, Mullvad i IVPN. Dla innych pobierz kolejny plik ze strony i zaimportuj go.
 
+NordVPN: zaimportuj plik WireGuard ze swojego konta albo otwórz import z telefonu lub komputera i wklej token dostępu: wtyczka sama doda najbliższy serwer.
+
 Przy darmowym koncie Proton widać tylko darmowe serwery: jego klucz nie otwiera pozostałych.
 
 Listy pochodzą z publicznego projektu gluetun-servers na GitHubie i są odświeżane raz w tygodniu.

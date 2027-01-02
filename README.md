@@ -1,6 +1,6 @@
 <h1 align="center">🛡️ OpenVpnManager for Enigma2
 
-![Version](https://img.shields.io/badge/version-2.8-blue)
+![Version](https://img.shields.io/badge/version-2.9-blue)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 ![Python](https://img.shields.io/badge/Python3-only-orange.svg)
 ![Skin](https://img.shields.io/badge/skin-HD%20%7C%20FHD%20%7C%20WQHD-9cf)
@@ -63,6 +63,7 @@
 - **OpenVPN and WireGuard** in the same list. WireGuard needs no other package: the kernel module is used when the receiver has it, otherwise the official `wireguard-go` program included in the plugin (ARM and MIPS)
 - **IPv6 with WireGuard**: inside the VPN when your line has it, or always with the option *IPv6 in the VPN* (the configuration needs an IPv6 address and all the traffic must use the VPN); servers with only an IPv6 address work too, if your line has IPv6
 - **Other servers without other files**: with one configuration of CyberGhost, Proton, NordVPN, Surfshark, Mullvad or IVPN, choose country and server from the list; the ping puts the fastest on top
+- **NordVPN without files**: paste an access token from the phone or the PC; it is used once and it is not kept on the receiver
 - **Sites**: a VPN can carry all the traffic, only the sites you choose, or everything except them. Channels and EPG keep the full speed of the line, and if the VPN drops the chosen sites stop instead of using the normal line. It works with the DNS of the receiver: no `iptables` or other packages
 - **Find the sites of a video**: play it for half a minute and the plugin lists the sites it used. The list can be saved in a text file and shared
 - **Channels**: an internet channel, a whole bouquet or all the channels of a server turn on a VPN by themselves; leaving them everything goes back as before

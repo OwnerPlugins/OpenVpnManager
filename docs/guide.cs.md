@@ -58,6 +58,8 @@ Zvolte zemi a pak server: nejrychlejší je nahoře. Přidá se nová VPN se ste
 
 Funguje s CyberGhost, Proton, NordVPN, Surfshark, Mullvad a IVPN. U ostatních stáhněte z webu další soubor a importujte ho.
 
+NordVPN: importujte soubor WireGuard ze svého účtu, nebo otevřete import z telefonu či PC a vložte přístupový token: plugin sám přidá nejbližší server.
+
 S bezplatným účtem Proton se zobrazí jen bezplatné servery: jeho klíč ostatní neotevře.
 
 Seznamy pocházejí z veřejného projektu gluetun-servers na GitHubu a obnovují se jednou týdně.

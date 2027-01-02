@@ -110,14 +110,53 @@ def _start(server):
     log("block: on")
 
 
-def stop():
-    if not on():
-        return
-    for line in engine.read_text(_file(), 100000).split("\n"):
+# ---------------------------------------------------------------- a VPN without IPv6, in a house that has it
+def _file6():
+    return engine._run("ipv6.routes")
+
+
+def on6():
+    return os.path.exists(_file6())
+
+
+def wanted6():
+    """Without this the sites with IPv6 would be opened outside the VPN. If the tunnel carries IPv6, its own routes come first."""
+    return bool(wireguard.default_route6()[0])
+
+
+def start6():
+    with engine.one_change():
+        if on6() or not engine.active().get("name") or not engine.running():
+            return
+        undo = []
+        server = re.findall(r"link remote: \[AF_INET6\](\S+):\d+", engine.log_text(2000000)) if engine.active().get("kind") != "wireguard" else []
+        gateway, dev = wireguard.default_route6()
+        todo = [(server[-1] + "/128", "via", gateway, "dev", dev, "metric", "399")] if server and gateway else []
+        for route in todo + [("unreachable", half, "metric", "4095") for half in ("::/1", "8000::/1")]:
+            undo.append(" ".join(("-6", "route", "del") + route))
+            engine.write_private(_file6(), "\n".join(undo))  # before: whatever happens, it can be undone
+            wireguard.ip("-6", "route", "add", *route, quiet=True)
+        log("IPv6 outside the VPN: closed")
+
+
+def stop6():
+    if on6():
+        _undo(_file6())
+        log("IPv6 outside the VPN: as before")
+
+
+def _undo(path):
+    for line in engine.read_text(path, 100000).split("\n"):
         if line:
             wireguard.ip(*line.split(), quiet=True)
     try:
-        os.remove(_file())
+        os.remove(path)
     except OSError:
         pass
+
+
+def stop():
+    if not on():
+        return
+    _undo(_file())
     log("block: off")

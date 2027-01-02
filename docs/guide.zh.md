@@ -58,6 +58,8 @@ WireGuard 只需要 .conf 文件：不用用户名和密码，密钥就在里面
 
 支持 CyberGhost、Proton、NordVPN、Surfshark、Mullvad 和 IVPN。其他服务商请从网站下载另一个文件再导入。
 
+NordVPN：导入您账户的 WireGuard 文件，或打开从手机或电脑导入并粘贴访问令牌：插件会自动添加最近的服务器。
+
 免费的 Proton 账户只显示免费服务器：它的密钥打不开其他服务器。
 
 列表来自 GitHub 上的公开项目 gluetun-servers，每周更新一次。

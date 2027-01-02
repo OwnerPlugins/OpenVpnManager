@@ -29,6 +29,7 @@ from . import ui
 from .ui import BaseScreen, Flag, PixEntry, Rows, S, T, P, Timer, frame, list_widget, divider, box, label, picture, pix, fit, key_box, \
     tab_bar, IMG, DOT, LEFT, RIGHT, BOTTOM, C_TEXT, C_MUTED, C_LIGHT, C_WHITE, C_YELLOW, C_GREEN, \
     C_ORANGE, C_RED, C_INFO
+from . import phone
 from .phone import PhoneScreen
 from .sites import SitesScreen, summary
 from .tests import DetailsScreen, PrivacyScreen, SpeedScreen, amount, duration, speed, speed_running
@@ -54,6 +55,8 @@ cfg.skipped = ConfigText(default="", fixed_size=False)  # version refused: not a
 cfg.block = ConfigYesNo(default=False)
 cfg.ipv6 = ConfigYesNo(default=False)
 wireguard.IPV6[0] = cfg.ipv6.value
+cfg.port = ConfigText(default="", fixed_size=False)  # of the page for the phone; empty: automatic
+phone.CHOSEN[0] = cfg.port.value
 cfg.big = ConfigYesNo(default=False)
 cfg.clock = ConfigYesNo(default=False)
 cfg.clock_vpn = ConfigText(default="", fixed_size=False)  # empty: the last one used
@@ -147,6 +150,8 @@ def problem_text(code, detail=""):
         "busy": _("Another VPN is already on, started by another plugin or by the system:"),
         "outside": _("This box has a VPN server, used to enter it from outside: connect this VPN once by hand to confirm."),
         "split": _("The list of sites cannot work on this box:"),
+        "nordtoken": _("NordVPN does not accept this token: create a new one and paste it again."),
+        "nordother": _("NordVPN gave an answer that the plugin does not know: download the WireGuard file from your account and import it."),
         "network": _("The box is not connected to the network."),
         "broken": _("The configuration is damaged or incomplete:"),
         "exists": _("This name already exists:"),
@@ -1204,6 +1209,10 @@ class SettingsScreen(BaseScreen):
                 ("show_ip", _("Show public address"), yes[cfg.show_ip.value],
                  _("Show public address: asks ipinfo.io (or ip-api.com) which address the internet sees. Turn it off if "
                    "you do not want this request.")),
+                ("port", _("Port of the phone page"), cfg.port.value or _("Automatic"),
+                 _("Port of the phone page: the number after the address, used only while the window \"From the phone or the PC\" is open. Leave it "
+                   "empty for automatic (8765, or the next free one). If the port you choose is busy, an automatic one is used: the address on "
+                   "TV is always the right one.")),
                 ("ext_menu", _("Show in the extensions menu"), yes[cfg.ext_menu.value],
                  _("Opens OpenVpnManager from the extensions menu (long BLUE key on many boxes). Restart the GUI to apply.")),
                 ("#b", _("BACKUP"), "", ""),
@@ -1326,6 +1335,8 @@ class SettingsScreen(BaseScreen):
             return self.session.open(AboutScreen)
         elif key == "guide":
             return self.session.open(GuideScreen)
+        elif key == "port":
+            return self.openCB(self.portTyped, VirtualKeyBoard, title=_("Port: from 1024 to 65535, empty for automatic"), text=cfg.port.value)
         elif key in ("dns1", "dns2"):
             return self.openCB(lambda text: self.dnsTyped(key, text), VirtualKeyBoard, title="DNS %s" % key[-1],
                                text=getattr(cfg, key).value)
@@ -1333,7 +1344,7 @@ class SettingsScreen(BaseScreen):
 
     # ------------------------------------------------------------ backup
     SAVED = ("last", "autostart", "dns", "dns1", "dns2", "show_ip", "ext_menu", "sort", "notices", "restart_stream", "reserve", "block",
-             "standby", "ipv6", "big", "updates", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
+             "standby", "ipv6", "port", "big", "updates", "clock", "clock_vpn", "clock_on", "clock_off", "clock_days")
 
     def saveBackup(self, path=None):
         if not path or not os.path.isdir(path) or self.busy:
@@ -1374,6 +1385,7 @@ class SettingsScreen(BaseScreen):
                 element.save()
         configfile.save()
         wireguard.IPV6[0] = cfg.ipv6.value
+        phone.CHOSEN[0] = cfg.port.value
         self.draw()
         self.message(_("VPNs put back: %d") % count)
 
@@ -1384,6 +1396,16 @@ class SettingsScreen(BaseScreen):
             return self.message(_("This folder is read-only: choose another one."), MessageBox.TYPE_ERROR, 6)
         save(cfg.log_folder, path.rstrip("/") or "/")
         debug.setup(cfg.debug.value, cfg.log_folder.value)
+        self.draw()
+
+    def portTyped(self, text=None):
+        if text is None:
+            return
+        text = text.strip()
+        if text and not phone.valid_port(text):
+            return self.message(_("Port: from 1024 to 65535, empty for automatic"), MessageBox.TYPE_ERROR, 6)
+        save(cfg.port, text)
+        phone.CHOSEN[0] = text
         self.draw()
 
     def dnsTyped(self, key, text):
@@ -1837,6 +1859,12 @@ class Watcher(object):
             self.unwanted = self.unwanted or now
             if not cfg.block.value or s["name"] or not 0 <= now - self.unwanted < 15:
                 self.work(block.stop)
+        if not self.working:
+            inside = s["state"] == "connected" and engine.active().get("split") != "only"
+            if inside and not block.on6() and block.wanted6():
+                self.work(block.start6)
+            elif not inside and block.on6():  # also when OpenVPN tries again: its server may have only IPv6
+                self.work(block.stop6)
 
     def comeBack(self, s):
         """A VPN that has dropped is started again. OpenVPN tries by itself as long as it runs, but when its process or the

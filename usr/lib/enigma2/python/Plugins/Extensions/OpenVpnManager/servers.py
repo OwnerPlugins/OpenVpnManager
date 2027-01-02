@@ -135,6 +135,8 @@ def title(provider, row):
     if provider == "cyberghost":
         name = row["country"] + ("" if re.match(r"\d+-1-", row["name"]) else " " + row["name"])
     elif provider != "protonvpn":
+        if name.startswith(row["country"]):  # "Italy #246" already tells the country
+            name = name[len(row["country"]):].strip(" -")
         name = " ".join(x for x in (row["country"], row["city"], name) if x)
     return engine.safe_name("%s %s" % (PROVIDERS[provider][0], name))
 

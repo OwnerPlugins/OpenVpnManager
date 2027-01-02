@@ -58,6 +58,8 @@ Choose the country, then the server: the fastest is on top. A new VPN is added, 
 
 It works with CyberGhost, Proton, NordVPN, Surfshark, Mullvad and IVPN. For the others, download another file from the website and import it.
 
+NordVPN: import the WireGuard file of your account, or open Import, From the phone or the PC, and paste an access token: the plugin adds the closest server by itself.
+
 With a free Proton account only the free servers are shown: its key does not open the others.
 
 The lists come from the public project gluetun-servers on GitHub and are updated once a week.

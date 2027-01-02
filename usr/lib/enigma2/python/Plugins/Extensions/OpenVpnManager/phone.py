@@ -25,10 +25,11 @@ from Components.Pixmap import Pixmap
 from Screens.Screen import Screen
 from Tools.LoadPixmap import LoadPixmap
 
-from . import _, current_language, debug, engine, netinfo, qr, wireguard
+from . import _, countries, current_language, debug, engine, netinfo, nord, qr, wireguard
 from .ui import BaseScreen, Timer, box, divider, fit, frame, label
 
 PORTS = (8765, 8766, 8767, 0)
+CHOSEN = [""]  # the port of the user, see valid_port; empty: automatic
 MINUTES = 15
 WRONG = 8
 MAX_SIZE = 20 * 1024 * 1024
@@ -136,12 +137,22 @@ class Handler(BaseHTTPRequestHandler):
                     data = base64.b64decode(f["data"], validate=True)
                     files.append((true_name(name, data), data))
                     seen.append("%s: %d byte" % (name, len(data)))
+            token = re.sub(r"\s", "", str(d.get("token", "")))[:400]
             user, password = [str(d.get(k, "")).split("\n")[0].strip("\r") for k in ("user", "password")]
         except (ValueError, KeyError, TypeError, AttributeError, binascii.Error):
             return self.answer(400, json.dumps({"error": _("The file is not valid.")}))
         try:
             with s.lock:
-                done, errors = store(files, user.strip(), password)
+                done, errors = store(files, user.strip(), password) if files else ([], [])
+                if token:
+                    try:
+                        name, text, country = nord.configuration(token)
+                        made, wrong = store([(name + ".conf", text.encode("ascii"))], "", "")
+                        for n in made:
+                            countries.remember(engine.Profile(n), country)
+                        done, errors = done + made, errors + wrong
+                    except engine.VpnError as e:
+                        errors.append(("NordVPN", e))
         except Exception as e:
             debug.error("phone", repr(e))
             return self.answer(500, json.dumps({"error": _("The file is not valid.")}))
@@ -177,11 +188,15 @@ class Server(ThreadingMixIn, HTTPServer):
         return False
 
 
+def valid_port(text):
+    return text.isascii() and text.isdigit() and 1024 <= int(text) <= 65535
+
+
 def open_server(explain):
     ip = netinfo.lan().get("ip")
     if not ip:
         raise engine.VpnError("network")
-    for port in PORTS:
+    for port in ((int(CHOSEN[0]),) if valid_port(CHOSEN[0]) else ()) + PORTS:
         try:
             s = Server((ip, port), explain)
             break
@@ -199,6 +214,9 @@ def page():
         ".ovpn with its certificates, WireGuard .conf, or the zip of the provider"),
         "login": _("2. Username and password"), "maybe": _("Only for OpenVPN, if your provider asks for them. Often they are not those "
                                                           "of the website."),
+        "nord": _("3. NordVPN without files"), "token": _("Access token"), "nordhow": _(
+            "Only with a NordVPN subscription. Create an access token on my.nordaccount.com, NordVPN page, and paste it here. "
+            "It is used once and is not kept on the box."),
         "user": _("Username"), "password": _("Password"), "code": _("Code shown on TV"), "send": _("Send to the box"),
         "wait": _("Please wait..."), "ok": _("Imported:"), "more": _("Done. Now choose the VPN on TV and press OK."),
         "need": _("Username and password are still missing for:"), "none": _("First choose a file."),
@@ -217,26 +235,28 @@ h2{font-size:18px;margin:0 0 6px;color:#ffa04d}p{margin:0 0 12px;color:#b0a8a0;f
 label{display:block;margin:10px 0 4px}input{width:100%%;padding:13px;border-radius:9px;border:1px solid #5a534d;background:#121213;
 color:#fff;font:inherit}input:focus,button:focus{outline:3px solid #ffa04d}#code{font-size:26px;letter-spacing:.3em;text-align:center}
 button{width:100%%;padding:16px;border:0;border-radius:12px;background:#9a4a16;color:#fff;font:600 19px system-ui,sans-serif}
-button:disabled{opacity:.5}#out{margin-top:16px;white-space:pre-line;font-size:18px}.ok{color:#69f0ae}.bad{color:#ff8a80}
+button:disabled{opacity:.5}summary{font-size:18px;font-weight:600;color:#ffa04d;cursor:pointer}summary+p{margin-top:10px}#out{margin-top:16px;white-space:pre-line;font-size:18px}.ok{color:#69f0ae}.bad{color:#ff8a80}
 </style></head><body><main><h1>%s</h1>
 <section><h2>%s</h2><p>%s</p><input id="files" type="file" multiple aria-label="%s"></section>
 <section><h2>%s</h2><p>%s</p><label for="user">%s</label><input id="user" autocomplete="off" autocapitalize="none" spellcheck="false">
 <label for="password">%s</label><input id="password" type="password" autocomplete="off"></section>
+<section><details><summary>%s</summary><p>%s</p><label for="token">%s</label><input id="token" type="password" autocomplete="off"
+autocapitalize="none" spellcheck="false"></details></section>
 <section><label for="code">%s</label><input id="code" inputmode="numeric" maxlength="6" autocomplete="off"></section>
 <button id="send">%s</button><div id="out" role="status"></div><p style="margin-top:22px">%s</p></main><script>
 const T=%s,$=i=>document.getElementById(i);
 if(/^#\\d{6}$/.test(location.hash)){$('code').value=location.hash.slice(1);history.replaceState(null,'','/')}
 const say=(t,c)=>{$('out').textContent=t;$('out').className=c||''};
 const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({name:f.name,data:r.result.split(',')[1]||''});r.onerror=no;r.readAsDataURL(f)});
-$('send').onclick=async()=>{const l=[...$('files').files];if(!l.length)return say(T.none,'bad');
+$('send').onclick=async()=>{const l=[...$('files').files],k=$('token').value.trim();if(!l.length&&!k)return say(T.none,'bad');
 $('send').disabled=true;say(T.wait);try{const files=await Promise.all(l.map(read));
 const r=await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('code').value.trim(),files,
-user:$('user').value,password:$('password').value})});const d=await r.json();let t=[];
+user:$('user').value,password:$('password').value,token:k})});$('token').value='';const d=await r.json();let t=[];
 if(d.error)t.push(d.error);if(d.done&&d.done.length){t.push(T.ok+' '+d.done.join(', '));t.push(d.login.length?T.need+' '+d.login.join(', '):T.more)}
 if(d.errors)t=t.concat(d.errors);say(t.join('\\n'),d.done&&d.done.length?'ok':'bad');if(d.done&&d.done.length&&!d.login.length){$('files').value='';
 $('password').value=''}}catch(e){say(T.lost,'bad')}$('send').disabled=false};
 </script></body></html>""" % (lang, "rtl" if lang in ("ar", "fa") else "ltr", w["title"], w["files"], w["kinds"], w["files"], w["login"],
-                               w["maybe"], w["user"], w["password"], w["code"], w["send"], w["home"], script)
+                               w["maybe"], w["user"], w["password"], w["nord"], w["nordhow"], w["token"], w["code"], w["send"], w["home"], script)
 
 
 class PhoneScreen(BaseScreen):

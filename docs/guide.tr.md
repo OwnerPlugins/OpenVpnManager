@@ -58,6 +58,8 @@ Sağlayıcının bir dosyası tek sunucu içindir. Başkaları için: VPN üzeri
 
 CyberGhost, Proton, NordVPN, Surfshark, Mullvad ve IVPN ile çalışır. Diğerleri için siteden başka bir dosya indirip içe aktarın.
 
+NordVPN: hesabınızın WireGuard dosyasını içe aktarın ya da telefondan veya bilgisayardan içe aktarmayı açıp bir erişim belirteci yapıştırın: eklenti en yakın sunucuyu kendisi ekler.
+
 Ücretsiz Proton hesabında yalnızca ücretsiz sunucular gösterilir: anahtarı diğerlerini açmaz.
 
 Listeler GitHub'daki açık gluetun-servers projesinden gelir ve haftada bir güncellenir.

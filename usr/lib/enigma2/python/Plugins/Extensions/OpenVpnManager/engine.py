@@ -814,6 +814,7 @@ def disconnect(manual=True, keep_block=False):
     split.stop()
     restore_dns()
     others.forget()
+    block.stop6()
     if not keep_block:
         block.stop()
     for n in ("openvpn.pid", "active.json", "active.ovpn"):

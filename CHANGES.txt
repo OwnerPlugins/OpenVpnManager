@@ -1,3 +1,9 @@
+2.9 - NordVPN
+NordVPN without files: in Import, "From the phone or the PC", paste an access token of your account; the closest server is added by itself
+The token is used once, it is not kept on the box and it is never written in the logs
+New setting: port of the page used by the phone and the PC; empty for automatic
+Fixed: if the VPN has only IPv4 and your line has IPv6 too, the sites with IPv6 were opened outside the VPN
+
 2.8 - DNS and privacy
 Fixed: with "Stop the internet if the VPN drops" the names of the sites were not found for some seconds after every connection (OpenVPN, servers given by name)
 Fixed: with OpenVPN the DNS servers of the VPN were used before the way to reach them was ready

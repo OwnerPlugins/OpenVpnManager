@@ -1,8 +1,8 @@
 #!/bin/bash
 ## setup command=wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/OpenVpnManager/main/installer.sh -O - | /bin/sh
 
-version='2.8'
-changelog='DNS of the VPN always reachable, privacy test that does not depend on one site, network driver tun'
+version='2.9'
+changelog='NordVPN with an access token, port of the phone page, IPv6 never outside the VPN'
 TMPPATH=/tmp/openvpnmanager-install
 FILEPATH=/tmp/openvpnmanager-main.tar.gz
 
