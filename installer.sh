@@ -40,7 +40,7 @@ detect_os() {
 detect_os
 
 # OpenVpnManager needs Python 3
-if ! python --version 2>&1 | grep -q '^Python 3\.'; then
+if ! (python --version || python3 --version) 2>&1 | grep -q '^Python 3\.'; then
     if ! python3 --version >/dev/null 2>&1; then
         echo "OpenVpnManager requires a Python 3 image (OpenPLi 9+, OpenATV 7+)."
         exit 1
@@ -113,7 +113,7 @@ elif [ -d "$TMPPATH/OpenVpnManager-main/usr" ]; then
     echo "Copied entire usr structure"
 else
     echo "Could not find plugin files in extracted archive"
-    find "$TMPPATH" -type d | head -10
+    find "$TMPPATH" -type d | head -n 10
     cleanup
     exit 1
 fi
