@@ -1,11 +1,11 @@
 name: Create Tag and Release on Version Change
 
+# It starts by itself when a tag like v2.9 is pushed, or by hand from "Run workflow".
+# The tag is created only if it is missing; the release only if it is missing.
 on:
-  # push:
-    # paths:
-      # - usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/__init__.py
-    # branches:
-      # - main
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -14,64 +14,41 @@ permissions:
 jobs:
   tag_and_release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Read version from file
-        id: get_version
+      - name: Create what is missing
         run: |
           VERSION=$(grep -oP '(?<=__version__ = ")[^"]+' usr/lib/enigma2/python/Plugins/Extensions/OpenVpnManager/__init__.py)
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          TAG="v$VERSION"
+          echo "Version: $VERSION"
 
-      - name: Check if tag already exists
-        id: check_tag
-        run: |
-          if git ls-remote --tags origin | grep -q "refs/tags/v${{ steps.get_version.outputs.version }}$"; then
-            echo "Tag v${{ steps.get_version.outputs.version }} already exists."
-            echo "skip=true" >> $GITHUB_OUTPUT
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag "$TAG"
+            git push origin "refs/tags/$TAG"
+          fi
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists: nothing to do."
             exit 0
           fi
 
-      - name: Create and push tag
-        if: steps.check_tag.outputs.skip != 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag v${{ steps.get_version.outputs.version }}
-          git push origin v${{ steps.get_version.outputs.version }}
-
-      - name: Generate changelog
-        id: changelog
-        if: steps.check_tag.outputs.skip != 'true'
-        run: |
-          LAST_TAG=$(git describe --tags --abbrev=0 --exclude "v${{ steps.get_version.outputs.version }}" 2>/dev/null || echo "")
-
-          if [ -z "$LAST_TAG" ]; then
-            echo "No previous tag found, showing last 10 commits."
-            CHANGELOG=$(git log --pretty=format:"- %s (%h)" --no-merges -n 10)
-          else
-            echo "Previous tag: $LAST_TAG"
-            CHANGELOG=$(git log "$LAST_TAG"..HEAD --pretty=format:"- %s (%h)" --no-merges -n 10)
-          fi
-
-          # Escape only % to avoid GitHub Actions output issues
-          CHANGELOG="${CHANGELOG//'%'/'%25'}"
-
-          echo "changelog<<EOF" >> $GITHUB_OUTPUT
-          echo "$CHANGELOG" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
-      - name: Create GitHub Release
-        if: steps.check_tag.outputs.skip != 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ steps.get_version.outputs.version }}
-          name: Release v${{ steps.get_version.outputs.version }}
-          body: |
-            ## Changes in this release
-            ${{ steps.changelog.outputs.changelog }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # the part of CHANGES.txt about this version, as a list
+          {
+            echo "## Changes in this release"
+            awk -v v="$VERSION" '
+              index($0, v " - ") == 1 { on = 1; next }
+              on && /^$/ { exit }
+              on { print "- " $0 }' CHANGES.txt
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --latest --title "Release $TAG" --notes-file "$RUNNER_TEMP/notes.md"
